@@ -8,7 +8,7 @@ Como as skills de engenharia devem consumir a documentação de domínio deste r
 - **`CONTEXT-MAP.md`** na raiz do repositório, se existir: ele aponta para um `CONTEXT.md` por contexto. Leia cada um que seja relevante ao tema.
 - **`docs/adr/`**: leia os ADRs que tocam a área na qual você está prestes a trabalhar. Em repositórios com múltiplos contextos, verifique também `src/<contexto>/docs/adr/` para decisões restritas ao contexto.
 
-Se algum desses arquivos não existir, **prossiga em silêncio**. Não sinalize a ausência deles; não sugira criá-los de antemão. A skill `/modelagem-de-dominio-mp` (alcançada via `/sabatina-com-docs-mp` e `/melhorar-arquitetura-mp`) os cria preguiçosamente, quando termos ou decisões de fato são resolvidos.
+Se algum desses arquivos não existir, **prossiga em silêncio**. Não sinalize a ausência deles; não sugira criá-los de antemão. A skill `/modelagem-de-dominio-mp` (alcançada via `/sabatina-mp` e `/melhorar-arquitetura-mp`) os cria preguiçosamente, quando termos ou decisões de fato são resolvidos.
 
 ## Estrutura de arquivos
 
