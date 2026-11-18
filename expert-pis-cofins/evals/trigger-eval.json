@@ -1,0 +1,98 @@
+[
+  {
+    "query": "Preciso fazer o diagnóstico completo de PIS e COFINS da empresa Transportes Silva Ltda. Os arquivos do Sistema MA estão na pasta \\\\truenas\\pooltributario\\TRANSPORTES SILVA LTDA\\2. Projeto. Quero análise de oportunidades e riscos.",
+    "should_trigger": true
+  },
+  {
+    "query": "tenho os relatórios do MA de um cliente novo, supermercado em MG, lucro real. preciso analisar a apuração de PIS COFINS dele e ver se tem crédito que não tá sendo tomado",
+    "should_trigger": true
+  },
+  {
+    "query": "Revisar a apuração de PIS e COFINS do cliente Padaria Bom Pão. Verificar se os créditos estão corretos, se tem oportunidade na 865, e gerar o parecer com as evidências em Excel.",
+    "should_trigger": true
+  },
+  {
+    "query": "análise tributária PIS COFINS completa — empresa do setor agro, CNAE 0111, lucro real. Preciso entender débitos, créditos, M510, F100, ativo imobilizado, tudo. Gera o diagnóstico.",
+    "should_trigger": true
+  },
+  {
+    "query": "quero rodar a expert PIS COFINS naquela pasta do cliente que te passei ontem, o da farmácia. Tem todos os relatórios MA lá já.",
+    "should_trigger": true
+  },
+  {
+    "query": "Preciso de um levantamento de PIS COFINS para o cliente Construtora ABC. Ele tem ativos não creditados, energia sem crédito, e a 865 mostra muita coisa. Faz o diagnóstico completo.",
+    "should_trigger": true
+  },
+  {
+    "query": "o cliente mandou os SPEDs e o escritório já processou no MA. Preciso analisar oportunidades e riscos de PIS e COFINS dele. O arquivo da 865 tem 200 mil linhas.",
+    "should_trigger": true
+  },
+  {
+    "query": "análise Sistema MA PIS COFINS — empresa de transporte rodoviário de cargas, ES. Quero ver se tá tomando crédito de diesel, frete, ativo, tudo que tem direito.",
+    "should_trigger": true
+  },
+  {
+    "query": "Meu cliente quer saber quanto ele vai pagar de IBS e CBS com a reforma tributária. CNAE 4712, supermercado. Faz a projeção comparando com o que paga hoje.",
+    "should_trigger": false
+  },
+  {
+    "query": "Preciso analisar os créditos de ICMS do cliente. Tem os relatórios 197, 198 e 187 do MA. Quero ver combustível, CIAP e insumos com ST.",
+    "should_trigger": false
+  },
+  {
+    "query": "classifica esses NCMs pra mim — tenho uma planilha com 500 itens e preciso saber quais geram crédito de PIS COFINS. A empresa é uma indústria de plásticos.",
+    "should_trigger": true
+  },
+  {
+    "query": "preciso cruzar essas notas fiscais com o arquivo de créditos de bebidas frias. O xlsx tem várias abas, uma por mês.",
+    "should_trigger": false
+  },
+  {
+    "query": "qual o impacto do split payment no capital de giro da empresa? ele tem faturamento de 5 milhões/mês e vende 60% no cartão",
+    "should_trigger": false
+  },
+  {
+    "query": "quero saber como ficam os fornecedores do Simples Nacional com a reforma. Meu cliente compra 40% de MEI e Simples.",
+    "should_trigger": false
+  },
+  {
+    "query": "Preciso montar um relatório executivo pra diretoria com os resultados do diagnóstico tributário. Tem que ser formato board pack, 1 página.",
+    "should_trigger": false
+  },
+  {
+    "query": "revisar o diagnóstico antes de entregar pro cliente. Quero QA completo — checar artigos, validar classificações, ver se os números batem.",
+    "should_trigger": false
+  },
+  {
+    "query": "analisar a planilha 865 desse cliente — tem 174 mil linhas. Preciso classificar cada item se gera ou não crédito de PIS COFINS, com NCM e fornecedor.",
+    "should_trigger": true
+  },
+  {
+    "query": "me explica como funciona o crédito presumido de PIS COFINS sobre aquisição de produtos agropecuários. Quero entender o Art. 8 da Lei 10.925.",
+    "should_trigger": false
+  },
+  {
+    "query": "diagnóstico PIS COFINS da ATACABOM. O cliente entregou os dois arquivos 023 (NFC-e), um com 1M linhas e outro com 270k. Preciso confirmar que não há sobreposição antes de somar para o Tema 1125, e quero o teto de PER/DCOMP a partir da 031.",
+    "should_trigger": true
+  },
+  {
+    "query": "me ajuda a montar a estratégia de monetização do cliente Mercados Triângulo: tenho R$ 1,2M de oportunidades de PIS/COFINS identificadas, mas preciso decidir quanto vai por PER/DCOMP imediato (DARF da 031), quanto cabe em saldo credor até 12/2026 e quanto pedir ressarcimento. Tem perfil de Lucro Real, NC.",
+    "should_trigger": true
+  },
+  {
+    "query": "preciso da janela de prescrição quinquenal certa pro Tema 1125 do cliente Comercial Sul. Os arquivos 022 e 023 cobrem desde 03/2021 até 01/2026. Quero estender ao máximo dentro da prescrição e calcular o crédito filtrado por mês — sem usar ratio sobre total bruto.",
+    "should_trigger": true
+  },
+  {
+    "query": "monta o parecer Word do diagnóstico de PIS/COFINS do cliente VarejoPlus, com as evidências em Excel uma por oportunidade, no padrão Big4 (Resumo + Detalhe + Memoria_Calculo). Quero o capítulo de Estratégia de Monetização com teto, saldo credor e ressarcimento.",
+    "should_trigger": true
+  },
+  {
+    "query": "preciso entender se vale a pena protocolar PER/DCOMP do Tema 1125 considerando que o regime PIS/COFINS acaba em 12/2026 — não quero acumular saldo credor que não consigo consumir antes do IBS/CBS. Tenho a 031 com R$ 257k pago em DARF e média mensal de R$ 36k.",
+    "should_trigger": true
+  },
+  {
+    "query": "preciso fazer a apuração mensal de PIS COFINS desse mês para o cliente. Já tenho o SPED gerado, só falta apurar e gerar a guia.",
+    "should_trigger": false
+  }
+]

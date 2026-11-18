@@ -1,0 +1,4 @@
+interface:
+  display_name: "Perguntas simples"
+  short_description: "Transformar dúvidas em aberto em perguntas de múltipla escolha"
+  default_prompt: "Use $perguntas-simples para levantar as decisões em aberto e me perguntar em lote, em linguagem simples."

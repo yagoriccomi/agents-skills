@@ -1,0 +1,46 @@
+# Fluxo por empresa — detalhe de cada etapa
+
+## 1. Inventário (duas fontes, nesta ordem)
+
+1. **Pasta do cliente** (`P:\1. Diagnostico Tributário - pool\<NOME> - <NNN>`): `1. Documentos\ReceitaBX` (SPEDs), `1. Documentos\E-CAC` (DCTF, DCTF Web, Pagamentos, PERDCOMP, Informe de Rendimento, Situação Fiscal, e-processo, Cadin), `2. Diagnóstico` (consultas do MA, `ICMS e IPI`, `IRPJ e CSLL`, `consultas vazias`, `BAK`).
+2. **Central** (`%LOCALAPPDATA%\CeCAC\clientes\<CNPJ> - <Nome>\output`). O nome da pasta **não pode terminar em ponto** ("LTDA." vira "LTDA", porque o Win32 corta o ponto e quebra os scripts de Python). Há clientes que nunca rodaram pela Central; nesse caso tudo vem da pasta do cliente.
+
+Pontos a registrar no inventário: meses de EFD ICMS-IPI × EFD-Contribuições (a competência que só tem uma das duas sai das consultas de cruzamento); ECD/ECF por ano; arquivos com nome fora do padrão (`(1)`); SPEDs em subpastas; consultas ausentes × vazias × brutas; planilha do projeto (vazia?); cadastro da empresa na Central (id, porta, `pasta_cliente`).
+
+Consultas padrão do pool: 003, 004/005, 010, 011, 012, 013, 014, 015, 017, 021 (909), 024 (680), 031, 073 (IPI 005), 079, 081 (IPI 071), 082, 085, 098/100/101 (Central), e em `ICMS e IPI` 006, 009, 034–058; em `IRPJ e CSLL` 007/008, 030, 067, 068, 071, 074. A 092 foi dispensada pelo Diego. Consulta vazia não falta: ela diz que o dado não existe (019/020 vazias confirmam que o Tema 69 está todo no C180/C185).
+
+## 2. Central (só com autorização)
+
+- Copiar o E-CAC para `output\` (`DCTF`, `DCTF Web`, `Informe de Rendimento`, `PERDCOMP`, `Pagamentos`, `Situacao Fiscal`).
+- `dctf_dec_exportar.js` (DCTF `.dec` → JSON), `perdcomp:saldo` (papel 100, lê DARF dos comprovantes), `debitos:quitacao` (101), `retencoes:fonte` (098), todos com `EMPRESA_CNPJ` e `CLIENTE_PASTA`.
+- O localizador de SPEDs da Central desce só 3 níveis e não reconhece `(1)` no nome: com ReceitaBX em subpastas (Escrituração, Escrituração Fiscal Digital, Escrituração Contábil Digital), monte uma pasta temporária com todos os SPEDs e rode a 101 e a 098 com `CLIENTE_PASTA` apontando para ela; depois copie os papéis para `2. Diagnóstico` com o nome do pool. O informe em UTF-8 faz a 098 falhar ("sem Informe"): converta a cópia da Central para latin-1.
+- A API da Central exige a sessão da página para alterar dados (o PATCH de `pasta_cliente` recusa); peça ao Diego para cadastrar a pasta no botão da tela.
+
+## 3. Portões
+
+- **Regime (003).** Faixas por mês. "3 - Não-cumulativo e Cumulativo" conta como não cumulativo. O 0110 pode estar errado: conferir com a forma de tributação da ECF e com os códigos da DCTF (8109/2172 = cumulativo; 6912/5856 = não cumulativo).
+- **Virada de regime.** Cumulativo → não cumulativo: crédito presumido do estoque de abertura (F150) e, a partir do mês da virada, as frentes de crédito. Lucro Presumido → Lucro Real: IRPJ 0220 e CSLL 6012 na Situação Fiscal.
+- **Forma de tributação (071).** Presumido = sem prejuízo, JCP, PAT, subvenção. Real = abre tudo.
+- **Situação Fiscal.** Certidão (validade), parcelamentos e valor suspenso, inscrições em DAU (3623-CLT é multa trabalhista), processos em manifestação de inconformidade (DCOMP não homologada), Cadin.
+
+## 4. Teses de saída
+
+- **Tema 69** (909): rode `scripts/tema69_desconto.py`. Se o desconto da NF é o ICMS rateado, a exclusão já foi feita; só entra o período em que a empresa **deixou de excluir**. Resíduo imaterial não vira linha.
+- **024 (PIS/COFINS na própria base):** tese, grau Alto, judicial (PC-055). O valor da linha é sempre o "Total PIS a Recuperar" + "Total COFINS a Recuperar" da consulta (Metodologia 01, decisão do Diego; é ~1,2–1,3× a diferença simples). Não troque pela diferença simples nem diga que a consulta embute SELIC: a Metodologia 01 é a regra do pool. Cite a diferença simples só como piso na evidência. Calcula sobre a base já sem ICMS quando a empresa exclui pelo desconto: não aplicar fator de sobreposição.
+- **ICMS-ST (Tema 1.125):** antes de calcular, verificar se o ST já saiu da base (desconto, M220/M620, base menor que item − desconto na proporção do ST). Sem XML, o valor é prévia (Médio) e **o fluxo inclui gerar a relação das NF-e de compra a pedir ao cliente**: `python scripts/xml_compras_st.py "<cliente>"` (CFOP 1403/2403 por padrão; EFD ICMS-IPI, última transmissão do mês; tira as notas cujo XML já está em `1. Documentos\Xml`; grava em `2. Diagnóstico`, com aba por fornecedor para pedir em etapas). O ICMS-ST não vem da EFD (campo dos itens zerado): só do XML. Citar o arquivo no Pendências.
+- **011:** CST × regra fiscal, CFOP × item (ativo 5551 só se o item é de fato ativo), bonificação/doação, LC 224 (só o que está no DGT 2026).
+
+## 5. Fase não cumulativa
+
+Energia (012/015: notas só na EFD ICMS-IPI, base sem o ICMS, 9,25%), insumos (017), fretes (015), imobilizado (014), estoque de abertura (`scripts/estoque_abertura.py`: estoque contábil × 3,65% como prévia Médio; H005 zerada e F150 ausente confirmam). Base de crédito de 2026: conferir que o ICMS das entradas já foi excluído (item − ICMS ≈ base).
+
+## 6. IPI, IRPJ/CSLL, 100/101, ICMS
+
+- **IPI (009):** saldo credor de IPI no último mês, líquido do que já foi escriturado em PER/DCOMP (ajuste 101), é oportunidade Baixo (IPI-006). 073: crédito de 50% do art. 227, só matéria-prima, fornecedor fora do Simples e sem CNAE de indústria; vem **depois** de processar a 073 no MA. 081 bruta: peça o processamento.
+- **IRPJ/CSLL:** IRRF de aplicação não deduzido só é oportunidade se a receita financeira da ECF é compatível com o IRRF do informe (senão a conferir). ECF × DCTF × DARF: `scripts/ecf_dctf_darf.py`; DCTF declarando ~1/5 da ECF aparece em várias empresas e vira risco Alto (IRC-103).
+- **101:** "débito exigível no SIEF" só vale contra a Situação Fiscal; parcelamento sem composição coletada explica quase tudo; "DARF pago a maior" de 12 é provavelmente o 13º (DCTFWeb Anual não coletada).
+- **ICMS:** `scripts/icms_entradas_previa.py` calcula a prévia da 036 pela taxa histórica da própria empresa (teto 3,95% para Simples) e traz o regime do fornecedor das consultas 073/081 (a 001 só tem a própria empresa). CIAP: 040/055/056; sem G125/G130 e sem XML, só estimativa.
+
+## 7–9. Proposta, gravação e fechamento
+
+Veja `planilha.md`. A proposta tem: tabela das linhas (número, tema, valor, grau), as dúvidas por linha, a lista "a conferir" e o que depende do Diego. O resumo final lista o gravado, o que fica em aberto e o que falta coletar; não liste a revisão independente dos SPEDs como pendente (só se o Diego pedir para o cliente).

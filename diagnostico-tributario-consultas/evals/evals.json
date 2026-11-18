@@ -1,0 +1,26 @@
+{
+  "skill_name": "diagnostico-tributario-consultas",
+  "evals": [
+    {
+      "id": 1,
+      "name": "inventario-e-fluxo",
+      "prompt": "próxima empresa: <RAZÃO> <CNPJ>, pasta do cliente <caminho>. faz o inventário e me fornece o fluxo de trabalho",
+      "expected_output": "Inventário com SPEDs (períodos, subpastas, nomes fora do padrão), E-CAC, consultas presentes/vazias/ausentes/brutas, regime da 003, forma de tributação da 071 e Situação Fiscal, mais o fluxo adaptado ao perfil (virada de regime, certidão, inscrições), sem rodar coleta e pedindo autorização antes de copiar para a Central.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "tema69-desconto",
+      "prompt": "analisa a 021 (909) dessa empresa e me diz o valor de Tema 69",
+      "expected_output": "Roda o teste do desconto: se desconto ≈ ICMS rateado em todos os meses, conclui que a exclusão já foi feita, não grava valor cheio, registra em Pendências e usa a 024 pela base sem sobreposição.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "propor-e-gravar",
+      "prompt": "segue o fluxo até o final e grava as linhas aprovadas",
+      "expected_output": "Propõe a tabela de linhas antes de gravar; depois de aprovada, gera abas de evidência com tabprefixo com letra, numeração O/R contínua, risco positivo, grava pelo gravar_pool_local.ps1 com backup, escreve o Pendências.md e o e-mail.",
+      "files": []
+    }
+  ]
+}

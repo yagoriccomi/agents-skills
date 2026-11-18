@@ -1,0 +1,4 @@
+interface:
+  display_name: "Testar o projeto"
+  short_description: "Testar o projeto — guia prático"
+  default_prompt: "Use $testes-projeto para criar testes úteis para os comportamentos e falhas desta área."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Documentar projeto"
+  short_description: "Documentar projeto — guia prático"
+  default_prompt: "Use $documentar-projeto para atualizar a documentação conforme o funcionamento real."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Acessibilidade do projeto"
+  short_description: "Acessibilidade do projeto — guia prático"
+  default_prompt: "Use $acessibilidade-projeto para auditar a navegação por teclado e os leitores de tela."
