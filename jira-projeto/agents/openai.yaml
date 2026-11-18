@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gerenciar Jira e integração"
+  short_description: "Gerenciar Jira e integração — guia prático"
+  default_prompt: "Use $jira-projeto para conferir e organizar as tarefas solicitadas no Jira."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rodar o projeto localmente"
+  short_description: "Rodar o projeto localmente — guia prático"
+  default_prompt: "Use $rodar-projeto para preparar o ambiente local e abrir o projeto."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Otimizar desempenho"
+  short_description: "Otimizar desempenho — guia prático"
+  default_prompt: "Use $otimizar-performance-projeto para medir e corrigir os gargalos da operação descrita abaixo."

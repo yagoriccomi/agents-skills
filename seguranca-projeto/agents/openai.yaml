@@ -1,0 +1,4 @@
+interface:
+  display_name: "Revisar segurança"
+  short_description: "Revisar segurança — guia prático"
+  default_prompt: "Use $seguranca-projeto para avaliar a segurança do projeto e priorizar os riscos encontrados."

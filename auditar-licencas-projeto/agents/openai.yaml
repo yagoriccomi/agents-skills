@@ -1,0 +1,4 @@
+interface:
+  display_name: "Auditar licenças"
+  short_description: "Auditar licenças — guia prático"
+  default_prompt: "Use $auditar-licencas-projeto para verificar as licenças das dependências deste projeto."
