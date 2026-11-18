@@ -1,5 +1,5 @@
 ---
-name: email-diagnostico-tributario
+name: email-diagnostico-tributario-fiscal
 description: Redige o e-mail de Diego ao parceiro que indicou o cliente. Gera rascunho a partir do diagnóstico concluído e confere o Sumário definitivo antes de preparar a versão de encaminhamento em Markdown e HTML. Usar para redigir, revisar ou fechar o e-mail do diagnóstico e seus anexos.
 ---
 
