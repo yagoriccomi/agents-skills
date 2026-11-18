@@ -23,7 +23,7 @@ $targets = @(
     @{ Name = 'OpenClaude';  Path = '.openclaude\skills';    Requires = '.openclaude' }
 )
 
-$masterSkills = Get-ChildItem -LiteralPath $Master -Directory | Where-Object { $_.Name -ne 'backup' }
+$masterSkills = Get-ChildItem -LiteralPath $Master -Directory | Where-Object { $_.Name -notin 'backup', '_docs', '.git' }
 $masterPrints = @{}
 foreach ($skill in $masterSkills) { $masterPrints[$skill.Name] = Get-SkillFingerprint $skill.FullName }
 
