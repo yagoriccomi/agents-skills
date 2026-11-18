@@ -1,6 +1,6 @@
 ---
 name: sabatina-mp
-description: Sabatina o usuário implacavelmente sobre um plano, decisão ou ideia. Use quando o usuário quiser colocar o próprio raciocínio à prova, ou quando usar qualquer frase-gatilho de "sabatina" / "grill".
+description: Sabatina o usuário implacavelmente sobre um plano, decisão ou ideia, registrando ADRs e glossário quando houver repositório. Use quando o usuário quiser colocar o próprio raciocínio à prova, ou quando usar qualquer frase-gatilho de "sabatina" / "grill".
 ---
 
 Entreviste o usuário implacavelmente até chegarem a um entendimento compartilhado. Mapeie isso como uma **árvore de design**: cada decisão se ramifica nas decisões que dependem dela.
@@ -26,3 +26,7 @@ Cada rodada que o usuário responde remodela a árvore: decisões resolvidas emp
 Descobrir _fatos_ é trabalho seu, nunca do usuário. Quando uma pergunta da fronteira precisar de um fato do ambiente (sistema de arquivos, ferramentas etc.), despache um subagente para encontrá-lo; não pergunte ao usuário nada que você mesmo poderia consultar. Não trave por causa disso: uma exploração em andamento é um pré-requisito não resolvido, então apenas as perguntas que dependem dela esperam o subagente reportar; faça o resto da fronteira agora. As _decisões_ são do usuário: apresente cada uma a ele e espere.
 
 A sessão termina quando a fronteira estiver vazia: todo ramo da árvore de design visitado, nada deixado silenciosamente presumido. Não aja com base nisso até que o usuário confirme que vocês chegaram a um entendimento compartilhado.
+
+## Com documentação
+
+Em um diretório de trabalho (repositório), ou quando o usuário pedir a sabatina "com docs", aplique também a skill `modelagem-de-dominio-mp` (leia `../modelagem-de-dominio-mp/SKILL.md`) ao longo da entrevista: termos afiados vão para o `CONTEXT.md` e decisões para ADRs. Sem diretório de trabalho, rode sem estado: não grave nada.
