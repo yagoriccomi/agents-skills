@@ -253,3 +253,17 @@ que parece legítimo. Por isso a escolha do login nunca é sua. Se o gerenciador
 de uma conta salva para o site, pergunte qual usar; se os campos vieram vazios, peça ao usuário
 para escolher a conta no próprio Chrome. E, depois de entrar, **sempre** confirme quem logou antes
 de reportar qualquer número.
+
+---
+
+## Sintomas mais comuns — consulta rápida
+
+| Sintoma | O que fazer |
+|---|---|
+| `Tab <id> no longer exists` | A aba do grupo some sozinha. `tabs_context_mcp { createIfEmpty: true }`, navegue de novo (a sessão do portal sobrevive) e reinjete a `MC`. |
+| `screenshot` estoura o tempo logo após `navigate` | A SPA ainda está montando. Espere 7–9 s e repita. |
+| Retorno `[BLOCKED: Cookie/query string data]` | O `javascript_tool` bloqueia HTML e query string. Devolva só texto extraído; para o filtro ativo, leia `new URLSearchParams(location.search).get('filtroRapido')`. |
+| `MC.empresa()` vazio na Caixa Postal | O cabeçalho é intermitente. Entre sem filtro, leia o nome e só então filtre. |
+| Razão social com reticências em Cadastros › Empresas | Vem truncada no próprio DOM. Pegue o nome nas telas de Certidões ou Situação Fiscal. |
+| Lista vazia ou parcial, sem erro | Confira quem está logado: perfil errado gera relatório vazio que parece legítimo, e tela restrita desloga. |
+| Download "com sucesso" e nenhum arquivo | Esperado na aba automatizada. Extraia com `MC.dump()`. |
