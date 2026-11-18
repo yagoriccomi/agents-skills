@@ -77,8 +77,8 @@ Ao ser ativada, a skill DEVE perguntar ao usuário (não adivinhar):
 Antes de transcrever, executar em modo dry-run para confirmar com o usuário (use o caminho da pasta desta skill — `~/.gemini/config/skills/transcricao-aulas` no Antigravity ou `~/.claude/skills/transcricao-aulas` no Claude Code):
 
 ```bash
-python ~/.gemini/config/skills/transcricao-aulas/transcrever.py --pasta "[CAMINHO]" --dry-run
-# (ou ~/.claude/skills/transcricao-aulas/transcrever.py)
+python ~/.gemini/config/skills/transcricao-aulas/scripts/transcrever.py --pasta "[CAMINHO]" --dry-run
+# (ou ~/.claude/skills/transcricao-aulas/scripts/transcrever.py)
 ```
 
 O script detecta automaticamente:
@@ -93,10 +93,10 @@ Confirmar o mapeamento com o usuário antes de prosseguir.
 
 ## 5. CAMADA 1 — TRANSCRIÇÃO
 
-Executar o script de transcrição (em `~/.gemini/config/skills/transcricao-aulas/transcrever.py` ou `~/.claude/skills/transcricao-aulas/transcrever.py`):
+Executar o script de transcrição (em `~/.gemini/config/skills/transcricao-aulas/scripts/transcrever.py` ou `~/.claude/skills/transcricao-aulas/scripts/transcrever.py`):
 
 ```bash
-python ~/.gemini/config/skills/transcricao-aulas/transcrever.py \
+python ~/.gemini/config/skills/transcricao-aulas/scripts/transcrever.py \
   --pasta "[CAMINHO_CURSO]" \
   --provider groq \
   --idioma pt
@@ -118,7 +118,7 @@ python ~/.gemini/config/skills/transcricao-aulas/transcrever.py \
 
 Rodar em background se necessário:
 ```bash
-python ~/.gemini/config/skills/transcricao-aulas/transcrever.py --pasta "[CAMINHO]" --provider groq > transcricao.log 2>&1 &
+python ~/.gemini/config/skills/transcricao-aulas/scripts/transcrever.py --pasta "[CAMINHO]" --provider groq > transcricao.log 2>&1 &
 ```
 
 ## 6. LEITURA DE TRANSCRIÇÕES BRUTAS — REGRA CRÍTICA
@@ -155,7 +155,7 @@ Para cada par de aulas, lançar um subagente em segundo plano. Os subagentes pod
 
 **Passo a passo:**
 
-1. Ler o template em `templates/prompt_analise_par.md` desta skill (`~/.gemini/config/skills/transcricao-aulas/templates/prompt_analise_par.md` ou `~/.claude/skills/transcricao-aulas/templates/prompt_analise_par.md`)
+1. Ler o template em `assets/prompt-analise-par.md` desta skill (`~/.gemini/config/skills/transcricao-aulas/assets/prompt-analise-par.md` ou `~/.claude/skills/transcricao-aulas/assets/prompt-analise-par.md`)
 2. Substituir os placeholders ({NOME_CURSO}, {AULA_NUM_1}, etc.) com os dados reais
 3. Lançar um subagente para cada par de aulas:
    - **No Antigravity (Gemini ou Claude):**
@@ -195,7 +195,7 @@ Um arquivo `TRANSCRICAO_AULAS_X_Y_completo.md` por par de aulas na pasta `base_c
 
 Após todos os relatórios de pares estarem prontos:
 
-1. Ler o template em `templates/prompt_sintese.md` desta skill
+1. Ler o template em `assets/prompt-sintese.md` desta skill
 2. Substituir placeholders
 3. Lançar UM subagente (ou fazer diretamente) que:
    - Lê todos os `TRANSCRICAO_AULAS_*_completo.md`
@@ -208,7 +208,7 @@ Após todos os relatórios de pares estarem prontos:
 
 Se o usuário solicitou:
 
-1. Ler o template em `templates/prompt_validacao.md` desta skill
+1. Ler o template em `assets/prompt-validacao.md` desta skill
 2. Lançar um subagente que:
    - Lê a síntese mestre
    - Usa `search_web` (Antigravity) ou `WebSearch` (Claude Code) para buscar fontes oficiais atualizadas
@@ -219,7 +219,7 @@ Se o usuário solicitou:
 
 Para cada professor/especialista identificado no curso:
 
-1. Ler o template em `templates/prompt_biografo.md` desta skill
+1. Ler o template em `assets/prompt-biografo.md` desta skill
 2. Identificar em quais aulas o especialista aparece (pelo manifest ou pelas transcrições)
 3. Lançar um agente por especialista que:
    - Lê TODAS as transcrições em que o especialista aparece

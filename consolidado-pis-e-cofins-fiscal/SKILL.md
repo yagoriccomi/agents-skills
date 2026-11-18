@@ -50,7 +50,7 @@ Se o usuário pedir mudança de regra, **edite esse arquivo na raiz do projeto**
   - `Teste/` — arquivos a processar (prefixos `004 -`/`005 -`) e, opcionalmente, os ajustes da EFD (`061 -` → PIS, `063 -` → COFINS, em .xlsx ou .csv).
 - Os arquivos de apuração têm o layout do Sistema MA: **colunas = meses**,
   **linhas = itens** (rótulo na coluna A), aba única. Ver
-  `references/formato_apuracao.md` para os detalhes do formato, da tradução de
+  `references/formato-apuracao.md` para os detalhes do formato, da tradução de
   fórmulas e da extração de ajustes (leia se precisar ajustar a lógica).
 
 ## Como executar

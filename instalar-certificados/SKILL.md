@@ -5,7 +5,7 @@ description: Instalar, consolidar e classificar certificados digitais do Pool Tr
 
 Script PowerShell que varre `P:\1. Diagnostico Tributário - [pool]` em busca de certificados digitais (.pfx, .p12, .cer, .crt, .pem, .p7b), consolida tudo em `P:\7. Certifcados Digitais`, move os vencidos para `P:\7. Certifcados Digitais\Inativos` e instala os ativos no repositório de certificados do Windows (`Cert:\CurrentUser\My`).
 
-Driver: `driver.ps1` na pasta desta skill (`~/.gemini/config/skills/instalar-certificados/driver.ps1` no Antigravity, `~/.claude/skills/instalar-certificados/driver.ps1` no Claude Code, ou `P:\.claude\skills\instalar-certificados\driver.ps1`)
+Driver: `driver.ps1` na pasta desta skill (`~/.gemini/config/skills/instalar-certificados/scripts/driver.ps1` no Antigravity, `~/.claude/skills/instalar-certificados/scripts/driver.ps1` no Claude Code, ou `P:\.claude\skills\instalar-certificados\scripts\driver.ps1`)
 
 ---
 
@@ -13,7 +13,7 @@ Driver: `driver.ps1` na pasta desta skill (`~/.gemini/config/skills/instalar-cer
 
 ```powershell
 # Resolve automaticamente o driver.ps1 instalado no Antigravity, Claude Code ou P:\
-$drv = @("$env:USERPROFILE\.gemini\config\skills\instalar-certificados\driver.ps1", "$env:USERPROFILE\.claude\skills\instalar-certificados\driver.ps1", "P:\.claude\skills\instalar-certificados\driver.ps1") | Where-Object { Test-Path $_ } | Select-Object -First 1
+$drv = @("$env:USERPROFILE\.gemini\config\skills\instalar-certificados\scripts\driver.ps1", "$env:USERPROFILE\.claude\skills\instalar-certificados\scripts\driver.ps1", "P:\.claude\skills\instalar-certificados\scripts\driver.ps1") | Where-Object { Test-Path $_ } | Select-Object -First 1
 
 # Listar certificados encontrados (sem copiar nem instalar)
 powershell -ExecutionPolicy Bypass -File $drv -SoConsultar
