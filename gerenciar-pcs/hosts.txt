@@ -1,0 +1,4 @@
+# Um alias de ~/.ssh/config por linha. E a frota padrao do frota.ps1.
+beatriz
+diego
+fabio

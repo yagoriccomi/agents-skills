@@ -1,0 +1,4 @@
+interface:
+  display_name: "Criar projeto"
+  short_description: "Criar projeto — guia prático"
+  default_prompt: "Use $criar-projeto para estruturar um novo projeto a partir dos requisitos abaixo."

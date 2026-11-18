@@ -1,0 +1,11 @@
+# Zips gerados pela opcao 6 do instalar-skills.bat e copias antigas
+backup/
+*.bak
+*.zip
+
+# Estado local do sync (reescrito a cada execucao do sync-skills.ps1)
+.sync-skills.manifest.json
+
+# Residuos de execucao
+__pycache__/
+*.pyc

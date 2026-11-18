@@ -1,0 +1,240 @@
+"""Etapa A: python -I levantamento.py <especificacao.json>.
+
+O módulo de recortes pertence ao cliente e define levantar(ctx). O motor não
+decide NCM, tese, alíquota, exclusão, aprovação ou tratamento do bloco M.
+"""
+from __future__ import annotations
+import argparse
+from datetime import date
+from decimal import Decimal
+import hashlib
+import types
+import json
+from pathlib import Path
+import pickle
+import re
+import sys
+import uuid
+
+import openpyxl
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from contrato import carregar_spec, caminho, dinheiro, hash_base, origens_consulta, parametros_analise, salvar_json, versao_arquivo
+
+
+def corte_cinco_anos(data_analise):
+    d = date.fromisoformat(data_analise)
+    return date(d.year - 5, d.month, 1)
+
+
+def gravar_base(arquivo, df):
+    """Só cria bases novas; nunca abre/salva o .xlsm com openpyxl."""
+    if arquivo.with_name('~$' + arquivo.name).exists(): raise ValueError(f'Base aberta no Excel: {arquivo}')
+    if arquivo.exists():
+        import shutil
+        backup = arquivo.parent / 'BAK' / (arquivo.stem + '_' + uuid.uuid4().hex + arquivo.suffix)
+        backup.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(arquivo, backup)
+    cols = [c for c in df.columns if not str(c).startswith('_')]
+    if len(cols) != len(set(cols)):
+        raise ValueError('Colunas repetidas na base')
+    wb = openpyxl.Workbook(write_only=True)
+    ws = wb.create_sheet('Base')
+    ws.append(cols)
+    for values in df[cols].itertuples(index=False, name=None):
+        row = []
+        for v in values:
+            if pd.isna(v): v = None
+            if hasattr(v, 'item'): v = v.item()
+            if isinstance(v, pd.Timestamp): v = v.to_pydatetime()
+            if isinstance(v, str):
+                # Texto literal de SPED não pode virar fórmula de Excel.
+                c = openpyxl.cell.WriteOnlyCell(ws, value=v)
+                c.data_type = 's'
+                row.append(c)
+            else: row.append(v)
+        ws.append(row)
+    arquivo.parent.mkdir(parents=True, exist_ok=True)
+    wb.save(arquivo)
+
+
+class Contexto:
+    def __init__(self, especificacao):
+        self.spec_path = Path(especificacao).resolve()
+        self.spec, self.raiz, self.saida = carregar_spec(especificacao)
+        self.saida_cliente = self.saida
+        self.cache = self.saida / "cache"
+        self.corte = corte_cinco_anos(self.spec['data_analise'])
+        self.fim = date.fromisoformat(self.spec['data_analise']).strftime('%Y-%m')
+        self.fontes, self.dados, self.achados = {}, {}, []
+        self.leituras = 0
+        self.documentos = {}
+        self.verificar_conteudo = False
+
+    def consulta(self, codigo):
+        if codigo not in self.dados:
+            cfg = self.spec['consultas'][codigo]
+            arquivos = origens_consulta(self.raiz, cfg['arquivo'], self.saida_cliente)
+            if len(arquivos) != 1:
+                raise ValueError(f'{codigo}: esperada uma origem, encontradas {len(arquivos)}')
+            arquivo = arquivos[0].resolve()
+            if not arquivo.is_relative_to(self.raiz): raise ValueError('Origem fora do cliente')
+            st = arquivo.stat()
+            identidade = [str(arquivo), cfg['aba_base'], st.st_size, st.st_mtime_ns]
+            versao = hashlib.sha256(json.dumps(identidade).encode()).hexdigest()
+            conteudo = hash_base(arquivo) if self.verificar_conteudo else None
+            cache = self.cache / f'{codigo}_{versao}_{conteudo}.pkl' if conteudo else self.cache / f'{codigo}_{versao}.pkl'
+            if cache.exists():
+                # Cache local produzido por este motor; não importar caches de terceiros.
+                with cache.open('rb') as f: payload = pickle.load(f)
+            else:
+                wb = openpyxl.load_workbook(arquivo, read_only=True, data_only=True)
+                try:
+                    it = wb[cfg['aba_base']].iter_rows(values_only=True)
+                    cab = list(next(it))
+                    if any(c is None for c in cab) or len(cab) != len(set(cab)):
+                        raise ValueError(f'{codigo}: cabeçalho vazio ou duplicado')
+                    payload = {'dados': pd.DataFrame(it, columns=cab), 'abas': wb.sheetnames}
+                finally: wb.close()
+                if (arquivo.stat().st_size, arquivo.stat().st_mtime_ns) != (st.st_size, st.st_mtime_ns):
+                    raise ValueError('Origem mudou durante a leitura')
+                cache.parent.mkdir(parents=True, exist_ok=True)
+                temporario = cache.with_suffix('.' + uuid.uuid4().hex + '.tmp')
+                with temporario.open('wb') as f: pickle.dump(payload, f)
+                temporario.replace(cache)
+                self.leituras += 1
+            df = payload['dados'].copy()
+            df['_linha_origem'] = range(2, len(df) + 2)
+            p = pd.to_datetime(df[cfg['coluna_periodo']], errors='coerce')
+            if p.isna().any(): raise ValueError(f'{codigo}: competência ausente/inválida')
+            df['_competencia'] = p.dt.strftime('%Y-%m')
+            df = df[(df['_competencia'] >= self.corte.strftime('%Y-%m')) & (df['_competencia'] <= self.fim)]
+            self.fontes[codigo] = {'arquivo': str(arquivo), 'versao': versao, 'abas': payload['abas'],
+                                   'linhas_origem': len(payload['dados']), 'linhas_no_corte': len(df)}
+            if conteudo:
+                self.fontes[codigo]['sha256'] = conteudo
+            self.dados[codigo] = df
+        return self.dados[codigo].copy()
+
+    def registrar(self, *, id, tipo, consulta, linhas, filtros, exclusoes, calculo,
+                  evidencia=None, aprovado=None, causa=None, decisao='pendente', bloco_m=None,
+                  deducoes=(), pendencias=()):
+        if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{0,23}', id): raise ValueError('ID inválido')
+        if any(a['id'] == id for a in self.achados): raise ValueError(f'ID repetido: {id}')
+        if tipo not in ('Oportunidade', 'Risco'): raise ValueError('Tipo inválido')
+        if decisao not in ('aprovado', 'pendente', 'cancelado'): raise ValueError('Decisão inválida')
+        original = self.consulta(consulta)
+        if '_linha_origem' not in linhas or linhas['_linha_origem'].duplicated().any():
+            raise ValueError(f'{id}: identidade das linhas ausente ou duplicada')
+        ids = set(linhas['_linha_origem'])
+        if not ids <= set(original['_linha_origem']): raise ValueError(f'{id}: linhas fora do corte/fonte')
+        # Impede fabricar/alterar linhas da consulta para fechar um número.
+        colunas = [c for c in original.columns if c != '_linha_origem']
+        origem_por_linha = original.set_index('_linha_origem')
+        if not linhas.set_index('_linha_origem')[colunas].equals(origem_por_linha.loc[list(linhas['_linha_origem']), colunas]):
+            raise ValueError(f'{id}: valores da consulta foram alterados')
+        ex, usados = [], set()
+        for motivo, df in exclusoes:
+            if not motivo.strip(): raise ValueError('Exclusão sem motivo')
+            fora = set(df['_linha_origem'])
+            if not fora <= set(original['_linha_origem']) or fora & ids or fora & usados:
+                raise ValueError('Exclusões sobrepostas, fora da fonte ou ainda presentes no valor')
+            usados |= fora
+            ex.append({'motivo': motivo, 'linhas': sorted(int(x) for x in fora)})
+        if not filtros or not calculo.get('descricao'): raise ValueError('Faltam filtros ou descrição do cálculo')
+        # Duas formas declaradas: soma de colunas PIS/COFINS, ou base × alíquotas.
+        def soma(coluna):
+            return sum((Decimal(str(v)) for v in pd.to_numeric(linhas[coluna], errors='raise').fillna(0)), Decimal(0))
+        if 'valor_coluna' in calculo:
+            if deducoes or any(k in calculo for k in ('base_coluna', 'pis_coluna', 'cofins_coluna')):
+                raise ValueError('valor_coluna exige cálculo independente de PIS/COFINS')
+            valor = dinheiro(soma(calculo['valor_coluna']))
+            pis = cofins = None
+        elif 'base_coluna' in calculo:
+            base = soma(calculo['base_coluna'])
+            pis, cofins = base * Decimal(str(calculo['aliquota_pis'])), base * Decimal(str(calculo['aliquota_cofins']))
+        else:
+            pis, cofins = soma(calculo['pis_coluna']), soma(calculo['cofins_coluna'])
+        for d in deducoes:
+            if not all(d.get(k) for k in ('motivo', 'fonte', 'competencias', 'condicao')):
+                raise ValueError('Dedução exige fonte, competências e condição verificável')
+            if not set(d['competencias']) <= set(linhas['_competencia']):
+                raise ValueError('Dedução fora das competências do recorte')
+            self.documentos[d['fonte']] = versao_arquivo(caminho(self.raiz, d['fonte']))
+            pis -= Decimal(str(d['pis'])); cofins -= Decimal(str(d['cofins']))
+        if pis is not None:
+            valor = dinheiro(pis + cofins)
+        if valor < 0: raise ValueError('Achados devem ter valor positivo')
+        dif = None if aprovado is None else dinheiro(Decimal(str(valor)) - Decimal(str(aprovado)))
+        motivos = list(pendencias)
+        status = decisao
+        if decisao != 'cancelado' and dif and not (causa or '').strip():
+            motivos.append('Diferença sem causa documentada')
+            status = 'pendente'
+        if not bloco_m or bloco_m.get('status') not in ('conferido', 'nao_aplicavel') or not bloco_m.get('fonte'):
+            if decisao != 'cancelado':
+                motivos.append('Confronto do bloco M pendente')
+                status = 'pendente'
+        elif bloco_m['status'] == 'conferido':
+            fonte = bloco_m['fonte']
+            self.documentos[fonte] = versao_arquivo(caminho(self.raiz, fonte))
+        if motivos and status != 'cancelado':
+            status = 'pendente'
+        if status == 'pendente' and not motivos:
+            motivos.append(causa or 'Aguarda decisão técnica')
+        if status == 'aprovado':
+            for a in self.achados:
+                mesma_base = (a['fonte']['arquivo'] == self.fontes[consulta]['arquivo']
+                              and self.spec['consultas'][a['consulta']]['aba_base'] == self.spec['consultas'][consulta]['aba_base'])
+                if mesma_base and a['status'] == 'aprovado' and a['tipo'] == tipo and ids.intersection(a['linhas_origem']):
+                    raise ValueError(f'Sobreposição entre {a["id"]} e {id}; resolver antes de somar')
+        base = self.saida / 'bases' / f'{id}.xlsx'
+        gravar_base(base, linhas)
+        if usados: gravar_base(self.saida / 'bases' / f'{id}_excluidos.xlsx', original[original['_linha_origem'].isin(usados)])
+        self.achados.append({'id': id, 'tipo': tipo, 'consulta': consulta, 'fonte': self.fontes[consulta],
+            'pendencias': motivos, 'origem': (evidencia or {}).get('aba_origem', self.spec['consultas'][consulta]['aba_base']), 'filtros': filtros, 'exclusoes': ex,
+            'competencias': sorted(linhas['_competencia'].unique()), 'linhas_origem': sorted(int(x) for x in ids),
+            'calculo': calculo, 'deducoes': list(deducoes), 'pis': dinheiro(pis) if pis is not None else None,
+            'cofins': dinheiro(cofins) if cofins is not None else None,
+            'valor': valor, 'aprovado': aprovado, 'diferenca': dif, 'causa': causa, 'status': status,
+            'bloco_m': bloco_m, 'base': str(base), 'base_sha256': hash_base(base), 'colunas': [str(c) for c in linhas.columns if not str(c).startswith('_')],
+            'evidencia': evidencia})
+
+    def finalizar(self, *, gravar=True):
+        total = {t: dinheiro(sum(Decimal(str(a['valor'])) for a in self.achados if a['tipo'] == t and a['status'] == 'aprovado'))
+                 for t in ('Oportunidade', 'Risco')}
+        reg = {'versao': 1, 'especificacao': str(self.spec_path), 'data_analise': self.spec['data_analise'],
+               'corte': self.corte.isoformat(), 'fontes': self.fontes, 'achados': self.achados, 'totais': total,
+               'motor_sha256': hash_base(Path(__file__)),
+               'consultas': self.spec['consultas'], 'parametros_analise': parametros_analise(self.spec),
+               'documentos': self.documentos}
+        recortes = caminho(self.raiz, self.spec['recortes'])
+        reg['recortes_sha256'] = hashlib.sha256(recortes.read_bytes()).hexdigest() if recortes.exists() else None
+        if gravar:
+            salvar_json(self.saida / 'achados.json', reg)
+        return reg
+
+
+def executar_recortes(ctx):
+    modulo = caminho(ctx.raiz, ctx.spec['recortes'])
+    if modulo.suffix != '.py': raise ValueError('recortes deve indicar um módulo Python do cliente')
+    obj = types.ModuleType('recortes_cliente')
+    obj.__file__ = str(modulo)
+    exec(compile(modulo.read_bytes(), str(modulo), 'exec'), obj.__dict__)
+    obj.levantar(ctx)
+
+
+def levantar(especificacao):
+    ctx = Contexto(especificacao)
+    executar_recortes(ctx)
+    return ctx.finalizar()
+
+
+if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('especificacao')
+    args = parser.parse_args()
+    resultado = levantar(args.especificacao)
+    print(json.dumps({'totais': resultado['totais'], 'achados': len(resultado['achados'])}, ensure_ascii=False))

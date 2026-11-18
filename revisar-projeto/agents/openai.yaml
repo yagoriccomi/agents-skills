@@ -1,0 +1,4 @@
+interface:
+  display_name: "Auditar o projeto"
+  short_description: "Auditar o projeto — guia prático"
+  default_prompt: "Use $revisar-projeto para auditar o projeto e registrar os achados em REVIEW.md."

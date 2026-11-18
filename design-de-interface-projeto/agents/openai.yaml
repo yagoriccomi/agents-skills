@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design de interface"
+  short_description: "Design de interface — guia prático"
+  default_prompt: "Use $design-de-interface-projeto para melhorar o layout e os estados desta interface."

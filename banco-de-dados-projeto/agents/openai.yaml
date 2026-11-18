@@ -1,0 +1,4 @@
+interface:
+  display_name: "Banco de dados"
+  short_description: "Banco de dados — guia prático"
+  default_prompt: "Use $banco-de-dados-projeto para revisar a modelagem e planejar as migrations necessárias."

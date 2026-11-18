@@ -1,0 +1,4 @@
+interface:
+  display_name: "Refatorar código"
+  short_description: "Refatorar código — guia prático"
+  default_prompt: "Use $refatorar-codigo-projeto para simplificar este código preservando seu comportamento."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gerenciar Git"
+  short_description: "Gerenciar Git — guia prático"
+  default_prompt: "Use $git-flow-projeto para organizar a operação Git solicitada abaixo."
