@@ -11,7 +11,7 @@ import zipfile
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pool
 
-principal = Path(__file__).resolve().parents[2] / 'diagnostico-tributario-consultas' / 'scripts'
+principal = Path(__file__).resolve().parents[2] / 'diagnostico-tributario-consultas-fiscal' / 'scripts'
 sys.path.insert(0, str(principal))
 from contrato import carregar_spec, caminho, hash_base, parametros_analise, salvar_json, versao_arquivo
 from montagem_spec import preparar_layout

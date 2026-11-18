@@ -1,5 +1,5 @@
 ---
-name: expert-pis-cofins
+name: expert-pis-cofins-fiscal
 description: >
   Diagnóstico tributário completo de PIS e COFINS com dados do Sistema MA: apuração, créditos,
   débitos, oportunidades e riscos, classificação por NCM, parecer Word e Excel de evidência por
