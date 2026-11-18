@@ -278,7 +278,7 @@ TAMANDUÁ e da SEGREDENSE.
   (operacional − desconto) já está sem ele e a "Diferença Base" da consulta é falso positivo (três empresas
   tinham o padrão; duas chegaram a ser gravadas com centenas de milhares de reais de Tema 69). Só vira
   oportunidade o período em que a empresa **deixou de excluir** (desconto bem abaixo do ICMS); resíduo
-  imaterial não vira linha. Script: `skills/diagnostico-tributario-consultas/scripts/tema69_desconto.py`.
+  imaterial não vira linha. Script: `skills/diagnostico-tributario-consultas-fiscal/scripts/tema69_desconto.py`.
   Quando há oportunidade, calcular em **todo o período**, sem separar competência paga em DARF da quitada
   em DCOMP; a nuance (compensação devolve crédito, não dinheiro) vai na Recomendação. A tese da 024
   usa a base já sem ICMS, sem fator de sobreposição.
@@ -354,7 +354,7 @@ credor/saída não tributada que o sustente.
   genéricos na skill; especificação/recortes na pasta de cada cliente. Valor vem das
   linhas da consulta menos exclusões documentadas: sem linha de ajuste; diferença
   sem causa fica pendente e fora do total. Exigir registro = evidência = Sumário.
-- O padrão atual está em `skills/diagnostico-tributario-consultas/references/planilha.md`
+- O padrão atual está em `skills/diagnostico-tributario-consultas-fiscal/references/planilha.md`
   e o contrato em `references/fluxo-registro.md`. Não criar dinâmica substituta nem
   reiniciar análise por alteração de layout. Os módulos citados abaixo são legados.
 - Uma aba por linha: `O<n> - <tema>` / `R<n> - <tema>`; modelo em `src/diagnostico_evidencia.py`.
@@ -376,7 +376,7 @@ credor/saída não tributada que o sustente.
   ignora as pastas `BAK` e `_Análise das consultas` (cópias duplicariam os totais). Blocos: totais,
   linhas gravadas na planilha, timeline por consulta e faixa do 003; dados também em
   `_Análise das consultas\painel\`. Modelo: painéis da TAMANDUÁ, SALTO, PETRO CENTRO e SEGREDENSE.
-- **E-mail do diagnóstico** pela skill `email-diagnostico-tributario` (`.md` + `.html`), sem linha
+- **E-mail do diagnóstico** pela skill `email-diagnostico-tributario-fiscal` (`.md` + `.html`), sem linha
   "A/C" (só se o Diego indicar o destinatário). O leitor não acompanhou a análise e tem as
   evidências: citar as abas O/R. Quando os riscos pesam mais que as oportunidades, eles ganham lista
   própria e o item de monetização diz o efeito líquido da retificação.

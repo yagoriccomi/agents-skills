@@ -1,5 +1,5 @@
 ---
-name: diagnostico-tributario-consultas
+name: diagnostico-tributario-consultas-fiscal
 description: >-
   Diagnóstico tributário de empresas a partir das consultas processadas do Sistema MA,
   SPEDs e documentos do e-CAC: inventário, análise, proposta, registro de achados,

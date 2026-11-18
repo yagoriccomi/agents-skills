@@ -1,11 +1,11 @@
 ---
-name: montar-sumario-evidencias
+name: montar-sumario-evidencias-fiscal
 description: Montar o Sumário e as evidências de Excel de uma versão concluída do diagnóstico, por solicitação explícita. Usa o modelo e a configuração de apresentação da pasta do cliente.
 ---
 
 # Montar Sumário e evidências
 
-Usar em conjunto com a skill irmã `diagnostico-tributario-consultas` no contrato de apresentação a partir de `d023926`. Receber a pasta exata da versão concluída e o JSON de layout. O modelo, o registro, os recortes e o layout permanecem na pasta do cliente.
+Usar em conjunto com a skill irmã `diagnostico-tributario-consultas-fiscal` no contrato de apresentação a partir de `d023926`. Receber a pasta exata da versão concluída e o JSON de layout. O modelo, o registro, os recortes e o layout permanecem na pasta do cliente.
 
 ```powershell
 & "$env:LOCALAPPDATA\Python\pythoncore-3.14-64\python.exe" -I "<skill>\scripts\apresentar.py" "<pacote>" "<layout.json>"

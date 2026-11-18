@@ -55,12 +55,12 @@ Nos passos seguintes, troque só o final (`-Diff`) pelos parâmetros indicados.
 3. **Confirmar** quais vão. Com a ferramenta nativa de perguntas da plataforma, use seleção
    múltipla; sem ela, ou com muitas pendentes, liste numerado e aceite número ou nome. Ofereça
    sempre "todas as pendentes". Se o usuário já disse quais (`/exportar-skill todas`,
-   `/exportar-skill checklist-ma e processar-ncm`), não pergunte de novo. Se não houver
+   `/exportar-skill checklist-ma-fiscal e processar-ncm-fiscal`), não pergunte de novo. Se não houver
    pendentes, diga que o Master está em dia e pare.
 4. **Exportar** só as confirmadas, avisando antes em uma linha quantas skills, para qual pasta e
    que o modo é espelho (apaga arquivos obsoletos dentro da pasta de cada skill no destino):
    - pendentes (caso comum): `-Skills pendentes`
-   - selecionadas, por vírgula e sem espaço: `-Skills checklist-ma,processar-ncm`
+   - selecionadas, por vírgula e sem espaço: `-Skills checklist-ma-fiscal,processar-ncm-fiscal`
    - todas, inclusive as iguais (só se pedirem recópia completa): `-Skills all`
 5. **Resumir**: para cada skill, NOVA ou ATUAL e se deu OK, mais a linha final do script. Lembre
    que as outras máquinas e plataformas recebem a mudança rodando o `instalar-skills.bat` ou o

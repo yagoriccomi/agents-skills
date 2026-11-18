@@ -1,5 +1,5 @@
 ---
-name: processar-ncm
+name: processar-ncm-fiscal
 description: >
   Roda os scripts de NCM em \\truenas.local\Tools\Script para Processar NCM\: processar-ncm.py
   consolida as consultas 010, 011, 017 e 038 da pasta atual e gera o "000 - Processamento de NCM"
