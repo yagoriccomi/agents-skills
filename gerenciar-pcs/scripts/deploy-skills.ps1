@@ -31,7 +31,7 @@ if (-not (Test-Path -LiteralPath $Master)) { throw "Master inacessivel: $Master"
 # Copia local sem a pasta backup: e o que vai por scp.
 $stage = Join-Path $env:TEMP $RemoteDir
 if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
-$null = & robocopy $Master $stage /E /XD backup __pycache__ /XF *.bak *.pdf /NJH /NJS /NDL /NFL /NP /R:1 /W:1
+$null = & robocopy $Master $stage /E /XD backup __pycache__ .git _docs /XF *.bak *.pdf /NJH /NJS /NDL /NFL /NP /R:1 /W:1
 if ($LASTEXITCODE -ge 8) { throw "robocopy falhou ($LASTEXITCODE)." }
 Copy-Item (Join-Path $PSScriptRoot 'compare-skills.ps1'), (Join-Path $PSScriptRoot 'sync-keep-newer.ps1') $stage
 
