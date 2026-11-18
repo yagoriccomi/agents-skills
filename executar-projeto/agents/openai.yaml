@@ -1,0 +1,4 @@
+interface:
+  display_name: "Planejar e executar tarefas"
+  short_description: "Executar tarefas e coordenar agentes e PRs por setor"
+  default_prompt: "Use $executar-projeto para dimensionar e executar esta tarefa, planejando e coordenando agentes quando necessário."

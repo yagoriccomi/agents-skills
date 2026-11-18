@@ -1,0 +1,4 @@
+interface:
+  display_name: "Configurar CI/CD"
+  short_description: "Configurar CI/CD — guia prático"
+  default_prompt: "Use $configurar-ci-cd-projeto para configurar a integração contínua deste repositório."
