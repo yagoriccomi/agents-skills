@@ -28,7 +28,7 @@ sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 # .env loader (override — variáveis de ambiente do sistema têm prioridade)
 # ---------------------------------------------------------------------------
 def carregar_env(pasta_curso: Path):
-    for env_path in [pasta_curso / ".env", Path(__file__).parent / ".env"]:
+    for env_path in [pasta_curso / ".env", Path(__file__).parent / ".env", Path(__file__).parent.parent / ".env"]:
         if env_path.exists():
             for line in env_path.read_text(encoding="utf-8").splitlines():
                 if "=" in line and not line.strip().startswith("#"):

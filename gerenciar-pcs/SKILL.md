@@ -5,8 +5,8 @@ description: Frota de PCs por SSH (beatriz, diego, fabio) — inventaria, sincro
 
 # gerenciar-pcs
 
-Esta máquina administra a **frota** por SSH com chave. O driver é `frota.ps1`, nesta pasta; os scripts de
-sincronização ficam em `scripts\`. A frota padrão é `hosts.txt`
+Esta máquina administra a **frota** por SSH com chave. O driver é `scripts\frota.ps1`; os scripts de
+sincronização ficam na mesma pasta. A frota padrão é `scripts\hosts.txt`
 (aliases de `~/.ssh/config`); `-Hosts a,b` restringe.
 
 Toda tarefa segue o mesmo ciclo: **inventário → alteração → inventário**. Termina quando o segundo
@@ -14,7 +14,7 @@ inventário mostra o estado pedido em cada host alvo e o Resumo traz `OK` em tod
 é reportado com a saída dele.
 
 ```powershell
-$frota = "$HOME\.claude\skills\gerenciar-pcs\frota.ps1"
+$frota = "$HOME\.claude\skills\gerenciar-pcs\scripts\frota.ps1"
 powershell -NoProfile -ExecutionPolicy Bypass -File $frota status
 ```
 
@@ -80,4 +80,4 @@ quando deve existir em toda a frota; instalação pontual vai por `script`.
 - **Hooks e plugins carregam ao abrir sessão**: depois de atualizar, a pessoa reabre o app para valer.
 - **Login expirado** (ex.: OAuth do Claude Code no diego) só a pessoa resolve; a instalação segue válida.
 - **PII e segredos**: tokens e senhas ficam fora de `-Command` e dos scripts enviados.
-- **Host novo**: alias com chave em `~/.ssh/config`, uma linha em `hosts.txt`, e o usuário SSH é a conta Windows que usa os apps (plugins e skills são por usuário).
+- **Host novo**: alias com chave em `~/.ssh/config`, uma linha em `scripts\hosts.txt`, e o usuário SSH é a conta Windows que usa os apps (plugins e skills são por usuário).
