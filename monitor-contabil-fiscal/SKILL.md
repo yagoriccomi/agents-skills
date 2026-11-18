@@ -1,5 +1,5 @@
 ---
-name: monitor-contabil
+name: monitor-contabil-fiscal
 description: >
   Opera o portal Monitor Contábil (https://app.monitorcontabil.com.br) pelo navegador do usuário
   para rotinas em lote que o sistema não automatiza: varrer as 45 empresas, extrair listas inteiras

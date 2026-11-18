@@ -1,5 +1,5 @@
 ---
-name: preenchimento-planilha-oportunidades-riscos
+name: preenchimento-planilha-oportunidades-riscos-fiscal
 description: Preenche a aba "Oportunidades e Riscos" a partir da planilha/aba de diagnóstico incluída no arquivo (a aba nova é aquela cujo nome é diferente de "Oportunidades e Riscos", "Catálogo" e "Instruções"). Casa cada oportunidade/risco com o Catálogo (código MIX-/ICM-/IRP-/PC-/IRC- etc.), preenchendo Oportunidade, Escopo, Base Legal (via PROCV), Situação Identificada, Grau de Risco e Recomendação. Usar sempre que o usuário pedir para "preencher a aba Oportunidades e Riscos" a partir de um Sumário Executivo / diagnóstico incluído.
 ---
 

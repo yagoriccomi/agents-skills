@@ -1,15 +1,15 @@
 ---
-name: checklist-ma
+name: checklist-ma-fiscal
 description: >
   Padroniza o `Checklist.xlsx` de XMLs faltantes do Sistema MA pelo script
   `\\truenas.local\Tools\Script Checklist MA\checklist_ma.py`: renomeia pela data de criação, mantém
   só a aba `Listagem XMLs Faltantes`, tipa `Período` como data e cria a aba `Dinâmica` com 2
-  PivotTables. ACIONAR quando o usuário digitar /checklist-ma ou disser: rodar o checklist,
+  PivotTables. ACIONAR quando o usuário digitar /checklist-ma-fiscal ou disser: rodar o checklist,
   processar o checklist, checklist MA, checklist de XMLs, padronizar o checklist, dinâmica do
   checklist, XMLs faltantes, gerar pivot do checklist.
 ---
 
-# checklist-ma — Padronizacao + Tabela Dinamica do Checklist de XMLs (Sistema MA)
+# checklist-ma-fiscal — Padronizacao + Tabela Dinamica do Checklist de XMLs (Sistema MA)
 
 ## REGRA DE OURO: rode SINCRONO, espere terminar, nao reescreva o script
 
@@ -51,7 +51,7 @@ FORA da pasta da skill). Nao referencie por `T:\...` — letras de mapeamento po
 entre maquinas. No Windows, rode pelo PowerShell (Bash interpreta `\\` como escape e
 quebra o caminho UNC).
 
-Se o usuario disse `/checklist-ma` sem mais nada, rode **exatamente** isso na pasta de
+Se o usuario disse `/checklist-ma-fiscal` sem mais nada, rode **exatamente** isso na pasta de
 trabalho atual. O script:
 - Acha o `Checklist.xlsx` sozinho (busca case-insensitive).
 - Renomeia in-place.
@@ -112,4 +112,4 @@ Leia o stdout do script e devolva, de forma curta:
 - **Nao alterar o padrao do nome** (`Checklist_DD-MM-AAAA.xlsx`, traco simples) — e convencao da equipe.
 - **Nao excluir a aba `Listagem XMLs Faltantes`** sob nenhuma hipotese.
 - **Nao rodar em background nem ficar relendo log em loop** — o script imprime tudo no stdout de uma vez, leia uma so vez quando voltar.
-- **Nao perguntar confirmacao** se o usuario ja disse `/checklist-ma` — execute na hora.
+- **Nao perguntar confirmacao** se o usuario ja disse `/checklist-ma-fiscal` — execute na hora.

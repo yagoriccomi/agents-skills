@@ -88,4 +88,4 @@ Cabeçalho com perfil e Situação Fiscal; seções **A conferir** (tabela: tema
 
 ## E-mail
 
-Skill `email-diagnostico-tributario`: modelo em 5 tópicos (empresa, capacidade de monetização, oportunidades administrativas × tese, forma de monetização, termo). Valores do e-mail = valores da planilha. Administrativa = risco Baixo/Médio de documento; tese = Alto/judicial (fica fora do Termo). Risco ganha parágrafo próprio. Média mensal de débitos federais = declarado na DCTFWeb nos meses de 2026 ÷ meses. Salvar `.md` na pasta `2. Diagnóstico`, gerar `.html` com `md_para_html.py` e enviar o HTML ao Diego (SendUserFile).
+Skill `email-diagnostico-tributario-fiscal`: modelo em 5 tópicos (empresa, capacidade de monetização, oportunidades administrativas × tese, forma de monetização, termo). Valores do e-mail = valores da planilha. Administrativa = risco Baixo/Médio de documento; tese = Alto/judicial (fica fora do Termo). Risco ganha parágrafo próprio. Média mensal de débitos federais = declarado na DCTFWeb nos meses de 2026 ÷ meses. Salvar `.md` na pasta `2. Diagnóstico`, gerar `.html` com `md_para_html.py` e enviar o HTML ao Diego (SendUserFile).

@@ -1,15 +1,15 @@
 ---
-name: consolidado-pis-e-cofins
+name: consolidado-pis-e-cofins-fiscal
 description: >
   Consolida as apurações de PIS e COFINS do Sistema MA (`004 - … PIS` e `005 - … COFINS` da pasta
   `Teste`) em `000 - Consolidado PIS e COFINS.xlsx`, uma aba por imposto, com o bloco de fórmulas de
   resumo da pasta `Exemplo`, via script Python (openpyxl). ACIONAR quando o usuário digitar
-  /consolidado-pis-e-cofins ou disser: consolidar PIS e COFINS, consolidar apuração de PIS e COFINS,
+  /consolidado-pis-e-cofins-fiscal ou disser: consolidar PIS e COFINS, consolidar apuração de PIS e COFINS,
   gerar o 000 consolidado, rodar o consolidado PIS COFINS, aplicar as fórmulas BJ a BM, montar a
   planilha consolidada de PIS e COFINS.
 ---
 
-# consolidado-pis-e-cofins — Consolidação de Apuração PIS + COFINS
+# consolidado-pis-e-cofins-fiscal — Consolidação de Apuração PIS + COFINS
 
 Pega os dois arquivos de apuração (PIS e COFINS) de uma pasta `Teste`, copia-os
 fielmente para um único arquivo consolidado (uma aba por imposto) e aplica, ao
