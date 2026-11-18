@@ -51,7 +51,7 @@ Os padrões de busca, a tabela OWASP, os itens de LGPD e o "como corrigir" resum
 
 ## Relatório
 
-Use a estrutura de [`references/template_review.md`](references/template_review.md), nesta ordem:
+Use a estrutura de [`references/template-review.md`](references/template-review.md), nesta ordem:
 
 1. **Resumo Executivo**: escopo auditado, stack, nível de risco e o que não foi auditado.
 2. **Top 5 Causas de Vazamento**: tabela com veredicto por causa (vulnerável, protegido, não se aplica com motivo, não auditado) e evidência.
@@ -71,7 +71,7 @@ Regras de preenchimento:
 
 Auditoria de repositório ou de módulo: salve em `REVIEW.md` na raiz do projeto e mostre o resumo no chat. Diff, PR ou código colado: entregue no chat com a mesma estrutura, sem as seções vazias; grave arquivo só se pedirem.
 
-`exemplo/projeto-exemplo/` é um projeto vulnerável de propósito e `exemplo/REVIEW.exemplo.md` é o relatório esperado para ele. Abra só para calibrar o nível de detalhe ou para testar a skill. O exemplo cita números de prática; isso não é mais exigido.
+`assets/exemplo/projeto-exemplo/` é um projeto vulnerável de propósito e `assets/exemplo/REVIEW.exemplo.md` é o relatório esperado para ele. Abra só para calibrar o nível de detalhe ou para testar a skill. O exemplo cita números de prática; isso não é mais exigido.
 
 ## Não faça
 
