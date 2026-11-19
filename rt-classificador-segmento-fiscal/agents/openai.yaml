@@ -1,4 +1,4 @@
 interface:
-  display_name: "Rt classificador segmento"
-  short_description: "Classificador de segmento tributário para a reforma tributária brasileira"
-  default_prompt: "Use $rt-classificador-segmento-fiscal para a tarefa abaixo."
+  display_name: "RT: classificar segmento"
+  short_description: "Mapeia CNAE/NCM para setor, tier e tratamento"
+  default_prompt: "Use $rt-classificador-segmento-fiscal para classificar esta empresa por CNAE/NCM: setor, tier de impacto e tratamento tributário na reforma."
