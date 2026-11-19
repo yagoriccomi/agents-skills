@@ -13,6 +13,7 @@ O usuário quer saber **o que fazer e em que ordem**. Diagnostique o estado do p
 2. **Cadeia mínima.** Cada skill carregada custa tempo e contexto. Inclua uma etapa só quando o pedido ou uma lacuna concreta do diagnóstico a justifica. "Fluxo completo" significa todas as etapas **aplicáveis**, não as 16.
 3. **Ordem do pipeline.** Qualquer subconjunto respeita a ordem relativa e as precedências abaixo.
 4. **Tarefa concreta vai para `executar-projeto`.** Um card do Jira ou uma demanda descrita não ganha roteiro aqui: delegue. Roteiro de projeto é desta skill; execução de tarefa é dela.
+5. **Cada skill faz só o seu trabalho.** Quando uma etapa precisa do que outra skill cobre, encaminhe para ela em vez de improvisar. O que passa de uma etapa à seguinte vai por arquivo no repositório, não pela memória da conversa.
 
 ## Pipeline
 

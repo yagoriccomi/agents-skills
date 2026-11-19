@@ -15,6 +15,7 @@ Reorganize o arquivo ou módulo pedido para separar responsabilidades e reduzir 
 4. **Testes do módulo antes e depois.** Rode os testes existentes do módulo antes de mexer, para ter a linha de base, e de novo ao terminar. Não rode a suíte inteira. Se o módulo não tem teste, avise antes de começar e sugira a `testes-projeto`; não escreva testes por conta própria.
 5. **Siga a convenção do projeto.** Nomes de camada, pastas e estilo de injeção vêm do código vizinho e do arquivo de regras do projeto (`CLAUDE.md`, `AGENTS.md` ou `GEMINI.md`). Não imponha Controller, Service e Repository em um projeto que organiza de outro jeito.
 6. **A solução mais simples que resolve.** Sem padrão de projeto, interface ou camada que nenhum problema concreto do código peça.
+7. **Sem teste, compare o resultado.** Onde o módulo não tem teste, confirme a equivalência por saída: mesma entrada, mesma resposta, mesma contagem de registros ou arquivos antes e depois. Sem meio de comparar, relate que a equivalência não foi verificada.
 
 ## O que procurar
 
