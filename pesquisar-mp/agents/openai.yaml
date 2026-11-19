@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pesquisar com fontes primárias"
+  short_description: "Pesquisar com fontes primárias — guia prático"
+  default_prompt: "Use $pesquisar-mp para pesquisar a pergunta abaixo e registrar as fontes."

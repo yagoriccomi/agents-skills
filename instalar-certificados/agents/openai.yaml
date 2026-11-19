@@ -1,0 +1,4 @@
+interface:
+  display_name: "Instalar certificados"
+  short_description: "Instalar, consolidar e classificar certificados digitais do Pool Tributário"
+  default_prompt: "Use $instalar-certificados para a tarefa abaixo."

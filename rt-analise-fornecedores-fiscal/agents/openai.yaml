@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rt analise fornecedores"
+  short_description: "Analisa impacto da cadeia de fornecedores na reforma tributária -- identifica fornecedores"
+  default_prompt: "Use $rt-analise-fornecedores-fiscal para a tarefa abaixo."

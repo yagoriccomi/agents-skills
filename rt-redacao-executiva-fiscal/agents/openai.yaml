@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rt redacao executiva"
+  short_description: "Redator executivo tributário"
+  default_prompt: "Use $rt-redacao-executiva-fiscal para a tarefa abaixo."

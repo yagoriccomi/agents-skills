@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gerenciar pcs"
+  short_description: "Frota de PCs por SSH (beatriz, diego, fabio) — inventaria, sincroniza skills com a Master"
+  default_prompt: "Use $gerenciar-pcs para a tarefa abaixo."

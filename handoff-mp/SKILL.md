@@ -32,7 +32,7 @@ Termine informando o caminho completo onde o documento foi salvo.
 
 ## O que vai no documento
 
-Inclua uma seção "skills sugeridas", nomeando quais skills o próximo agente deve carregar (chamando a ferramenta `Skill` no Claude Code ou lendo `~/.gemini/config/skills/<skill>/SKILL.md` com `read_file` no Antigravity).
+Inclua uma seção "skills sugeridas", nomeando quais skills o próximo agente deve carregar (leia o `SKILL.md` de cada uma, em `../<nome-da-skill>/SKILL.md`).
 
 Quando a `executar-projeto` estiver no meio de uma fila de agentes, inclua a tabela de fatias do plano com o estado de cada uma, as branches e os PRs abertos, e o caminho do plano. É isso que a próxima sessão precisa para retomar sem relançar o que já entregou.
 

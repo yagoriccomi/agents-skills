@@ -1,0 +1,4 @@
+interface:
+  display_name: "Modelar o domínio"
+  short_description: "Modelar o domínio — guia prático"
+  default_prompt: "Use $modelagem-de-dominio-mp para esclarecer os termos e registrar as decisões deste domínio."

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Gerar tickets"
+  short_description: "Gerar tickets — guia prático"
+  default_prompt: "Use $gerar-tickets-mp para dividir esta especificação em entregas com critérios de aceite."
+policy:
+  allow_implicit_invocation: false

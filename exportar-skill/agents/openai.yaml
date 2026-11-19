@@ -1,0 +1,4 @@
+interface:
+  display_name: "Exportar skill"
+  short_description: "Leva as skills pessoais desta máquina (Claude Code, Antigravity e OpenClaude"
+  default_prompt: "Use $exportar-skill para a tarefa abaixo."

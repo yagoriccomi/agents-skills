@@ -1,0 +1,4 @@
+interface:
+  display_name: "Assistente para etapas manuais"
+  short_description: "Assistente para etapas manuais — guia prático"
+  default_prompt: "Use $mago-de-scripts-mp para criar um assistente para as etapas manuais deste procedimento."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rt precificacao"
+  short_description: "Skill de precificação inteligente para a reforma tributária brasileira"
+  default_prompt: "Use $rt-precificacao-fiscal para a tarefa abaixo."

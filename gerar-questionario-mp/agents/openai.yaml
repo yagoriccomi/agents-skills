@@ -1,0 +1,6 @@
+interface:
+  display_name: "Gerar questionário"
+  short_description: "Gerar questionário — guia prático"
+  default_prompt: "Use $gerar-questionario-mp para organizar as decisões pendentes em um questionário."
+policy:
+  allow_implicit_invocation: false
