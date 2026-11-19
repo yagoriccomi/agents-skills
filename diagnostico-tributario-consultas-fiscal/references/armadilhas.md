@@ -65,3 +65,10 @@ Cada item tem a causa e o teste que o evita. Leia antes de calcular qualquer val
 - **Agrupamento soma centavos dos componentes.** Arredondar cada evidência antes
   da soma; somar bases com mais casas pode diferir um centavo do lote aprovado.
   Preservar evidências separadas, base legal dos componentes e links na renumeração.
+
+## Retenções e IRPJ/CSLL: conferir o 098/101 antes de propor (BAMONTE, 15/11/2026)
+- **Informe duplicado.** O mesmo rendimento e o mesmo IR da mesma fonte podem vir em dois códigos (1708 e 6256). Por fonte, calcule `IR ÷ rendimento`: uma retenção só tem taxa de tabela (ex.: 2,4% órgão público, igual à do Y570). Se o segundo código repete valor e data, é duplicata: a Central soma as duas e a "retenção não aproveitada" sai inflada (R$ 262 mil nesta empresa).
+- **"Saldo negativo" com base do Presumido zerada na ECF.** P300 com base 0,00 e IRRF deduzido gera "IMPOSTO A PAGAR" negativo que parece saldo negativo. Antes de aceitar, recalcule o presumido do trimestre (15% da base + 10% do excedente de R$ 60.000) e compare com a DCTFWeb: se `apurado − IRRF` = declarado no centavo, o IRRF já foi usado e o saldo negativo é erro da ECF, não crédito.
+- **Forma de tributação irretratável no ano.** ECF 0010 = "3 – Lucro Presumido/Real" (PPRR) não é mudança normal: a opção vale o ano inteiro (1ª quota paga). Sem obrigatoriedade documentada (limite, benefício fiscal, lucros no exterior), trate como inconsistência de enquadramento e calcule IRPJ/CSLL das duas formas antes de declarar risco.
+- **DCTFWeb está na pasta** (`1. Documentos\E-CAC\DCTF Web`, PDFs "DeclaracaoCompleta"). Os `.dec` da DCTF terminam em 12/2024: de 2025 em diante leia os PDFs (código de receita, período, débito) antes de dizer que um tributo "não foi declarado".
+- **096 não é oportunidade em mês cumulativo.** A síntese da 096 (DRE × créditos) soma "gap" de combustível, manutenção etc. como crédito mesmo no regime cumulativo; só vale nos meses não cumulativos da 003.

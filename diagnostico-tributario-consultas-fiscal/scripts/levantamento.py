@@ -59,6 +59,59 @@ def gravar_base(arquivo, df):
     wb.save(arquivo)
 
 
+GRAUS = ('Baixo', 'Médio', 'Alto')
+CLASSES = ('confirmada', 'estimada', 'a_apurar')
+
+
+def validar_apresentacao(id, ap, decisao, calculo, linhas):
+    """Metadados para levar o achado ao Sumário e ao e-mail (regra de 16/11/2026).
+
+    confirmada: aprovado tecnicamente, entra no total confirmado.
+    estimada:   indício rastreável + base para estimar valor ou faixa; fora do total confirmado.
+    a_apurar:   indício concreto, sem estimativa defensável; informa o dado que destrava o cálculo.
+    O grau é o risco da operação/fundamento; a documentação faltante fica em `documentos`, separada.
+    """
+    if ap is None:
+        return None
+    ap = dict(ap)
+    classe = ap.get('classe')
+    if classe not in CLASSES: raise ValueError(f'{id}: apresentacao.classe deve ser {CLASSES}')
+    if ap.get('grau') not in GRAUS: raise ValueError(f'{id}: apresentacao.grau deve ser {GRAUS} (risco da tese/operação)')
+    if not str(ap.get('titulo') or '').strip(): raise ValueError(f'{id}: apresentacao.titulo obrigatório')
+    if not str(ap.get('periodo') or '').strip(): raise ValueError(f'{id}: apresentacao.periodo obrigatório')
+    if decisao == 'cancelado':
+        return ap
+    if classe == 'confirmada':
+        if decisao != 'aprovado': raise ValueError(f'{id}: só achado aprovado é confirmado')
+        return ap
+    if decisao == 'aprovado':
+        raise ValueError(f'{id}: estimativa não entra no total confirmado; use decisao="pendente" até a aprovação técnica')
+    if linhas is None or len(linhas) == 0:
+        raise ValueError(f'{id}: oportunidade sem indício rastreável (nenhuma linha de origem)')
+    for campo in ('premissa', 'pendencia'):
+        if not str(ap.get(campo) or '').strip(): raise ValueError(f'{id}: apresentacao.{campo} obrigatório')
+    docs = ap.get('documentos') or []
+    if not isinstance(docs, list) or not all(isinstance(d, dict) and d.get('documento') and d.get('conferir') for d in docs):
+        raise ValueError(f'{id}: documentos = [{{"documento": nota/período/documento, "conferir": o que será verificado}}]')
+    if not (ap.get('catalogo') or ap.get('papel_trabalho')):
+        raise ValueError(f'{id}: informar item do catálogo ou o papel de trabalho real (com pendência de mapeamento)')
+    if not ap.get('catalogo'):
+        ap['mapeamento_pendente'] = True
+    if classe == 'a_apurar':
+        if not str(ap.get('destrava') or '').strip(): raise ValueError(f'{id}: a_apurar exige o dado que destrava o cálculo')
+        if ap.get('faixa') or any(k in calculo for k in ('valor_coluna', 'base_coluna', 'pis_coluna', 'cofins_coluna')):
+            raise ValueError(f'{id}: a_apurar não leva valor nem faixa (valor desconhecido ≠ R$ 0,00)')
+    else:
+        if not any(k in calculo for k in ('valor_coluna', 'base_coluna', 'pis_coluna')):
+            raise ValueError(f'{id}: estimada exige memória de cálculo sobre as linhas de origem')
+        faixa = ap.get('faixa')
+        if faixa is not None and (len(faixa) != 2 or Decimal(str(faixa[0])) > Decimal(str(faixa[1]))):
+            raise ValueError(f'{id}: faixa = [piso, teto]')
+    for s in ap.get('subtotais') or []:
+        if not s.get('rotulo') or 'valor' not in s: raise ValueError(f'{id}: subtotal exige rótulo e valor')
+    return ap
+
+
 class Contexto:
     def __init__(self, especificacao):
         self.spec_path = Path(especificacao).resolve()
@@ -119,8 +172,9 @@ class Contexto:
 
     def registrar(self, *, id, tipo, consulta, linhas, filtros, exclusoes, calculo,
                   evidencia=None, aprovado=None, causa=None, decisao='pendente', bloco_m=None,
-                  deducoes=(), pendencias=()):
+                  deducoes=(), pendencias=(), apresentacao=None):
         if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{0,23}', id): raise ValueError('ID inválido')
+        apresentacao = validar_apresentacao(id, apresentacao, decisao, calculo, linhas)
         if any(a['id'] == id for a in self.achados): raise ValueError(f'ID repetido: {id}')
         if tipo not in ('Oportunidade', 'Risco'): raise ValueError('Tipo inválido')
         if decisao not in ('aprovado', 'pendente', 'cancelado'): raise ValueError('Decisão inválida')
@@ -146,7 +200,11 @@ class Contexto:
         # Duas formas declaradas: soma de colunas PIS/COFINS, ou base × alíquotas.
         def soma(coluna):
             return sum((Decimal(str(v)) for v in pd.to_numeric(linhas[coluna], errors='raise').fillna(0)), Decimal(0))
-        if 'valor_coluna' in calculo:
+        if apresentacao and apresentacao['classe'] == 'a_apurar':
+            # Indício concreto sem estimativa defensável: valor desconhecido, nunca R$ 0,00.
+            if deducoes: raise ValueError('a_apurar não aceita deduções')
+            valor = pis = cofins = None
+        elif 'valor_coluna' in calculo:
             if deducoes or any(k in calculo for k in ('base_coluna', 'pis_coluna', 'cofins_coluna')):
                 raise ValueError('valor_coluna exige cálculo independente de PIS/COFINS')
             valor = dinheiro(soma(calculo['valor_coluna']))
@@ -165,9 +223,16 @@ class Contexto:
             pis -= Decimal(str(d['pis'])); cofins -= Decimal(str(d['cofins']))
         if pis is not None:
             valor = dinheiro(pis + cofins)
-        if valor < 0: raise ValueError('Achados devem ter valor positivo')
-        dif = None if aprovado is None else dinheiro(Decimal(str(valor)) - Decimal(str(aprovado)))
+        if valor is not None and valor < 0: raise ValueError('Achados devem ter valor positivo')
+        if apresentacao and apresentacao.get('faixa'):
+            piso, teto = apresentacao['faixa']
+            if valor is None or not (Decimal(str(piso)) <= Decimal(str(valor)) <= Decimal(str(teto))):
+                raise ValueError(f'{id}: valor estimado fora da faixa declarada')
+        dif = None if aprovado is None or valor is None else dinheiro(Decimal(str(valor)) - Decimal(str(aprovado)))
         motivos = list(pendencias)
+        if apresentacao and apresentacao['classe'] in ('estimada', 'a_apurar'):
+            motivos.append('Oportunidade estimada — pendente de validação' if apresentacao['classe'] == 'estimada'
+                           else 'Oportunidade identificada — valor a apurar: ' + apresentacao['destrava'])
         status = decisao
         if decisao != 'cancelado' and dif and not (causa or '').strip():
             motivos.append('Diferença sem causa documentada')
@@ -199,11 +264,16 @@ class Contexto:
             'cofins': dinheiro(cofins) if cofins is not None else None,
             'valor': valor, 'aprovado': aprovado, 'diferenca': dif, 'causa': causa, 'status': status,
             'bloco_m': bloco_m, 'base': str(base), 'base_sha256': hash_base(base), 'colunas': [str(c) for c in linhas.columns if not str(c).startswith('_')],
-            'evidencia': evidencia})
+            'evidencia': evidencia, 'apresentacao': apresentacao})
 
     def finalizar(self, *, gravar=True):
+        # Total confirmado: somente aprovados. Estimadas e "a apurar" ficam fora, inclusive do subtotal conjunto.
         total = {t: dinheiro(sum(Decimal(str(a['valor'])) for a in self.achados if a['tipo'] == t and a['status'] == 'aprovado'))
                  for t in ('Oportunidade', 'Risco')}
+        ids = {a['id'] for a in self.achados}
+        for a in self.achados:
+            for outro in ((a.get('apresentacao') or {}).get('sobreposicao') or []):
+                if outro not in ids: raise ValueError(f"{a['id']}: sobreposição com achado inexistente {outro}")
         reg = {'versao': 1, 'especificacao': str(self.spec_path), 'data_analise': self.spec['data_analise'],
                'corte': self.corte.isoformat(), 'fontes': self.fontes, 'achados': self.achados, 'totais': total,
                'motor_sha256': hash_base(Path(__file__)),

@@ -41,7 +41,7 @@ Para CADA item, a PRIMEIRA verificação é o NCM contra as tabelas legais. A or
 
 **ERRO FATAL A EVITAR:** Classificar um item como "Insumo Produção — Sim" baseado na descrição ("massa de pão", "farinha") sem verificar que o NCM (1901, 1701, 1507) é alíquota zero. A descrição indica o USO, mas o NCM define o REGIME TRIBUTÁRIO. Se o regime é zero, o crédito é zero — independente do uso.
 
-**Depois do Gate NCM, INVOCAR a skill `/analista-pis-cofins`** para os itens com NCM em regime NORMAL, aplicando as regras de essencialidade/relevância (REsp 1.221.170/STJ) conforme o contexto da empresa.
+**Depois do Gate NCM, INVOCAR a skill `analista-pis-cofins-fiscal`** (`../analista-pis-cofins-fiscal/SKILL.md`) para os itens com NCM em regime NORMAL, aplicando as regras de essencialidade/relevância (REsp 1.221.170/STJ) conforme o contexto da empresa.
 
 **Ressalva CFOP 1407 → Edificação:** Itens em CFOP 1407 (uso/consumo com ST) que pela essência são materiais de construção (cimento, porcelanato, argamassa, vidro temperado com descrição "USO DA LOJA") podem ser reclassificados como edificação (Art. 3°, VII). Porém, incluir SEMPRE a ressalva: "Crédito de edificação condicionado à reclassificação dos itens de CFOP 1407 para ativo imobilizado, com comprovação de incorporação ao imóvel." Sem essa ressalva, o crédito é contestável.
 
