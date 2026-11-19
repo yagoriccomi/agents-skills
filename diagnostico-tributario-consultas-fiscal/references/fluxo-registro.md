@@ -112,6 +112,35 @@ nunca diferenças para fechar o aprovado. Na 024, descontar M220/M620 somente no
 meses em que a base da consulta ainda contém o ICMS; essa condição pertence ao
 recorte do cliente, não ao motor.
 
+## Estimadas e "a apurar" (regra de 16/11/2026)
+
+`registrar(..., decisao="pendente", apresentacao={...})` leva o achado ao quadro
+"Oportunidades estimadas e identificadas — pendentes de validação" do Sumário
+(abaixo das tabelas, fora do total confirmado e do Termo) e ao e-mail
+(`email-diagnostico-tributario-fiscal/scripts/estimadas_email.py`). Campos:
+
+| Campo | Uso |
+|---|---|
+| `classe` | `estimada` (valor ou faixa defensável) ou `a_apurar` (sem estimativa; valor `None`, nunca 0) |
+| `titulo`, `periodo` | Linha do Sumário e do e-mail |
+| `grau` | `Baixo`/`Médio`/`Alto` pela operação e pelo fundamento, não pela falta de documento |
+| `premissa` | Principal premissa (alíquota, carga, enquadramento) com a fonte |
+| `pendencia` | O que falta validar |
+| `documentos` | `[{"documento": nota/período/documento, "conferir": o que será verificado}]` |
+| `faixa` | `[piso, teto]` opcional; o valor estimado precisa estar dentro |
+| `subtotais` | `[{"rotulo", "valor"}]` mostrados à parte (ex.: CIAP após o corte) |
+| `destrava` | Obrigatório em `a_apurar`: o dado que permite calcular |
+| `efeito` | Ex.: aumento de saldo escritural; redução do imposto a recolher |
+| `sobreposicao` / `sobreposicao_externa` | IDs ou análise externa que podem ser o mesmo crédito: o item sai de qualquer subtotal conjunto |
+| `catalogo` ou `papel_trabalho` | Item do Catálogo; sem ele, o papel de trabalho real e `mapeamento_pendente` |
+
+O motor recusa: estimada aprovada (aprovação é a promoção a confirmado), estimada sem
+linhas de origem ou sem memória de cálculo, `a_apurar` com valor/faixa e documento sem
+o que conferir. `totais_por_status[tipo].apresentacao` traz o total confirmado, a
+contagem e o estimado sem sobreposição (uso interno; o e-mail não soma estimativas).
+O layout lista só os confirmados; o quadro de pendentes é montado sem configuração
+(`sumario.pendentes` aceita `aba` e `titulo` opcionais).
+
 ## Evidências e agrupamentos
 
 `tipo=consulta` copia a aba original com suas dinâmicas e troca apenas a fonte por

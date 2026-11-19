@@ -2,7 +2,7 @@
 # e, em cada dinâmica visível, testa a fonte, a atualização (total igual) e o duplo clique. Não altera o arquivo original.
 #
 # Uso: pwsh -File conferir_evidencia.ps1 -Arquivo "<...>.xlsm|xlsx"
-param([Parameter(Mandatory)] [string]$Arquivo)
+param([Parameter(Mandatory)] [string]$Arquivo, [string]$Raiz = '')
 $ErrorActionPreference = 'Stop'
 function Tenta([scriptblock]$__bloco){ for($__t=0;$__t -lt 600;$__t++){ try{ return & $__bloco }catch{ if("$_" -match '0x8001010A|0x80010001|rejeitada|ocupad'){Start-Sleep -Milliseconds 500}else{throw} } }; throw 'timeout do Excel' }
 function Detalha($celula){ [void][System.__ComObject].InvokeMember('ShowDetail',[Reflection.BindingFlags]::SetProperty,$null,$celula,@($true)) }
@@ -71,6 +71,14 @@ finally{
   Start-Sleep 2; EncerrarExcel $meuExcel
   Remove-Item -LiteralPath $dest -Recurse -Force -ErrorAction SilentlyContinue
 }
+# 3. ISS (Tema 118): sem registro rastreável da avaliação, não há "0 falha(s)".
+if(-not $Raiz){ $d=[IO.Path]::GetDirectoryName($Arquivo); while($d -and -not (Test-Path -LiteralPath (Join-Path $d 'especificacao.json'))){ $pai=[IO.Path]::GetDirectoryName($d); if(-not $pai -or $pai -eq $d){$d=$null;break}; $d=$pai }; $Raiz=$d }
+if($Raiz){
+  $pyIss=Join-Path $PSScriptRoot 'validar_iss.py'
+  $py=(Get-Command python -ErrorAction SilentlyContinue).Source; if(-not $py){$py="$env:LOCALAPPDATA\Python\pythoncore-3.14-64\python.exe"}
+  $env:PYTHONIOENCODING='utf-8'
+  foreach($l in @(& $py -I $pyIss $Raiz 2>&1)){ "$l"; if("$l" -like 'FALHA *'){ $falhas++ } }
+}else{ "FALHA ISS: pasta do cliente (especificacao.json) não localizada: não foi possível conferir a avaliação do ISS."; $falhas++ }
 "RESULTADO: $falhas falha(s)"
 
 if($falhas -gt 0){ throw "Conferência reprovada: $falhas falha(s)" }

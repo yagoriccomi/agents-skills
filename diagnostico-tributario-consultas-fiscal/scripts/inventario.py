@@ -6,6 +6,7 @@ Só lê. Imprime (e grava em `2. Diagnóstico\\_Análise das consultas\\inventar
 E-CAC e consultas do MA, o regime da 003, a forma de tributação da 071 e o resumo da Situação Fiscal.
 """
 import argparse, glob, os, re, sys, warnings
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 warnings.filterwarnings("ignore")
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -63,6 +64,19 @@ def ecac(pasta, L):
         L.append(f"- {d}: {n} arquivo(s)" + ("  **(vazio)**" if n == 0 else ""))
     outros = [f for f in os.listdir(e) if os.path.isfile(os.path.join(e, f))]
     L.append(f"- Soltos: {', '.join(o[:50] for o in outros) or 'nenhum'}")
+    # Cobertura do PER/DCOMP: pagamento posterior à última transmissão coletada NÃO pode ser dado como "não pedido".
+    import datetime
+    pp = os.path.join(e, "PERDCOMP")
+    if os.path.isdir(pp):
+        ds = []
+        for f in os.listdir(pp):
+            m = re.search(r"PERDCOMP - (\d\d)-(\d\d)-(\d{4})", f)
+            if m:
+                ds.append(datetime.date(int(m.group(3)), int(m.group(2)), int(m.group(1))))
+        if ds:
+            L.append(f"- **Cobertura do PER/DCOMP coletado: transmissões de {min(ds):%d/%m/%Y} a {max(ds):%d/%m/%Y}.** "
+                     "DARF arrecadado depois da última data NÃO tem checagem de pedido: baixar o Meu PER/DCOMP atualizado "
+                     "no e-CAC antes de propor 'pago a maior', 'saldo' ou 'indébito'.")
 
 
 def consultas(pasta, L):
@@ -131,6 +145,49 @@ def rsf(pasta, L):
             L.append("    " + l.strip()[:150])
 
 
+def atividade(pasta, L):
+    """Contexto da atividade ANTES de ler as consultas: CNAE (cabeçalho das consultas e Situação Fiscal)
+    e principais tomadores da 011 (saídas). Só lê."""
+    dg = os.path.join(pasta, "2. Diagnóstico")
+    cn = None
+    for f in sorted(glob.glob(os.path.join(dg, "0[0-9][0-9] - *.xlsx")) + glob.glob(os.path.join(dg, "*", "0[0-9][0-9] - *.xlsx"))):
+        try:
+            import openpyxl
+            wb = openpyxl.load_workbook(f, read_only=True, data_only=True)
+            for ws in wb:
+                for r in ws.iter_rows(min_row=1, max_row=2, values_only=True):
+                    for c in r:
+                        if isinstance(c, str) and "CNAE" in c:
+                            cn = c.strip(); break
+                    if cn: break
+                if cn: break
+        except Exception:
+            continue
+        if cn: break
+    L.append(f"- Cabeçalho das consultas: {cn}" if cn else "- CNAE: não achado no cabeçalho das consultas (ler o cadastro da Situação Fiscal)")
+    g = glob.glob(os.path.join(dg, "011 - *.xlsx"))
+    if g:
+        try:
+            import openpyxl, collections
+            wb = openpyxl.load_workbook(g[0], read_only=True, data_only=True)
+            rows = list(wb["Base"].iter_rows(values_only=True)); ix = {k: i for i, k in enumerate(rows[0])}
+            ag = collections.defaultdict(float)
+            for r in rows[1:]:
+                ag[(str(r[ix["Nome Participante"]])[:40], str(r[ix["CST Cofins"]]))] += float(r[ix["Vlr Item"]] or 0)
+            L.append("- Principais tomadores nas saídas (011, valor do item por CST):")
+            for (n, cst), v in sorted(ag.items(), key=lambda x: -x[1])[:10]:
+                L.append(f"    {n} | CST {cst} | {v:,.0f}")
+        except Exception as e:
+            L.append(f"- 011: não lida ({e})")
+    try:
+        from validar_iss import validar as _vi
+        fl = _vi(pasta)
+        L.append("- **ISS (Tema 118): avaliação " + ("em dia." if not fl else "PENDENTE: " + fl[0][:140]) + "** (scripts/iss_base.py; validar_iss.py)")
+    except Exception as e:
+        L.append(f"- ISS: validador indisponível ({e})")
+    L.append("- Leia `references/atividade.md` e registre o contexto (atividade, tomadores, cenários setoriais) antes de analisar.")
+
+
 def central(cnpj, L):
     base = os.path.expandvars(r"%LOCALAPPDATA%\CeCAC\clientes")
     if not cnpj or not os.path.isdir(base):
@@ -142,7 +199,7 @@ def central(cnpj, L):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("pasta"); ap.add_argument("--cnpj", default=""); ap.add_argument("--saida", default="")
     a = ap.parse_args(); L = [f"# Inventário — {os.path.basename(a.pasta.rstrip(os.sep))}", ""]
-    for titulo, fn in (("SPEDs (ReceitaBX)", speds), ("E-CAC (pasta do cliente)", ecac), ("Consultas do MA e planilha", consultas), ("Situação Fiscal", rsf)):
+    for titulo, fn in (("SPEDs (ReceitaBX)", speds), ("E-CAC (pasta do cliente)", ecac), ("Consultas do MA e planilha", consultas), ("Atividade e tomadores (contexto)", atividade), ("Situação Fiscal", rsf)):
         L += ["", f"## {titulo}"]; fn(a.pasta, L)
     if a.cnpj:
         L += ["", "## Central"]; central(re.sub(r"\D", "", a.cnpj), L)

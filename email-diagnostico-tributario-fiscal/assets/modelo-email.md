@@ -15,18 +15,27 @@ Concluímos o diagnóstico tributário de [empresa] para [período]. [Indicar do
 | Dado | Informação |
 |---|---|
 | CNPJ | [CNPJ] |
-| Atividade e CNAE | [atividade e código] |
+| Atividade e CNAE | [atividade, código e como a empresa fatura: tomadores principais e modelo da receita, ex.: prefeituras, linha regular, escolar, locação] |
 | Regime de tributação | [Regime confirmado, períodos de vigência e regime do tributo analisado, quando pertinente. Registrar lacunas na nota interna.] |
 | Período analisado | [início a fim] |
 | Faturamento médio mensal | [valor e unidade, com indicação de estimativa quando aplicável] |
 
+[Cenários do setor analisados: um parágrafo ou lista curta com cada cenário setorial verificado (ex.: alíquota zero, crédito presumido, regime cumulativo) e o resultado em uma linha: aplica, não aplica ou depende de documento, com a base legal curta. Inclui o que NÃO se aplica à atividade. Fonte: `contexto.md` do diagnóstico.]
+
 **2. Débitos mensais – Capacidade de monetização**
 
-| Indicador | Período | Valor |
-|---|---|---|
-| [indicador efetivamente apurado; identificar projeção ou média realizada] | [período] | [valor] |
+Débitos declarados na DCTFWeb, [mês inicial] a [mês final] ([n] meses):
 
-[Explicar o significado para a empresa. Quando houver saldo de crédito e utilização anterior, apresentar cada indicador em linha própria. Se não houver indicador apurado, registrar a limitação, sem presumir saldo zero.]
+| Grupo | Total em [n] meses | Média mensal |
+|---|---|---|
+| Previdenciário | [R$] | [R$ mi ou mil] |
+| PIS e COFINS | [R$] | [R$] |
+| IRRF e retenções na fonte | [R$] | [R$] |
+| IRRF sobre JCP (código 5706) | [R$] | [R$] |
+| IRPJ e CSLL | [R$] | [R$ ou —] |
+| **Total** | **[R$]** | **[R$]** |
+
+[Gerar com `scripts/capacidade_monetizacao.py "<pasta do cliente>"`. Manter todas as linhas, inclusive as zeradas. Explicar em uma ou duas frases o significado para a empresa: quais grupos absorvem o crédito de cada oportunidade. Se não houver débitos apurados, registrar a limitação, sem presumir saldo zero.]
 
 **3. Oportunidades identificadas**
 
@@ -41,6 +50,14 @@ Concluímos o diagnóstico tributário de [empresa] para [período]. [Indicar do
 
 [Repetir para cada oportunidade, na ordem do Sumário. Quando uma linha agrupar componentes, descrever seu alcance sem somá-los novamente.]
 
+**Oportunidades estimadas e identificadas — pendentes de validação ([quantidade]).** [Bloco gerado por `scripts/estimadas_email.py`. Não integram o total confirmado nem a tabela de distribuição; sem subtotal conjunto.]
+
+| Oportunidade | Período | Valor estimado | Risco | Situação |
+|---|---|---|---|---|
+| [título] | [período] | [valor, faixa ou "valor a apurar"] | [grau] | [estimada — pendente de validação / identificada — valor a apurar] |
+
+- **[Título] — [valor ou faixa].** [Premissa principal. Subtotais à parte, se houver. Efeito esperado (ex.: aumento de saldo escritural). Possível sobreposição. O que falta para confirmar.]
+
 **Riscos identificados — [quantidade e total].**
 
 - **[Título do risco] — [valor].** [Origem e consequência documentada.]
@@ -51,7 +68,7 @@ Concluímos o diagnóstico tributário de [empresa] para [período]. [Indicar do
 
 - **[Documento solicitado].** [Informar período, operações, finalidade e oportunidade afetada. Mencionar relação anexa após conferir sua disponibilidade, quantidade e conteúdo.]
 
-[Repetir para os demais documentos necessários. Se não houver pendências documentais, informar isso.]
+[Repetir para os demais documentos necessários. Incluir os pedidos das oportunidades estimadas por nota, período ou documento, com o que será conferido em cada um. Se não houver pendências documentais, informar isso.]
 
 **5. Termo de autorização**
 

@@ -46,6 +46,14 @@ function Centavos($v){
   if($v -is [double] -or $v -is [single]){$v=[decimal]::Parse(([double]$v).ToString('G15',[Globalization.CultureInfo]::InvariantCulture),[Globalization.NumberStyles]::Float,[Globalization.CultureInfo]::InvariantCulture)}
   return [math]::Round([decimal]$v,2,[MidpointRounding]::AwayFromZero)
 }
+# Termo: a autorização é a DECISÃO COMERCIAL registrada no layout (decisao_comercial.autorizado ou autorizacao_termo).
+# Sem decisão expressa = 'Não' (não autorizado até decisão; não é rejeição definitiva). Nunca herdada do modelo nem derivada do grau.
+function DecisaoTermo($l){
+  $d=$(if($l.decisao_comercial -and $l.decisao_comercial.autorizado){[string]$l.decisao_comercial.autorizado}elseif($l.autorizacao_termo){[string]$l.autorizacao_termo}else{'Não'})
+  if($d -cnotin 'Sim','Não'){throw "Termo: decisão inválida '$d' para o item '$($l.item)'"}
+  if($d -eq 'Sim' -and $l.tipo -eq 'Oportunidade' -and ($l.grau -eq 'Alto' -or [string]$l.situacao -match '^\s*Tese judicial')){throw "Termo: item '$($l.item)' (grau Alto/tese judicial) não pode constar como autorizado no Termo administrativo"}
+  return $d
+}
 function Igual($real,$previsto,[string]$rotulo){
   if($null -eq $real -or -not ($real -is [double] -or $real -is [decimal] -or $real -is [int])){throw "$rotulo sem valor numérico"}
   if((Centavos $real) -ne (Centavos $previsto)){throw "$rotulo : $real != $previsto"}
@@ -110,6 +118,52 @@ try{
       $abertos[$arquivo]=Espera $xl (Split-Path $abrir -Leaf)
     };return $abertos[$arquivo]
   }
+  # Padrão visual da evidência documental (Diego, 15/11/2026): título, cabeçalho azul, datas mm/aaaa, valores 0,00, larguras, bordas,
+  # blocos Fonte/Cálculo/Verificação abaixo da tabela, valor do achado em destaque, cor da aba e painel congelado.
+  function FormatarDocumentalInterno($ws,$ev,$a){
+    $fx=[regex]::Match([string]$ev.faixa_origem,'^([A-Z]+)(\d+):([A-Z]+)(\d+)$');if(-not $fx.Success){throw "$($a.id): faixa_origem inválida"}
+    function NumCol([string]$s){$n=0;foreach($ch in $s.ToCharArray()){$n=$n*26+([int]$ch-64)};$n}
+    $ultCol=(NumCol $fx.Groups[3].Value)-(NumCol $fx.Groups[1].Value)+1
+    $ult=3+([int]$fx.Groups[4].Value-[int]$fx.Groups[2].Value)
+    $ws.Cells.Font.Name='Calibri';$ws.Cells.Font.Size=10
+    $tit=$(if($ev.titulo){[string]$ev.titulo}else{[string]$a.id+' — '+[string]$a.tema});$ws.Range('A2').Value2=$tit
+    $ws.Range('A2').Font.Bold=$true;$ws.Range('A2').Font.Size=14;$ws.Range($ws.Cells.Item(2,1),$ws.Cells.Item(2,$ultCol)).Interior.Color=16512495
+    $cab=$ws.Range($ws.Cells.Item(3,1),$ws.Cells.Item(3,$ultCol))
+    $cab.Interior.Color=7884319;$cab.Font.Color=16777215;$cab.Font.Bold=$true;$cab.WrapText=$true;$cab.HorizontalAlignment=-4108;$cab.VerticalAlignment=-4108
+    $corpo=$ws.Range($ws.Cells.Item(4,1),$ws.Cells.Item($ult,$ultCol))
+    $corpo.Borders.LineStyle=1;$corpo.Borders.Color=12566463;$cab.Borders.LineStyle=1;$cab.Borders.Color=12566463
+    for($c=1;$c -le $ultCol;$c++){
+      $h=[string]$ws.Cells.Item(3,$c).Value2;$col=$ws.Range($ws.Cells.Item(4,$c),$ws.Cells.Item($ult,$c));$amostra=$ws.Cells.Item(4,$c)
+      if($h -match '^Per' -or [string]$amostra.NumberFormat -match 'y|a{2,}'){ $ano=[string]$xl.International(19);$col.NumberFormatLocal=('mm/'+($ano*4));$col.HorizontalAlignment=-4108;$null=$ws.Columns.Item($c).ColumnWidth=11 }
+      elseif($amostra.Value2 -is [double] -and $h -notmatch '^Ano'){ $col.NumberFormatLocal=('#'+[string]$xl.International(4)+'##0'+[string]$xl.International(3)+'00');$col.HorizontalAlignment=-4152;$null=$ws.Columns.Item($c).ColumnWidth=16 }
+      elseif($amostra.Value2 -is [double]){ $col.NumberFormat='0';$col.HorizontalAlignment=-4108;$null=$ws.Columns.Item($c).ColumnWidth=9 }
+      else{ $col.WrapText=$true;$col.VerticalAlignment=-4160;$null=$ws.Columns.Item($c).ColumnWidth=[math]::Min(55,[math]::Max(16,[math]::Round(($ws.Range($ws.Cells.Item(3,$c),$ws.Cells.Item($ult,$c)).Value2 | ForEach-Object {([string]$_).Length} | Measure-Object -Maximum).Maximum*0.9))) }
+    }
+    $ws.Range($ws.Cells.Item(4,1),$ws.Cells.Item($ult,$ultCol)).VerticalAlignment=-4160
+    $null=$ws.Rows.Item(3).RowHeight=32;$null=$ws.Range("4:$ult").EntireRow.AutoFit()
+    $r=$ult+2
+    foreach($par in @(@('Fonte',$ev.fonte),@('Cálculo',$ev.calculo),@('Verificação',$ev.verificacao))){
+      if($par[1]){
+        $ws.Cells.Item($r,1).Value2=[string]$par[0];$ws.Cells.Item($r,1).Font.Bold=$true;$ws.Cells.Item($r,1).VerticalAlignment=-4160
+        $faixa=$ws.Range($ws.Cells.Item($r,2),$ws.Cells.Item($r,$ultCol));$faixa.Merge();$ws.Cells.Item($r,2).Value2=([string[]]@($par[1]) -join [Environment]::NewLine)
+        $faixa.WrapText=$true;$faixa.VerticalAlignment=-4160
+        $linhas=[math]::Max(1,[math]::Ceiling(([string]$par[1]).Length/ [math]::Max(40,$ultCol*14)));$null=$ws.Rows.Item($r).RowHeight=15*$linhas+4;$r++
+      }
+    }
+    try{$ws.Tab.Color=$(if([string]$a.tipo -eq 'Oportunidade'){5287936}else{192})}catch{}
+    try{$null=$ws.Activate();$w=$xl.ActiveWindow;$w.DisplayGridlines=$false;$w.Zoom=90;$w.FreezePanes=$false;$w.SplitColumn=0;$w.SplitRow=3;$w.FreezePanes=$true}catch{}
+    try{$ws.PageSetup.Orientation=2;$ws.PageSetup.Zoom=$false;$ws.PageSetup.FitToPagesWide=1;$ws.PageSetup.FitToPagesTall=$false}catch{}
+  }
+  function EstilizarValorInterno($ws,$ev){
+    $cv=$ws.Range([string]$ev.celula_valor);$rot=$cv.Offset(0,-1)
+    $rot.Font.Bold=$true;$rot.HorizontalAlignment=-4152;$cv.Font.Bold=$true;$cv.NumberFormatLocal=('"R$" #'+[string]$xl.International(4)+'##0'+[string]$xl.International(3)+'00');$cv.Interior.Color=10092543
+    $cv.Borders.LineStyle=1;$rot.Borders.LineStyle=1;$null=$ws.Columns.Item($cv.Column).ColumnWidth=18;$null=$ws.Columns.Item($rot.Column).ColumnWidth=22
+  }
+  function ComRepeticao([scriptblock]$bloco){
+    for($i=1;$i -le 40;$i++){ try{ & $bloco; return }catch{ if($i -eq 40){throw}; Start-Sleep -Milliseconds 600 } }
+  }
+  function FormatarDocumental($ws,$ev,$a){ ComRepeticao { FormatarDocumentalInterno $ws $ev $a } }
+  function EstilizarValor($ws,$ev){ ComRepeticao { EstilizarValorInterno $ws $ev } }
   foreach($nome in $m.abas_remover){$null=$wb.Worksheets.Item([string]$nome).Delete()}
   foreach($grupo in $m.linhas){foreach($a in $grupo.componentes){
     $ev=$a.evidencia;$origem=AbrirOrigem ([string]$ev.arquivo)
@@ -118,6 +172,7 @@ try{
       if($origem.Worksheets.Item([string]$ev.aba_origem).PivotTables().Count){throw "$($a.id): aba com dinâmica exige evidência do tipo consulta"}
       $ws=$wb.Worksheets.Add([Type]::Missing,$wb.Worksheets.Item($wb.Worksheets.Count));$ws.Name=[string]$a.aba
       $null=$origem.Worksheets.Item([string]$ev.aba_origem).Range([string]$ev.faixa_origem).Copy($ws.Range('A3'))
+      FormatarDocumental $ws $ev $a
     }else{
       $null=$origem.Worksheets.Item([string]$ev.aba_origem).Copy([Type]::Missing,$wb.Worksheets.Item($wb.Worksheets.Count));Pronto $xl
       # After da última aba pode inserir antes de uma veryHidden; usar ActiveSheet.
@@ -127,10 +182,12 @@ try{
       foreach($pt in $pivots){
         for($n=1;$n -le $pt.CalculatedFields().Count;$n++){$cf=$pt.CalculatedFields().Item($n);if([string]$cf.Name -in $a.colunas){throw "Colisão entre coluna da base e campo calculado: $($cf.Name)"}}
       }
-      SemSegmentacao $wb $ws.Name
       $baseOrigem=AbrirOrigem ([string]$a.base)
-      $null=$baseOrigem.Worksheets.Item(1).Copy($ws);Pronto $xl;$bs=$xl.ActiveSheet;$bs.Name=[string]$a.base_aba
-      $tb=Tenta{$bs.ListObjects.Add(1,$bs.Range('A1').CurrentRegion,[Type]::Missing,1)};Tenta{$tb.Name=[string]$a.tabela}|Out-Null
+      $null=$baseOrigem.Worksheets.Item(1).Copy($ws);Pronto $xl
+      # A cópia entra logo antes da aba de evidência: não depende de ActiveSheet (que às vezes não era a base e quebrava o ListObjects.Add).
+      $bs=Tenta{$wb.Worksheets.Item([int]$ws.Index-1)};$bs.Name=[string]$a.base_aba
+      $tb=$null;for($tent=1;$tent -le 12 -and -not $tb;$tent++){ try{ Pronto $xl;$tb=$bs.ListObjects.Add(1,$bs.Range('A1').CurrentRegion,[Type]::Missing,1) }catch{ if($tent -eq 12){throw};Start-Sleep -Milliseconds 700 } }
+      Tenta{$tb.Name=[string]$a.tabela}|Out-Null
       $null=$wb.Activate();$null=$bs.Activate()
       $fonte=(EnderecoAba $bs.Name)+'!'+$tb.Range.Address($true,$true,-4150)
       $pc=$wb.PivotCaches().Create(1,$fonte);$primeira=$null
@@ -139,11 +196,14 @@ try{
         foreach($campo in $ev.liberar){Tenta{$null=$pt.PivotFields([string]$campo).ClearAllFilters()}|Out-Null}
         Tenta{$null=$pt.RefreshTable()}|Out-Null
       }
+      # Segmentação só sai depois de a dinâmica trocar o cache: com o cache original salvo sem dados, o Delete falha.
+      SemSegmentacao $wb $ws.Name
       $bs.Visible=0
     }
     foreach($faixa in $ev.limpar){$null=$ws.Range([string]$faixa).ClearContents()}
     if($ev.formulas){foreach($formula in $ev.formulas.PSObject.Properties){$ws.Range($formula.Name).Formula=[string]$formula.Value}}
-    if($ev.titulo){$ws.Range('A2').Value2=[string]$ev.titulo}
+    if($ev.titulo -and $ev.tipo -ne 'documental'){$ws.Range('A2').Value2=[string]$ev.titulo}
+    if($ev.tipo -eq 'documental'){EstilizarValor $ws $ev}
     Link $ws 'A1' ((EnderecoAba $m.sumario.aba)+'!A1') 'Voltar ao Sumário'
     $ws.Range('A1').Interior.Color=7884319;$ws.Range('A1').Font.Color=16777215
     Tenta{$xl.Calculate()}|Out-Null
@@ -187,6 +247,41 @@ try{
     $xl.Calculate()
     Igual $lo.TotalsRowRange.Cells.Item(1,[int]$cfg.colunas.valor).Value2 $m.totais.($cfg.tipo) 'Total Sumário'
   }
+  # Regra de 16/11/2026: oportunidade com indício concreto vai ao Sumário mesmo sem XML/documento,
+  # em quadro próprio abaixo das tabelas, FORA do total confirmado e fora do Termo.
+  $pendConf=@()
+  $pend=@($m.pendentes_validacao | Where-Object {$_})
+  if($pend.Count){
+    $qp=$m.quadro_pendentes
+    $alvo=$(if($qp.aba){$wb.Worksheets.Item([string]$qp.aba)}else{$sum})
+    $ur=$alvo.UsedRange;$ini=$ur.Row+$ur.Rows.Count+2
+    $alvo.Cells.Item($ini,2).Value2=[string]$qp.titulo
+    $alvo.Cells.Item($ini,2).Font.Bold=$true;$alvo.Cells.Item($ini,2).Font.Size=12
+    $alvo.Cells.Item($ini+1,2).Value2='Valores estimados ou a apurar, sujeitos à validação técnica e documental. Não integram o total confirmado nem o Termo de Autorização.'
+    $alvo.Cells.Item($ini+1,2).Font.Italic=$true
+    $cab=@('Nº','Oportunidade','Situação','Período','Valor estimado / faixa (R$)','Risco','Principal premissa','Pendência de validação','Documentos a enviar','Sobreposição / efeito','Referência')
+    $r0=$ini+2
+    for($c=0;$c -lt $cab.Count;$c++){$alvo.Cells.Item($r0,$c+2).Value2=$cab[$c]}
+    $hdr=$alvo.Range($alvo.Cells.Item($r0,2),$alvo.Cells.Item($r0,$cab.Count+1))
+    $hdr.Interior.Color=7884319;$hdr.Font.Color=16777215;$hdr.Font.Bold=$true;$hdr.WrapText=$true
+    $n=0
+    foreach($p in $pend){
+      $n++;$r=$r0+$n
+      $vals=@(("P"+$n),[string]$p.titulo,[string]$p.rotulo_classe,[string]$p.periodo,[string]$p.valor_texto,[string]$p.grau,[string]$p.premissa,[string]$p.pendencia,[string]$p.documentos,(([string]$p.sobreposicao+' '+[string]$p.efeito).Trim()),[string]$p.referencia)
+      for($c=0;$c -lt $vals.Count;$c++){$cel=$alvo.Cells.Item($r,$c+2);$cel.NumberFormat='@';$cel.Value2=$vals[$c]}
+      if([string]$alvo.Cells.Item($r,6).Value2 -ne [string]$p.valor_texto){throw "Quadro de pendentes: valor divergente em $($p.id)"}
+      $pendConf+=[pscustomobject]@{id=$p.id;classe=$p.classe;valor=$p.valor;linha=$r}
+    }
+    $tab=$alvo.Range($alvo.Cells.Item($r0,2),$alvo.Cells.Item($r0+$n,$cab.Count+1))
+    $tab.Borders.LineStyle=1;$tab.Borders.Color=12566463;$tab.VerticalAlignment=-4160
+    $alvo.Range($alvo.Cells.Item($r0+1,2),$alvo.Cells.Item($r0+$n,$cab.Count+1)).WrapText=$true
+    $rt=$r0+$n+1
+    $alvo.Cells.Item($rt,2).Value2='Total confirmado (não inclui o quadro acima)'
+    $alvo.Cells.Item($rt,2).Font.Bold=$true
+    $alvo.Cells.Item($rt,6).Value2=[double]$m.totais.Oportunidade;$alvo.Cells.Item($rt,6).NumberFormatLocal='#'+[string]$xl.International(4)+'##0'+[string]$xl.International(3)+'00'
+    Igual $alvo.Cells.Item($rt,6).Value2 $m.totais.Oportunidade 'Total confirmado no quadro de pendentes'
+    try{ if([string]$alvo.PageSetup.PrintArea){$alvo.PageSetup.PrintArea=$alvo.Range($alvo.Range([string]$alvo.PageSetup.PrintArea).Cells.Item(1,1),$alvo.Cells.Item($rt,$cab.Count+1)).Address()} }catch{}
+  }
   if($m.termo){
     $termo=$wb.Worksheets.Item([string]$m.termo.aba)
     # Localizar pelo texto, de baixo para cima; números fixos não sobrevivem à inserção de linhas.
@@ -203,8 +298,7 @@ try{
       while($atual -lt $linhas.Count){$null=$termo.Rows.Item($cab+$atual).Copy();$null=$termo.Rows.Item($cab+$atual+1).Insert(-4121);$atual++}
       for($i=0;$i -lt $linhas.Count;$i++){
         $l=$linhas[$i];$r=$cab+$i+1
-        if($l.tipo -eq 'Oportunidade' -and $l.grau -eq 'Alto'){$termo.Range(($cfg.coluna_autorizacao+$r)).Value2='Não'}
-        elseif($l.autorizacao_termo){$termo.Range(($cfg.coluna_autorizacao+$r)).Value2=[string]$l.autorizacao_termo}
+        $termo.Range(($cfg.coluna_autorizacao+$r)).Value2=(DecisaoTermo $l)
         $termo.Rows.Item($r).AutoFit()
       }
     }
@@ -220,12 +314,20 @@ try{
       $totalTermo=0.0
       for($i=0;$i -lt $linhas.Count;$i++){
         $r=$cab+$i+1;$l=$linhas[$i];$autorizado=[string]$termo.Range(($cfg.coluna_autorizacao+$r)).Value2
+        # A conferência compara o arquivo com a decisão REGISTRADA (não com ele mesmo).
+        $registrada=DecisaoTermo $l
+        if($autorizado -ne $registrada){throw "Termo: autorização do item '$($l.item)' é '$autorizado' no arquivo e '$registrada' na decisão registrada"}
         $valorTermo=$termo.Range(($cfg.coluna_valor+$r)).Value2
         if($autorizado -eq 'Sim'){Igual $valorTermo $l.valor 'Registro x Termo';$totalTermo += [double]$l.valor}
         elseif($valorTermo -and [double]$valorTermo -ne 0){throw 'Termo soma item não autorizado'}
       }
       Igual $termo.Range(($cfg.coluna_valor+$fim)).Value2 ([math]::Round($totalTermo,2)) 'Total Termo'
-      $termoConferencia+=[pscustomobject]@{tipo=$cfg.tipo;linhas=$linhas.Count;total_autorizado=$totalTermo;ok=$true}
+      # Valores do Termo são estimativas: o total precisa estar rotulado como estimado, nunca como crédito confirmado.
+      $rotulo=[string]$termo.Range(($cfg.coluna_total+$fim)).Value2
+      $rotuloEstimado=($rotulo -match 'ESTIMAD')
+      if(-not $rotuloEstimado){Write-Warning "Termo: total '$rotulo' não está rotulado como estimado"}
+      $decisoes=@($linhas | ForEach-Object {[pscustomobject]@{item=$_.item;grau=$_.grau;autorizado=(DecisaoTermo $_)}})
+      $termoConferencia+=[pscustomobject]@{tipo=$cfg.tipo;linhas=$linhas.Count;total_autorizado=$totalTermo;rotulo_estimado=$rotuloEstimado;decisoes=$decisoes;ok=$true}
     }
   }
   # Fontes copiadas podem trazer nomes definidos e vínculos para a pasta de origem.
@@ -249,10 +351,17 @@ try{
   if(Test-Path -LiteralPath $tempFontes){try{Remove-Item -LiteralPath $tempFontes -Recurse -Force}catch{}}
 }
 if(-not $ok){throw 'Montagem não concluída'}
-$prova=@(& (Join-Path $PSScriptRoot 'conferir_evidencia.ps1') -Arquivo $m.candidato)
-$prova | Set-Content -LiteralPath (Join-Path $out 'conferir_evidencia.log') -Encoding utf8
-if(($prova -join "`n") -notmatch 'RESULTADO: 0 falha\(s\)'){throw 'Evidência não passou na conferência'}
-$rel=[ordered]@{totais=$m.totais;componentes=$conferencia;termo=$termoConferencia;falhas=0;publicado=$false;candidato=$m.candidato}
+# A conferência abre outro Excel logo após a montagem: até 3 tentativas com espera, e o log sempre é gravado (antes só se passasse).
+$prova=@()
+for($tent=1;$tent -le 3;$tent++){
+  Start-Sleep -Seconds ($tent*4)
+  # Processo separado e limpo: rodar dentro do processo da montagem reprovava com 1 falha o mesmo arquivo que passa isolado.
+  try{ $prova=@(& pwsh -NoProfile -File (Join-Path $PSScriptRoot 'conferir_evidencia.ps1') -Arquivo $m.candidato -Raiz ([IO.Path]::GetDirectoryName([string]$m.especificacao)) 2>&1 | ForEach-Object {"$_"}) }catch{ $prova=@($prova)+@("TENTATIVA $tent REPROVADA: $_") }
+  $prova | Set-Content -LiteralPath (Join-Path $out 'conferir_evidencia.log') -Encoding utf8
+  if(($prova -join "`n") -match 'RESULTADO: 0 falha\(s\)'){break}
+}
+if(($prova -join "`n") -notmatch 'RESULTADO: 0 falha\(s\)'){throw 'Evidência não passou na conferência (ver conferir_evidencia.log)'}
+$rel=[ordered]@{totais=$m.totais;componentes=$conferencia;termo=$termoConferencia;pendentes_validacao=$pendConf;falhas=0;publicado=$false;candidato=$m.candidato}
 if($Publicar){
   Fechado $m.destino
   if((Hash $m.destino) -ne $hashDestino){throw 'Destino mudou durante a montagem: oficial preservado'}
@@ -264,4 +373,4 @@ if($Publicar){
   Copy-Item -LiteralPath $m.candidato -Destination $m.destino -Force;$rel.publicado=$true
 }
 $rel | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath $m.conferencia -Encoding utf8
-$rel | ConvertTo-Json -Depth 3
+$rel | ConvertTo-Json -Depth 6
