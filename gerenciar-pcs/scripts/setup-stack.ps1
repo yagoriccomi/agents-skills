@@ -204,6 +204,26 @@ console.log('Regra do caveman gravada no AGENTS.md.');
         if ($LASTEXITCODE -ne 0) { $agentFailures += 'codex: regra do caveman no AGENTS.md' }
         Remove-Item $ruleFile -Force
     }
+    # Regra global de uso das skills: as skills da Master sao neutras de plataforma, e este
+    # bloco diz ao Codex como le-las (ferramentas dele, sem a ferramenta Skill do Claude).
+    Write-Step 'Codex: regra de uso das skills no AGENTS.md'
+    $skillsRuleScript = @'
+const fs = require('fs');
+const target = process.argv[2];
+const BEGIN = '<!-- uso-das-skills:begin (setup-stack) -->', END = '<!-- uso-das-skills:end -->';
+const TEXT = "## Uso das skills\n\nAs instru\u00e7\u00f5es do usu\u00e1rio prevalecem sobre as conven\u00e7\u00f5es de qualquer skill. Aplique somente as etapas pertinentes ao pedido e respeite autoriza\u00e7\u00f5es j\u00e1 dadas, inclusive limites de somente leitura ou gest\u00e3o de Jira. Carregar uma skill n\u00e3o autoriza implementar c\u00f3digo, publicar mensagens, mudar infraestrutura ou executar integra\u00e7\u00f5es adicionais.\n\nUse as ferramentas dispon\u00edveis na sess\u00e3o: `rg` para buscas, `rg --files` para invent\u00e1rio e `apply_patch` ou edi\u00e7\u00e3o de arquivos para altera\u00e7\u00f5es. Refer\u00eancias relativas partem da pasta da skill. Ao citar outra skill, leia o `SKILL.md` dela; n\u00e3o h\u00e1 uma ferramenta gen\u00e9rica `Skill` obrigat\u00f3ria. No Windows, use PowerShell ou um Bash dispon\u00edvel explicitamente, sem misturar sintaxes. Apresente decis\u00f5es e evid\u00eancias de forma concisa.";
+const current = fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : '';
+if (current.includes(BEGIN) || /^## Uso das skills\s*$/m.test(current)) { console.log('Regra de uso das skills ja esta no AGENTS.md.'); process.exit(0); }
+if (current && !fs.existsSync(target + '.bak-setup-stack')) fs.copyFileSync(target, target + '.bak-setup-stack');
+const block = BEGIN + '\n' + TEXT + '\n' + END + '\n';
+fs.writeFileSync(target, (current ? current.replace(/\s*$/, '\n\n') : '') + block, 'utf8');
+console.log('Regra de uso das skills gravada no AGENTS.md.');
+'@
+    $skillsRuleFile = Join-Path $env:TEMP 'setup-stack-codex-skills-rule.cjs'
+    [IO.File]::WriteAllText($skillsRuleFile, $skillsRuleScript)
+    & node $skillsRuleFile (Join-Path $env:USERPROFILE '.codex\AGENTS.md')
+    if ($LASTEXITCODE -ne 0) { $agentFailures += 'codex: regra de uso das skills no AGENTS.md' }
+    Remove-Item $skillsRuleFile -Force
     Write-Host 'Codex: na primeira sessao, rode /hooks e confie nos hooks novos.' -ForegroundColor Yellow
 }
 

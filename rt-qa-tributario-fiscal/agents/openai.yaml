@@ -1,4 +1,4 @@
 interface:
-  display_name: "Rt qa tributario"
-  short_description: "Revisor tributario senior que valida outputs contra hierarquia de fontes legais ANTES de q"
-  default_prompt: "Use $rt-qa-tributario-fiscal para a tarefa abaixo."
+  display_name: "RT: revisão tributária (QA)"
+  short_description: "Valida entregas contra as fontes legais antes do envio"
+  default_prompt: "Use $rt-qa-tributario-fiscal para revisar este material contra as fontes legais primárias e emitir o veredicto antes da entrega ao cliente."

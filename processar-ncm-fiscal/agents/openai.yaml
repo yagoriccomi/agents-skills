@@ -1,4 +1,4 @@
 interface:
-  display_name: "Processar ncm"
-  short_description: "Roda os scripts de NCM em \\\\truenas.local\\Tools\\Script para Processar NCM\\: processar-ncm"
-  default_prompt: "Use $processar-ncm-fiscal para a tarefa abaixo."
+  display_name: "Processar NCM"
+  short_description: "Consolida consultas de NCM e gera as tabelas dinâmicas"
+  default_prompt: "Use $processar-ncm-fiscal para processar o NCM das consultas desta pasta e gerar o 000 - Processamento de NCM."

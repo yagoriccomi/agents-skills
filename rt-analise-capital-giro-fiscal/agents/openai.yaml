@@ -1,4 +1,4 @@
 interface:
-  display_name: "Rt analise capital giro"
-  short_description: "Calcula o impacto do split payment (retenção automática de IBS/CBS) sobre o capital de gir"
-  default_prompt: "Use $rt-analise-capital-giro-fiscal para a tarefa abaixo."
+  display_name: "RT: capital de giro"
+  short_description: "Impacto do split payment no capital de giro"
+  default_prompt: "Use $rt-analise-capital-giro-fiscal para calcular o impacto do split payment de IBS/CBS no capital de giro desta empresa."

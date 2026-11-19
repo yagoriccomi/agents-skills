@@ -1,4 +1,4 @@
 interface:
-  display_name: "Rt analise fornecedores"
-  short_description: "Analisa impacto da cadeia de fornecedores na reforma tributária -- identifica fornecedores"
-  default_prompt: "Use $rt-analise-fornecedores-fiscal para a tarefa abaixo."
+  display_name: "RT: fornecedores"
+  short_description: "Perda de crédito por regime dos fornecedores na reforma"
+  default_prompt: "Use $rt-analise-fornecedores-fiscal para analisar a cadeia de fornecedores desta empresa por regime e calcular a perda de crédito na reforma tributária."
