@@ -1,4 +1,4 @@
 interface:
-  display_name: "Gerenciar pcs"
-  short_description: "Frota de PCs por SSH (beatriz, diego, fabio) — inventaria, sincroniza skills com a Master"
-  default_prompt: "Use $gerenciar-pcs para a tarefa abaixo."
+  display_name: "Gerenciar a frota de PCs"
+  short_description: "Inventário, sync de skills e comandos por SSH na frota"
+  default_prompt: "Use $gerenciar-pcs para inventariar a frota e aplicar esta alteração nos PCs indicados, conferindo o resultado em cada host."

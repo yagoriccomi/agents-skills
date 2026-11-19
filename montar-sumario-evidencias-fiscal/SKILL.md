@@ -11,7 +11,7 @@ Usar em conjunto com a skill irmã `diagnostico-tributario-consultas-fiscal` no 
 & "$env:LOCALAPPDATA\Python\pythoncore-3.14-64\python.exe" -I "<skill>\scripts\apresentar.py" "<pacote>" "<layout.json>"
 ```
 
-O layout segue `references/fluxo-registro.md` da skill principal. Declarar uma linha e uma aba por ID aprovado. A chave `numero_exibido` da linha e a posição `colunas.numero` da tabela permitem exibir a numeração do cliente. Os nomes definidos `Linha_<id>` e `Achado_<id>` apontam para a linha do Sumário e a célula de resultado da evidência.
+O layout segue `../diagnostico-tributario-consultas-fiscal/references/fluxo-registro.md` (skill principal). Declarar uma linha e uma aba por ID aprovado. A chave `numero_exibido` da linha e a posição `colunas.numero` da tabela permitem exibir a numeração do cliente. Os nomes definidos `Linha_<id>` e `Achado_<id>` apontam para a linha do Sumário e a célula de resultado da evidência.
 
 Copiar a aba da consulta, manter a dinâmica e apontá-la para a base interna recortada. Na configuração de evidência, `medidas` pode declarar `chave`, `campo`, `titulo` e `equivalentes` para medidas de soma. Usar equivalência somente após verificar a fórmula e a origem. A rotina conserva medidas existentes e acrescenta as necessárias. As fórmulas configuradas podem usar `{chave}` para referenciar a legenda efetiva da medida. O quadro explicativo, o enquadramento e o fundamento ficam no Sumário.
 

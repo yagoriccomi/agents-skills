@@ -1,4 +1,4 @@
 interface:
-  display_name: "Pesquisa"
-  short_description: "Versão evoluída do /pesquisa com 4 melhorias"
-  default_prompt: "Use $pesquisa para a tarefa abaixo."
+  display_name: "Pesquisa em funil"
+  short_description: "Pesquisa web em 3 níveis com relatório salvo em .md"
+  default_prompt: "Use $pesquisa para pesquisar este tema em funil, pedindo minha aprovação entre os níveis e salvando o relatório final."

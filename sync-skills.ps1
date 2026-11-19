@@ -19,6 +19,13 @@
     (marca de skill multiplataforma). Sem a marca, a copia do Codex e preservada. Skill que
     ainda nao existe no Codex e copiada normalmente. Use -ForceCodex para espelhar tudo.
 
+    Skills que sairam do Master sao removidas de todos os destinos, Codex inclusive. Vale
+    para as que constavam no manifest da ultima execucao e para os nomes listados em
+    skills-removidas.txt (renomeadas ou aposentadas; cobre maquinas que nunca rodaram o
+    sync com o nome antigo no manifest).
+
+    Antes de copiar, roda validar-skills.ps1 e aborta se ele apontar erro de estrutura.
+
     Tambem instala/atualiza os 3 presets de subagentes da skill executar-projeto (leve, medio, alto):
         Claude CLI  : %USERPROFILE%\.claude\agents\{leve,medio,alto}.agent.md
         Antigravity : %USERPROFILE%\.gemini\config\agents\{leve,medio,alto}.md
@@ -36,6 +43,9 @@
 .PARAMETER ForceCodex
     Espelha no Codex tambem as skills sem agents\openai.yaml (sobrescreve adaptacoes do Codex).
 
+.PARAMETER SkipValidation
+    Nao roda o validar-skills.ps1 antes do sync.
+
 .PARAMETER WhatIf
     Simula: nao copia e nao apaga; so mostra o que faria.
 #>
@@ -44,6 +54,7 @@ param(
     [string]$DesktopSkillsPath = '',
     [switch]$ForceDesktopCopy,
     [switch]$ForceCodex,
+    [switch]$SkipValidation,
     [switch]$WhatIf
 )
 
@@ -87,6 +98,8 @@ function Copy-AgentPresets([string]$label, [string]$srcDir, [string]$filter, [st
     }
 }
 $ManifestPath  = Join-Path $Master '.sync-skills.manifest.json'
+$RetiredPath   = Join-Path $Master 'skills-removidas.txt'
+$ValidatorPath = Join-Path $Master 'validar-skills.ps1'
 
 function Get-SkillNames([string]$root) {
     if ([string]::IsNullOrEmpty($root) -or -not (Test-Path -LiteralPath $root)) { return @() }
@@ -146,12 +159,25 @@ try {
     Write-Dim ("Skills no Master: {0}" -f $masterSkills.Count)
     Write-Dim ($masterSkills -join ', ')
 
+    if ($SkipValidation) { Write-Warn 'Validacao pulada (-SkipValidation).' }
+    elseif (-not (Test-Path -LiteralPath $ValidatorPath)) { Write-Warn 'validar-skills.ps1 ausente: sync segue sem validacao.' }
+    else {
+        Write-Head 'VALIDACAO  estrutura das skills do Master'
+        & powershell -NoProfile -ExecutionPolicy Bypass -File $ValidatorPath -Root $Master
+        if ($LASTEXITCODE -ne 0) { Write-Bad 'Corrija os erros acima ou use -SkipValidation. Nada foi copiado.'; exit 1 }
+    }
+
     $prev = @()
     if (Test-Path -LiteralPath $ManifestPath) {
         try { $prev = @((Get-Content -LiteralPath $ManifestPath -Raw -ErrorAction Stop | ConvertFrom-Json).skills) }
         catch { $prev = @() }
     }
-    $stale = @($prev | Where-Object { $masterSkills -notcontains $_ })
+    $retired = @()
+    if (Test-Path -LiteralPath $RetiredPath) {
+        $retired = @(Get-Content -LiteralPath $RetiredPath | ForEach-Object { $_.Trim() } |
+            Where-Object { $_ -and -not $_.StartsWith('#') })
+    }
+    $stale = @(@($prev) + $retired | Where-Object { $masterSkills -notcontains $_ } | Sort-Object -Unique)
     if ($stale.Count -gt 0) { Write-Warn ("Skills que sairam do Master e serao removidas dos destinos: {0}" -f ($stale -join ', ')) }
 
     $deskPath     = Resolve-DesktopSkills $masterSkills
@@ -207,7 +233,7 @@ try {
             else { Write-Bad "falha ao espelhar: $s" }
         }
         foreach ($s in $stale) {
-            if ($t.Name -eq 'Codex' -and -not $ForceCodex) { Write-Warn "nao removida do Codex (use -ForceCodex): $s"; continue }
+            if (-not (Test-Path -LiteralPath (Join-Path $t.Path $s))) { continue }
             if (Remove-MirrorSkill $s $t.Path) { Write-Warn "removida (saiu do Master): $s" }
             else { Write-Bad "falha ao remover: $s" }
         }

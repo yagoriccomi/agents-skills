@@ -1,4 +1,4 @@
 interface:
-  display_name: "Rt precificacao"
-  short_description: "Skill de precificação inteligente para a reforma tributária brasileira"
-  default_prompt: "Use $rt-precificacao-fiscal para a tarefa abaixo."
+  display_name: "RT: precificação"
+  short_description: "Preço de venda e de compra na reforma tributária"
+  default_prompt: "Use $rt-precificacao-fiscal para reprecificar venda e compra desta empresa para manter a margem após a reforma tributária."

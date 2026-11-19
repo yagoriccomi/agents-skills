@@ -1,4 +1,4 @@
 interface:
-  display_name: "Rt calculo to be"
-  short_description: "Projeta a carga tributária futura (TO BE) com IBS/CBS/IS aplicando o cronograma de transiç"
-  default_prompt: "Use $rt-calculo-to-be-fiscal para a tarefa abaixo."
+  display_name: "RT: carga futura (TO BE)"
+  short_description: "Projeção de IBS/CBS/IS na transição 2026-2033"
+  default_prompt: "Use $rt-calculo-to-be-fiscal para projetar a carga tributária futura (TO BE) desta empresa ano a ano e comparar com o AS IS."

@@ -1,4 +1,4 @@
 interface:
-  display_name: "Rt redacao executiva"
-  short_description: "Redator executivo tributário"
-  default_prompt: "Use $rt-redacao-executiva-fiscal para a tarefa abaixo."
+  display_name: "RT: redação executiva"
+  short_description: "Board pack e relatório executivo da reforma tributária"
+  default_prompt: "Use $rt-redacao-executiva-fiscal para transformar estas análises da reforma tributária em board pack de 1 página e relatório executivo."
