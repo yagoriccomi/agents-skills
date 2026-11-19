@@ -124,6 +124,16 @@ class Contexto:
         self.leituras = 0
         self.documentos = {}
         self.verificar_conteudo = False
+        # Revisão do painel final (references/carteira.md): decisões editoriais do Diego por achado e por competência.
+        self.revisao = {}
+        if self.spec.get('revisao'):
+            arq = caminho(self.raiz, self.spec['revisao'])
+            self.revisao = json.loads(arq.read_text(encoding='utf-8-sig')).get('achados') or {}
+            self.documentos[self.spec['revisao']] = versao_arquivo(arq)
+
+    def descartadas(self, id):
+        """Competências (AAAA-MM) do achado descartadas no painel final. O recorte usa para a fórmula da evidência."""
+        return set((self.revisao.get(id) or {}).get('competencias_descartadas') or [])
 
     def consulta(self, codigo):
         if codigo not in self.dados:
@@ -174,6 +184,26 @@ class Contexto:
                   evidencia=None, aprovado=None, causa=None, decisao='pendente', bloco_m=None,
                   deducoes=(), pendencias=(), apresentacao=None):
         if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{0,23}', id): raise ValueError('ID inválido')
+        # Revisão do painel: descartar tira linhas ou cancela o achado; nunca promove estimada nem cria valor.
+        rev = self.revisao.get(id) or {}
+        revisado = None
+        if rev and decisao != 'cancelado':
+            motivo_rev = 'Descartado na revisão do painel: ' + (rev.get('motivo') or 'sem motivo informado')
+            fora = set(rev.get('competencias_descartadas') or [])
+            if not rev.get('cancelado') and fora:
+                if '_competencia' not in linhas: raise ValueError(f'{id}: revisão por competência exige as linhas da consulta')
+                tiradas = linhas[linhas['_competencia'].isin(fora)]
+                if len(tiradas):
+                    if any(set(d.get('competencias') or []) & fora for d in deducoes):
+                        raise ValueError(f'{id}: competência descartada no painel tem dedução declarada; ajuste o recorte')
+                    linhas = linhas[~linhas['_competencia'].isin(fora)]
+                    exclusoes = list(exclusoes) + [(motivo_rev + ' (competências ' + ', '.join(sorted(fora)) + ')', tiradas)]
+                    revisado = {'competencias_descartadas': sorted(fora), 'linhas': len(tiradas), 'motivo': rev.get('motivo')}
+                    if aprovado is not None:
+                        causa = ((causa + '; ') if causa else '') + motivo_rev + ' (competências ' + ', '.join(sorted(fora)) + ')'
+            if rev.get('cancelado') or len(linhas) == 0:
+                decisao, causa = 'cancelado', motivo_rev
+                revisado = {'cancelado': True, 'motivo': rev.get('motivo')}
         apresentacao = validar_apresentacao(id, apresentacao, decisao, calculo, linhas)
         if any(a['id'] == id for a in self.achados): raise ValueError(f'ID repetido: {id}')
         if tipo not in ('Oportunidade', 'Risco'): raise ValueError('Tipo inválido')
@@ -264,7 +294,7 @@ class Contexto:
             'cofins': dinheiro(cofins) if cofins is not None else None,
             'valor': valor, 'aprovado': aprovado, 'diferenca': dif, 'causa': causa, 'status': status,
             'bloco_m': bloco_m, 'base': str(base), 'base_sha256': hash_base(base), 'colunas': [str(c) for c in linhas.columns if not str(c).startswith('_')],
-            'evidencia': evidencia, 'apresentacao': apresentacao})
+            'evidencia': evidencia, 'apresentacao': apresentacao, 'revisao_painel': revisado})
 
     def finalizar(self, *, gravar=True):
         # Total confirmado: somente aprovados. Estimadas e "a apurar" ficam fora, inclusive do subtotal conjunto.
