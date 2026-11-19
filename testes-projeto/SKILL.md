@@ -14,6 +14,7 @@ Escreva testes que pegam bug real e rodam rápido. Uma suíte lenta deixa de ser
 3. **Falha antes de sucesso, sem inflar.** Por função ou comportamento: 1 caso de sucesso e os casos de falha que representam riscos **diferentes**. Dois testes que quebrariam pelo mesmo defeito são um teste só.
 4. **Unitário não toca rede, banco, relógio nem disco.** Substitua por dublê. Cada teste monta e limpa o próprio estado e passa em qualquer ordem.
 5. **Rode só o que você mexeu.** A bateria completa é do fechamento da tarefa, não de cada teste escrito.
+6. **O teste é o oráculo.** Comportamento alterado ganha uma verificação automática que falha se ele quebrar, e bug corrigido ganha o teste que o reproduz. "Rodei e pareceu funcionar" não conta como prova.
 
 ## Quanto testar
 

@@ -15,6 +15,7 @@ Modele, migre e saneie a camada de dados no escopo pedido: esquema íntegro, mud
 4. **Reversível.** Cada migration tem o caminho de volta (`down` ou script de reversão). Se a reversão perde dado, diga isso e peça confirmação antes de aplicar.
 5. **Produção só com pedido explícito.** Aplique no banco local. Em produção ou em qualquer banco compartilhado, entregue o comando e o roteiro; só execute se o usuário pedir, e confirme antes de qualquer `DROP`, `TRUNCATE`, `DELETE` sem filtro ou restauração.
 6. **Segredo e dado pessoal não aparecem.** Connection string só em variável de ambiente (`DATABASE_URL`), `.env` no `.gitignore`, `.env.example` com nomes e placeholders. Nunca imprima CPF, senha ou registro real na saída.
+7. **Migração de dados se confere por contagem.** Antes e depois de migrar ou sincronizar dados, compare a contagem de linhas e uma soma de controle por tabela. Diferença sem explicação interrompe o trabalho.
 
 ## Escopo
 
