@@ -10,7 +10,7 @@ Traga à tona o atrito arquitetural e proponha **oportunidades de aprofundamento
 
 Este comando é _informado_ pelo modelo de domínio do projeto e construído sobre um vocabulário de design compartilhado:
 
-- Carregue a skill `"design-de-codebase-mp"` (chamando a ferramenta `Skill` no Claude Code ou lendo `~/.gemini/config/skills/design-de-codebase-mp/SKILL.md` com `read_file` no Antigravity) para pegar o vocabulário de arquitetura (**módulo**, **interface**, **profundidade**, **costura**, **adaptador**, **alavancagem**, **localidade**) e os princípios dele (o teste da deleção, "a interface é a superfície de teste", "um adaptador = costura hipotética, dois = costura real"). Use esses termos exatamente assim em cada sugestão, e não derive para "componente", "serviço", "API" ou "fronteira".
+- Carregue a skill `"design-de-codebase-mp"` (leia `../design-de-codebase-mp/SKILL.md`) para pegar o vocabulário de arquitetura (**módulo**, **interface**, **profundidade**, **costura**, **adaptador**, **alavancagem**, **localidade**) e os princípios dele (o teste da deleção, "a interface é a superfície de teste", "um adaptador = costura hipotética, dois = costura real"). Use esses termos exatamente assim em cada sugestão, e não derive para "componente", "serviço", "API" ou "fronteira".
 - A linguagem de domínio do `CONTEXT.md` dá nomes a boas costuras; os ADRs em `docs/adr/` registram decisões que este comando não deve rediscutir.
 
 ## Processo
@@ -61,11 +61,11 @@ NÃO proponha interfaces ainda. Depois que o arquivo estiver escrito, pergunte a
 
 ### 3. Ciclo de sabatina
 
-Assim que o usuário escolher um candidato, carregue a skill `"sabatina-mp"` (via ferramenta `Skill` no Claude Code ou `read_file` em `~/.gemini/config/skills/sabatina-mp/SKILL.md` no Antigravity) para percorrer a árvore de decisão com ele: restrições, dependências, o formato do módulo aprofundado, o que fica atrás da costura, quais testes sobrevivem.
+Assim que o usuário escolher um candidato, carregue a skill `"sabatina-mp"` (leia `../sabatina-mp/SKILL.md`) para percorrer a árvore de decisão com ele: restrições, dependências, o formato do módulo aprofundado, o que fica atrás da costura, quais testes sobrevivem.
 
-Os efeitos colaterais acontecem na hora, conforme as decisões cristalizam; carregue a skill `"modelagem-de-dominio-mp"` (via ferramenta `Skill` ou `read_file`) para manter o modelo de domínio atualizado ao longo do caminho:
+Os efeitos colaterais acontecem na hora, conforme as decisões cristalizam; carregue a skill `"modelagem-de-dominio-mp"` (leia o `SKILL.md` de cada uma, em `../<nome-da-skill>/SKILL.md`) para manter o modelo de domínio atualizado ao longo do caminho:
 
 - **Nomeando um módulo aprofundado com um conceito que não está no `CONTEXT.md`?** Adicione o termo ao `CONTEXT.md`. Crie o arquivo preguiçosamente se ele não existir.
 - **Afiando um termo impreciso durante a conversa?** Atualize o `CONTEXT.md` ali mesmo.
 - **O usuário rejeita o candidato com um motivo estrutural?** Ofereça um ADR, enquadrado assim: _"Quer que eu registre isto como um ADR, para que revisões futuras de arquitetura não sugiram de novo?"_ Só ofereça quando o motivo seria de fato necessário a um explorador futuro para evitar sugerir a mesma coisa; pule motivos efêmeros ("não vale a pena agora") e motivos autoevidentes.
-- **Quer explorar interfaces alternativas para o módulo aprofundado?** Carregue a skill `"design-de-codebase-mp"` e use o padrão de subagentes paralelos "projete duas vezes" dela (`invoke_subagent` no Antigravity ou `Agent` no Claude Code).
+- **Quer explorar interfaces alternativas para o módulo aprofundado?** Carregue a skill `"design-de-codebase-mp"` e use o padrão de subagentes paralelos "projete duas vezes" dela (pela ferramenta de subagentes da sessão).

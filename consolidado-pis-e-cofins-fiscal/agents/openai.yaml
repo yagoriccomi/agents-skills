@@ -1,0 +1,4 @@
+interface:
+  display_name: "Consolidado pis e cofins"
+  short_description: "Consolida as apurações de PIS e COFINS do Sistema MA (`004 - … PIS` e `005 - … COFINS` da"
+  default_prompt: "Use $consolidado-pis-e-cofins-fiscal para a tarefa abaixo."

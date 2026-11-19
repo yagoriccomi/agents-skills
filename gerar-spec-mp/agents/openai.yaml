@@ -1,0 +1,6 @@
+interface:
+  display_name: "Gerar especificação"
+  short_description: "Gerar especificação — guia prático"
+  default_prompt: "Use $gerar-spec-mp para consolidar esta conversa em uma especificação."
+policy:
+  allow_implicit_invocation: false

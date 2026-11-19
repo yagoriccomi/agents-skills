@@ -1,0 +1,4 @@
+interface:
+  display_name: "Monitor contabil"
+  short_description: "Opera o portal Monitor Contábil (https://app.monitorcontabil.com.br) pelo navegador do usu"
+  default_prompt: "Use $monitor-contabil-fiscal para a tarefa abaixo."

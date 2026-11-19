@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pesquisa"
+  short_description: "Versão evoluída do /pesquisa com 4 melhorias"
+  default_prompt: "Use $pesquisa para a tarefa abaixo."

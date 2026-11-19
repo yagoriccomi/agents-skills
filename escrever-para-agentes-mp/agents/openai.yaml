@@ -1,0 +1,4 @@
+interface:
+  display_name: "Escrever para agentes"
+  short_description: "Escrever para agentes — guia prático"
+  default_prompt: "Use $escrever-para-agentes-mp para melhorar a clareza e a organização destas instruções."

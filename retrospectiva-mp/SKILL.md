@@ -8,7 +8,7 @@ O usuário pediu uma **retrospectiva**. Você está sugerindo melhorias no **amb
 
 ## Passos
 
-1. Carregue a skill `escrever-para-agentes-mp` (chamando a ferramenta `Skill` no Claude Code ou lendo `~/.gemini/config/skills/escrever-para-agentes-mp/SKILL.md` com `read_file` no Antigravity) para pegar o guia de estilo de escrita.
+1. Carregue a skill `escrever-para-agentes-mp` (leia `../escrever-para-agentes-mp/SKILL.md`) para pegar o guia de estilo de escrita.
 
 2. Leia as fontes primárias da sessão que o usuário indicar. Isso pode significar vasculhar logs de sessão nesta máquina. Se o usuário não indicar uma sessão, use a atual por padrão.
 

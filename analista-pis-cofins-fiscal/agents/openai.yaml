@@ -1,0 +1,4 @@
+interface:
+  display_name: "Analista pis cofins"
+  short_description: "Analista de PIS/COFINS — classifica itens de entrada por NCM, identifica oportunidades de"
+  default_prompt: "Use $analista-pis-cofins-fiscal para a tarefa abaixo."

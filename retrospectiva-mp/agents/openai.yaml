@@ -1,0 +1,6 @@
+interface:
+  display_name: "Retrospectiva da sessão"
+  short_description: "Retrospectiva da sessão — guia prático"
+  default_prompt: "Use $retrospectiva-mp para revisar esta sessão e identificar melhorias para o próximo trabalho."
+policy:
+  allow_implicit_invocation: false

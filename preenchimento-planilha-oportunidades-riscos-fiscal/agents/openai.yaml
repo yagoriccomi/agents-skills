@@ -1,0 +1,4 @@
+interface:
+  display_name: "Preenchimento planilha oportunidades riscos"
+  short_description: "Preenche a aba \"Oportunidades e Riscos\" a partir da planilha/aba de diagnóstico incluída n"
+  default_prompt: "Use $preenchimento-planilha-oportunidades-riscos-fiscal para a tarefa abaixo."

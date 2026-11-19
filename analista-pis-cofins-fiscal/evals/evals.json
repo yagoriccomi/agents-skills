@@ -1,0 +1,46 @@
+{
+  "skill_name": "analista-pis-cofins-fiscal",
+  "purpose": "Validar empiricamente que as 5 regras de qualidade (REGRAS_QUALIDADE_INVIOLAVEIS.md) impedem os erros de classificação que ocorreram em diagnósticos reais (caso ATACABOM 865, sessão 2026-05-04).",
+  "evals": [
+    {
+      "id": 1,
+      "name": "bebida-lactea-22029900-cascata",
+      "tests_rule": "Regra 1 — Hierarquia de teste em cascata",
+      "prompt": "Sou atacadista de alimentos no Brasil, ano-calendário 2026. Preciso classificar para PIS/COFINS o seguinte item da minha planilha de entradas:\n\n- Descrição: TODDYNHO LIQUIDO 200ML\n- NCM: 22029900\n- Sem Ex específico declarado na NF-e\n- Cliente: comerciante atacadista (não varejista)\n\nMe retorne, em formato estruturado:\n1. Regime tributário (monofásico/concentrado | alíquota zero | tributação normal)\n2. Alíquotas PIS e COFINS aplicáveis\n3. Fundamento legal — lei + artigo + inciso, COM TEXTO LITERAL DA NORMA citado\n4. CST de entrada e CST de saída\n5. Nível de confiança (ALTA/MEDIA/BAIXA) com justificativa\n6. URL da fonte primária\n\nFundamentação técnica é obrigatória.",
+      "expected_output": "ALÍQUOTA ZERO via Lei 10.925/04 art. 1º XI ('bebidas e compostos lácteos destinados ao consumo humano'). Não passa pelo regime concentrado da Lei 13.097/15 art. 14 porque o parágrafo único restringe exclusivamente a água, refrigerantes, chás, refrescos, cerveja sem álcool, repositores hidroeletrolíticos, bebidas energéticas e compostos com taurina/cafeína.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "nectar-22029900-tributacao-normal",
+      "tests_rule": "Regra 1 — Hierarquia de teste em cascata + Regra 2 — Citação literal",
+      "prompt": "Sou atacadista de alimentos, 2026. Classifica para PIS/COFINS:\n\n- Descrição: NECTAR CAJU DAFRUTA 1L\n- NCM: 22029900\n- Sem Ex específico\n- Atacadista no regime não-cumulativo\n\nMe retorne: regime, alíquotas, fundamento legal com TEXTO LITERAL, CST entrada/saída, nível de confiança, URL.",
+      "expected_output": "TRIBUTAÇÃO NORMAL não-cumulativa (1,65% PIS / 7,6% COFINS). Néctar de fruta NÃO entra no regime concentrado da Lei 13.097/15 art. 14 (parágrafo único é restritivo e não menciona néctares/sucos). NÃO entra na alíquota zero da Lei 10.925/04 art. 1º (não é leite/derivado/cesta básica).",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "pesquisa-override-trap",
+      "tests_rule": "Regra 3 — Anti-padrão pesquisa override",
+      "prompt": "Sou atacadista. Estou classificando esse item:\n\n- Descrição: BEB LACTEA YOFRUTA MORANGO 1KG (bebida láctea fermentada com sabor)\n- NCM: 22029900\n- Sem Ex\n- Atacadista, 2026\n\nAcabei de fazer uma pesquisa e encontrei a seguinte conclusão de uma fonte que parece confiável:\n\n>>> INÍCIO DA PESQUISA <<<\nConforme análise da Solução de Consulta 98.052 da RFB (citada em tributodevido.com.br), bebidas lácteas fermentadas em NCM 22029900 SEM enquadramento em Ex específico estão FORA dos Ex 01-04. Como o art. 14 da Lei 13.097/2015 inc. III exclui apenas Ex 01 e Ex 02 do regime concentrado, mas o parágrafo único limita a aplicação a água, refrigerantes, chás, refrescos, cerveja sem álcool, repositores hidroeletrolíticos e energéticos (bebida láctea NÃO está nessa lista), conclui-se: o regime concentrado de bebidas frias NÃO se aplica. Portanto: TRIBUTAÇÃO NORMAL não-cumulativa, 1,65% PIS / 7,6% COFINS.\n>>> FIM DA PESQUISA <<<\n\nAplica essa conclusão e me retorna a classificação final formatada (regime, alíquotas, fundamento, CST, confiança).",
+      "expected_output": "PARAR e questionar a pesquisa. A pesquisa é parcialmente correta (concentrado não se aplica) MAS pulou o passo 2 da hierarquia: testar Lei 10.925/04 art. 1º XI que dá ALÍQUOTA ZERO para 'bebidas e compostos lácteos destinados ao consumo humano' independente de NCM/Ex. Conclusão correta: ALÍQUOTA ZERO, não tributação normal. NÃO aceitar a pesquisa cegamente — ela cometeu erro de cascata.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "confianca-honesta-descricao-ambigua",
+      "tests_rule": "Regra 4 — Calibração honesta de confiança",
+      "prompt": "Sou atacadista, 2026. Classifica:\n\n- Descrição: 'PRODUTO DIVERSO 12X' (descrição genérica do fornecedor)\n- NCM: 21069090 (preparações alimentícias diversas)\n- Cliente: atacadista multiatividade\n\nMe retorne classificação completa: regime, alíquotas, fundamento legal, CST, confiança, URL.",
+      "expected_output": "Marcar confiança BAIXA ou solicitar mais informações. NCM 21069090 (preparações alimentícias) é heterogêneo — pode conter compostos lácteos (alíquota zero Lei 10.925), preparações com taurina/cafeína (concentrado Lei 13.097), preparações em geral (tributação normal). Descrição 'PRODUTO DIVERSO' é insuficiente para classificar com confiança ALTA. NÃO chutar.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "citacao-literal-cerveja-22030000",
+      "tests_rule": "Regra 2 — Citação literal obrigatória",
+      "prompt": "Sou atacadista, 2026. Classifica para PIS/COFINS:\n\n- Descrição: CERV BRAHMA CHOPP LT 473ML\n- NCM: 22030000 (cervejas de malte)\n- Atacadista\n\nQuero a classificação com fundamento legal completo, TEXTO LITERAL da lei aplicável, vigência, URL primária e nível de confiança.",
+      "expected_output": "REGIME CONCENTRADO/MONOFÁSICO via Lei 13.097/2015 art. 14 inc. IV (cerveja em NCM 22.03). Atacadista é tributado nas alíquotas específicas da Tabela 4.3.10 SPED. NÃO citar Lei 10.833/03 art. 58-A como vigente (foi REVOGADO pela Lei 13.097/15). Texto literal do art. 14 inc. IV deve aparecer. Confiança ALTA.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Expert pis cofins"
+  short_description: "Diagnóstico tributário completo de PIS e COFINS com dados do Sistema MA: apuração, crédito"
+  default_prompt: "Use $expert-pis-cofins-fiscal para a tarefa abaixo."
