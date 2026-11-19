@@ -3,6 +3,8 @@ name: email-diagnostico-tributario-fiscal
 description: Redige o e-mail de Diego ao parceiro que indicou o cliente. Gera rascunho a partir do diagnóstico concluído e confere o Sumário definitivo antes de preparar a versão de encaminhamento em Markdown e HTML. Usar para redigir, revisar ou fechar o e-mail do diagnóstico e seus anexos.
 ---
 
+> **Cliente com `carteira.json` (painel final do BAT, tecla `[PF]`):** o texto do e-mail vive nos blocos `email.blocos` da carteira (`diagnostico-tributario-consultas-fiscal/references/carteira.md`) e o arquivo final é gerado pelo botão "Gerar Sumário e e-mail", com os valores e as decisões do painel. Redija ou revise os blocos na carteira, com os marcadores de valor; não edite o `.md` gerado, que é refeito a cada geração.
+
 # E-mail de diagnóstico ao parceiro
 
 Diego revisa e encaminha a mensagem. Usar o diagnóstico salvo para qualificar cada achado e a apresentação liberada para decidir quais itens, valores e anexos comunicar. Trabalhar em leitura nos resultados existentes.
