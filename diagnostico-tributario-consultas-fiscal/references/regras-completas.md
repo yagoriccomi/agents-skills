@@ -85,6 +85,7 @@ período de análise é a interseção das duas séries; registrar no painel qua
 |--------|----------|-------|
 | Regime PIS/COFINS | 003 (0110) | Crédito só nas competências não-cumulativas ("3 - Não-cumulativo e Cumulativo" conta como não-cumulativo). Transição cumulativo/Simples → não-cumulativo: crédito presumido do estoque de abertura (F150). Basta o período que o `.bat` trouxe. **O 0110 pode estar errado** (entregue zerado ou com o regime velho): conferir pela forma de tributação da ECF (Lucro Real = não cumulativo desde 01/01) e pelos códigos da DCTF (8109/2172 = cumulativo; 6912/5856 = não cumulativo). Caso: SOLUTIONS WORD, 01/2024 com 0110 cumulativo e DCTF não cumulativa. |
 | Perfil | 004/005 | Sem valor: faturamento médio, % de saída não tributada, saldo credor. |
+| Atividade | Situação Fiscal, cabeçalho das consultas, 011 | CNAE e tomadores antes de qualquer consulta (`atividade.md`). Cenários setoriais (alíquota zero, crédito presumido) entram como "aplica / não aplica" no Sumário e no e-mail. |
 | Forma de tributação IRPJ/CSLL | 071 (ECF 0010) | Lucro Real trimestral/anual define prejuízo, JCP, subvenção, saldo negativo. |
 | Situação fiscal | RSF (Central) | Processos (multa isolada), débitos exigíveis, parcelamentos, inscrições, histórico do Simples. |
 
@@ -294,7 +295,7 @@ TAMANDUÁ e da SEGREDENSE.
   17,5% em 2021), porque aí o ST já foi excluído. Desconto que não é a alíquota interna é comercial:
   a linha entra (TAMANDUÁ +R$ 3,4 mil; SALTO +R$ 1,4 mil, com 03/2023 fora por 16,98%).
 - PIS/COFINS na própria base (680/024) — tese, Alto.
-- Serviço: ISS fora da base.
+- **Serviço: exclusão do ISS da base (Tema 118/STF, RE 592.616; Catálogo PIS-FED-044).** STF julgou em 21/10/2026, por 6 x 5, a favor do contribuinte, mesma ratio do Tema 69; modulação ainda em discussão (confirmar tese, acórdão e modulação no portal do STF antes de dar grau). Empresa de serviço (ISS) **sempre** passa por este passo, sem consulta própria no MA: `scripts/iss_base.py` (registro por competência em `iss_avaliacao.json`, validado por `scripts/validar_iss.py`). Cálculo: ISS das notas em CST com PIS/COFINS (A100 `VL_ISS`, EFD-Contribuições, última transmissão do mês, rateado por item pelo A170) × 3,65% (cumulativo) ou 9,25% (não cumulativo). A alíquota implícita sai de `VL_ISS ÷ valor` por tomador; onde o `VL_ISS` vier vazio (nota sem o campo), usar a alíquota do mesmo município nos outros anos e a conta de ISS da DRE (082, conta "(-) ISS S/FATURAMENTO") como conferência da ordem de grandeza. Apresentar piso (só ISS informado), prévia e teto (alíquota máxima de 5% sobre toda a base). Não somar com a tese da própria base (024) sem conferir a sobreposição. Receita em alíquota zero (CST 06) não entra.
 
 ## IRPJ/CSLL
 
@@ -424,3 +425,11 @@ mineiro de caminhão, trator, máquina ou equipamento novos.
   compra de MP/PI/ME sai, em regra, com suspensão (CST 55, art. 29 da Lei 10.637/2002): sem crédito.
 - **073 (atacadista, art. 227 do RIPI, 50%):** só fornecedor não contribuinte e fora do Simples; com CNAE
   de indústria, confirmar a atividade real (equiparado → devia destacar o IPI).
+
+## Transporte rodoviário de passageiros — alíquota zero e crédito presumido (Diego, 15/11/2026)
+
+- **Municipal urbano:** ISS (item 16.01 da LC 116/2003), sem ICMS; PIS/COFINS cumulativo (art. 10, XII, Lei 10.833/2003): sem crédito.
+- **Alíquota zero (Lei 12.860/2013, art. 1º; CST 06):** só transporte público coletivo regular (aberto ao público, contínuo, horários fixos) **com tarifa paga pelo usuário**. Fretamento, escolar, serviço privativo, locação com motorista e transporte contratado e pago pelo ente público sem tarifa do usuário ficam fora (SC SRRF04/DISIT 4050/2024, vinculada à SC Cosit 288/2017; SC SRRF07/DISIT 7011/2021). Receita em CST 06 paga por prefeitura = **risco** de 3,65% (sem SELIC) até os contratos mostrarem a tarifa do usuário; receita em CST 01 de linha regular com tarifa = oportunidade (restituição, 5 anos).
+- **Crédito presumido (art. 2º-A da Lei 14.592/2023, Lei 14.789/2023 art. 19):** só intermunicipal regular (exceto metropolitano) e interestadual, 2024–2026, alíquotas reduzidas em 33,33% (2024) e 50% (2025–2026), F700 código 99; fretamento fora (SC Cosit 50/2026); revogado em 01/01/2027 (LC 214/2025, art. 542). Municipal urbano não tem.
+- **IRPJ/CSLL com tomador ente público:** retenção alta (1708, 6256); conferir duplicidade do informe e ECF com base zerada antes de propor saldo negativo (`armadilhas.md`).
+

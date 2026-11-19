@@ -9,6 +9,7 @@ import uuid
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from contrato import caminho, hash_base, salvar_json
 from montagem_spec import preparar_layout
+from validar_iss import validar as validar_iss
 
 
 def ler(arquivo):
@@ -37,6 +38,13 @@ def apresentar(pacote, layout):
         if hash_base(registro) != meta['registro_sha256']:
             raise ValueError('Integridade do registro da versão não confere')
         raiz = Path(meta['raiz_cliente'])
+        reg_json = ler(registro)
+        if 'iss' not in reg_json or not any(k.endswith('iss_avaliacao.json') for k in reg_json.get('documentos_arquivados', {})):
+            raise ValueError('ISS-OMITIDA: a versão do diagnóstico não traz a avaliação do ISS (versão anterior à regra). '
+                             'Rode iss_base.py e diagnosticar.py de novo antes de apresentar.')
+        falhas_iss = validar_iss(raiz)
+        if falhas_iss:
+            raise ValueError('Conferência ISS reprovada: ' + ' | '.join(falhas_iss[:3]))
         layout = caminho(raiz, Path(layout).resolve())
         spec = ler(layout)
         # A especificação pode ser compartilhada; apenas os campos de apresentação são consumidos.

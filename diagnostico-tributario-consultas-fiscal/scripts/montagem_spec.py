@@ -40,6 +40,48 @@ def montar_spec(especificacao):
     return preparar_layout(spec, raiz, saida, registro, Path(especificacao))
 
 
+TITULO_PENDENTES = 'Oportunidades estimadas e identificadas — pendentes de validação (fora do total confirmado)'
+ROTULO_CLASSE = {'estimada': 'Oportunidade estimada — pendente de validação',
+                 'a_apurar': 'Oportunidade identificada — valor a apurar'}
+
+
+def formatar_reais(v):
+    s = f'{Decimal(str(v)):,.2f}'
+    return 'R$ ' + s.replace(',', '_').replace('.', ',').replace('_', '.')
+
+
+def pendentes_validacao(registro):
+    """Linhas do quadro de pendentes do Sumário (regra de 16/11/2026).
+
+    Inclusão automática: achado pendente com apresentacao.classe estimada ou a_apurar.
+    Não somam ao total confirmado nem entre si quando houver sobreposição declarada.
+    """
+    linhas = []
+    for a in registro['achados']:
+        ap = a.get('apresentacao') or {}
+        if a['status'] != 'pendente' or ap.get('classe') not in ROTULO_CLASSE:
+            continue
+        if ap['classe'] == 'a_apurar':
+            valor_txt = 'A apurar — ' + ap['destrava']
+        elif ap.get('faixa'):
+            valor_txt = f"{formatar_reais(a['valor'])} (faixa {formatar_reais(ap['faixa'][0])} a {formatar_reais(ap['faixa'][1])})"
+        else:
+            valor_txt = formatar_reais(a['valor'])
+        for s in ap.get('subtotais') or []:
+            valor_txt += f"; {s['rotulo']}: {formatar_reais(s['valor'])}"
+        docs = '; '.join(f"{d['documento']} (conferir: {d['conferir']})" for d in ap.get('documentos') or [])
+        sobre = list(ap.get('sobreposicao') or []) + ([ap['sobreposicao_externa']] if ap.get('sobreposicao_externa') else [])
+        linhas.append({'id': a['id'], 'tipo': a['tipo'], 'classe': ap['classe'], 'rotulo_classe': ROTULO_CLASSE[ap['classe']],
+                       'titulo': ap['titulo'], 'periodo': ap['periodo'], 'valor': a['valor'], 'valor_texto': valor_txt,
+                       'grau': ap['grau'], 'premissa': ap['premissa'], 'pendencia': ap['pendencia'], 'documentos': docs,
+                       'efeito': ap.get('efeito', ''),
+                       'sobreposicao': ('Possível sobreposição com ' + ', '.join(sobre) + ': fora de qualquer subtotal conjunto até a conciliação') if sobre else '',
+                       'referencia': ap.get('catalogo') or ('Papel de trabalho: ' + ap['papel_trabalho'] + ' (mapeamento no catálogo pendente)')})
+    ordem = {'Oportunidade': 0, 'Risco': 1}
+    linhas.sort(key=lambda l: (ordem[l['tipo']], l['classe'] != 'estimada', -(l['valor'] or 0)))
+    return linhas
+
+
 def preparar_layout(spec, raiz, saida, registro, especificacao, pacote=None):
     ativos = {a['id']: a for a in registro['achados'] if a['status'] == 'aprovado'}
     cancelados = spec.get('cancelados', [])
@@ -107,7 +149,9 @@ def preparar_layout(spec, raiz, saida, registro, especificacao, pacote=None):
         blocos = [b['tipo'] for b in spec['termo']['blocos']]
         if not tipos <= set(blocos) or len(blocos) != len(set(blocos)):
             raise ValueError('Termo exige um bloco por tipo ativo')
+    pendentes = pendentes_validacao(registro)
     montagem = {'versao': 1, 'cancelados': cancelados, 'especificacao': str(Path(especificacao).resolve()),
+        'pendentes_validacao': pendentes, 'quadro_pendentes': dict({'titulo': TITULO_PENDENTES}, **spec['sumario'].get('pendentes', {})),
         'modelo': str(caminho(raiz, spec['modelo'])), 'destino': str(caminho(raiz, spec['destino'])),
         'candidato': str(saida / ('candidato' + Path(spec['destino']).suffix)), 'registro': str((pacote or saida) / 'achados.json'),
         'conferencia': str(saida / 'conferencia.json'), 'sumario': spec['sumario'], 'termo': spec.get('termo'),
