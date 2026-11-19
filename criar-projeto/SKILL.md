@@ -15,6 +15,7 @@ Entregue a base de um projeto novo: stack decidida, pastas criadas, regras regis
 4. **Docker quando cabe, nativo quando não cabe.** Aplicação que exige SDK do host (Android Studio, JDK, Xcode, emulador) roda nativa; só os serviços acessórios vão para contêiner.
 5. **Nenhum segredo versionado.** Credencial e porta vêm do `.env`; o repositório leva só o `.env.example`, sem valores reais.
 6. **Pergunte só o que muda a arquitetura**, em um lote único: plataformas, integrações obrigatórias, restrição de hospedagem. O resto você decide e justifica.
+7. **Ferramenta entra por necessidade.** Cada item da stack responde a um requisito do escopo e a algo que o time sabe manter. Não adicione biblioteca, serviço ou ferramenta de IA por estar na moda.
 
 ## Stack
 
