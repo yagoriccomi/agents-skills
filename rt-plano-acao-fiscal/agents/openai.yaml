@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rt plano acao"
+  short_description: "Gera plano de ação com 5 ações priorizadas por ROI x urgência x viabilidade"
+  default_prompt: "Use $rt-plano-acao-fiscal para a tarefa abaixo."

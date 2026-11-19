@@ -1,0 +1,4 @@
+interface:
+  display_name: "Analista senior icms"
+  short_description: "Analista Sênior de ICMS — analisa relatórios do Sistema MA de clientes reais, identifica o"
+  default_prompt: "Use $analista-senior-icms-fiscal para a tarefa abaixo."

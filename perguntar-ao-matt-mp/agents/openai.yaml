@@ -1,0 +1,6 @@
+interface:
+  display_name: "Escolher uma skill MP"
+  short_description: "Escolher uma skill MP — guia prático"
+  default_prompt: "Use $perguntar-ao-matt-mp para indicar o fluxo e as skills adequados para minha situação."
+policy:
+  allow_implicit_invocation: false

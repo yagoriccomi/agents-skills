@@ -1,0 +1,4 @@
+interface:
+  display_name: "Montar sumario evidencias"
+  short_description: "Montar o Sumário e as evidências de Excel de uma versão concluída do diagnóstico, por soli"
+  default_prompt: "Use $montar-sumario-evidencias-fiscal para a tarefa abaixo."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Across nf bebidas frias"
+  short_description: "Cruza Notas Fiscais EFD (xlsx) com arquivo de créditos PIS/COFINS. Adiciona 18 colunas ao"
+  default_prompt: "Use $across-nf-bebidas-frias-fiscal para a tarefa abaixo."

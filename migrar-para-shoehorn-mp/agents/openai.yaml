@@ -1,0 +1,4 @@
+interface:
+  display_name: "Migrar testes para Shoehorn"
+  short_description: "Migrar testes para Shoehorn — guia prático"
+  default_prompt: "Use $migrar-para-shoehorn-mp para substituir as asserções de tipo inadequadas nestes testes."
