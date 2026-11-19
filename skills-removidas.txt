@@ -1,0 +1,21 @@
+# Nomes de skills que sairam do Master (renomeadas ou aposentadas).
+# O sync-skills.ps1 apaga a pasta com cada um destes nomes em todos os destinos.
+# Uma por linha. Ao renomear ou remover uma skill, acrescente o nome antigo aqui.
+
+# 2026-11-18: stubs absorvidos por outras skills
+me-sabatine-mp
+sabatina-com-docs-mp
+como-assim-mp
+implementar-spec-mp
+handoff-claude-mp
+
+# 2026-11-18: ganharam o sufixo -fiscal
+checklist-ma
+consolidado-pis-e-cofins
+diagnostico-tributario-consultas
+email-diagnostico-tributario
+expert-pis-cofins
+monitor-contabil
+montar-sumario-evidencias
+preenchimento-planilha-oportunidades-riscos
+processar-ncm
