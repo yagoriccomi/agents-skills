@@ -15,6 +15,7 @@ Escreva a documentação que falta para quem chega sem contexto entender e opera
 4. **Escreva o porquê.** Decisão, regra de negócio e fluxo. Não repita em prosa o que o código já diz.
 5. **Só o que você leu.** Toda afirmação sobre o sistema vem do código ou da configuração. O que não deu para confirmar entra como dúvida no relato, não como fato no documento.
 6. **Sem segredo nem dado pessoal.** Configuração sensível aparece só como nome de variável e placeholder (`DATABASE_URL=<sua-url>`). Exemplos com dado fictício, nunca CPF, e-mail ou registro real.
+7. **Decisão do projeto tem lugar fixo.** O que os agentes precisam lembrar entre sessões (decisão de arquitetura, regra de negócio, o que ficou de fora) mora no arquivo de regras do projeto ou em ADR, em Markdown curto. Ao enxugar esses arquivos, liste o que sai e confirme antes de cortar.
 
 ## O que cada documento cobre
 

@@ -15,6 +15,8 @@ Entregue uma tarefa concreta funcionando, do entendimento à verificação. O ch
 4. **Só o que foi pedido.** Achado fora do escopo vai para o relatório, não para o código.
 5. **Skill de apoio entra quando o caso pede**, não por rotina. Para usar outra skill, leia `../<nome>/SKILL.md`.
 6. **Use as ferramentas reais da sessão.** Nomes de ferramenta e de modelo por plataforma estão em [`references/plataformas.md`](references/plataformas.md); leia só quando for lançar agentes ou medir limite de uso.
+7. **Objetivo e oráculo antes do código.** Antes de executar, declare o que a tarefa deve fazer, o que não deve, e qual verificação automática prova que terminou (teste, comando, contagem de arquivos ou registros). Pedido vago demais para isso volta ao usuário como pergunta.
+8. **Decisão vai para arquivo, não fica na conversa.** O que outra sessão ou outro agente precisa saber é gravado em Markdown no repositório (plano, ADR ou arquivo de regras) antes de delegar ou compactar o contexto. Contexto longo perde atenção: carregue só o que a fatia usa.
 
 ## Dimensionar
 
