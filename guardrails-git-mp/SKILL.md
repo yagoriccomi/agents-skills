@@ -1,11 +1,11 @@
 ---
 name: guardrails-git-mp
-description: Configura hooks do Antigravity (Gemini/Claude) e do Claude Code para bloquear comandos git perigosos (push, reset --hard, clean, branch -D etc.) antes que sejam executados. Use quando o usuário quiser impedir operações git destrutivas, adicionar hooks de segurança do git, ou bloquear git push/reset no Antigravity ou no Claude Code.
+description: Configura hooks do Antigravity (Gemini/Claude), do Claude Code e do Codex para bloquear comandos git perigosos (push, reset --hard, clean, branch -D etc.) antes que sejam executados. Use quando o usuário quiser impedir operações git destrutivas, adicionar hooks de segurança do git, ou bloquear git push/reset no Antigravity, no Claude Code ou no Codex.
 ---
 
 # Configurar Guardrails do Git
 
-Configura um hook `PreToolUse` que intercepta e bloqueia comandos git perigosos antes que o agente (Antigravity com Gemini/Claude ou Claude Code) os execute.
+Configura um hook `PreToolUse` que intercepta e bloqueia comandos git perigosos antes que o agente (Antigravity com Gemini/Claude, Claude Code ou Codex) os execute.
 
 ## O que é bloqueado
 
@@ -23,7 +23,7 @@ Quando bloqueado, o agente recebe a recusa informando que ele não tem autoridad
 
 Pergunte ao usuário:
 - **Escopo:** instalar **apenas para este projeto** ou **para todos os projetos (global)**?
-- **Ambiente:** configurar para **Antigravity**, **Claude Code** ou **Ambos (recomendado)**?
+- **Ambiente:** configurar para **Antigravity**, **Claude Code**, **Codex** ou **todos os instalados (recomendado)**?
 
 ### 2. Copie o script do hook
 
@@ -109,6 +109,10 @@ No Windows:
   }
 }
 ```
+
+#### C. No Codex
+
+O Codex usa script próprio em Python ([assets/block-dangerous-git.py](assets/block-dangerous-git.py)), `.codex/hooks.json` e exige revisão dos hooks pelo usuário. Leia `references/codex.md` e siga-o quando o ambiente escolhido incluir o Codex.
 
 ### 4. Pergunte sobre personalização
 

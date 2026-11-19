@@ -1,0 +1,4 @@
+interface:
+  display_name: "Checklist ma"
+  short_description: "Padroniza o `Checklist.xlsx` de XMLs faltantes do Sistema MA pelo script `\\\\truenas.local\\"
+  default_prompt: "Use $checklist-ma-fiscal para a tarefa abaixo."

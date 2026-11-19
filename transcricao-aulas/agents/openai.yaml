@@ -1,0 +1,4 @@
+interface:
+  display_name: "Transcricao aulas"
+  short_description: "Pipeline completo de transcrição e análise de cursos em vídeo"
+  default_prompt: "Use $transcricao-aulas para a tarefa abaixo."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rt calculo as is"
+  short_description: "Calcula a carga tributária atual (AS IS) a partir de dados SPED (EFD ICMS/IPI + EFD Contri"
+  default_prompt: "Use $rt-calculo-as-is-fiscal para a tarefa abaixo."

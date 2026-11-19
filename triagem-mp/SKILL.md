@@ -73,7 +73,7 @@ Mostre as contagens e um resumo de uma linha por item. Deixe o mantenedor escolh
 
 3. **Verifique a alegação.** Antes de qualquer sabatina, confira se a alegação se sustenta. Para um bug, reproduza-o a partir dos passos de quem reportou. Para um PR, confirme que o diff faz o que alega: faça o checkout, rode os testes ou comandos relevantes. Relate o que aconteceu: confirmado (com o caminho de código), falhou, ou detalhe insuficiente (um forte sinal de `needs-info`). Uma verificação confirmada gera um briefing de agente muito mais forte.
 
-4. **Sabatine (se necessário).** Se o pedido precisar ser desenvolvido, carregue as skills `"sabatina-mp"` e `"modelagem-de-dominio-mp"` (chamando a ferramenta `Skill` duas vezes no Claude Code ou lendo os respectivos `SKILL.md` em `~/.gemini/config/skills/` com `read_file` no Antigravity), e sabatine-o até dar forma, uma rodada de perguntas por vez, afiando termos de domínio e atualizando `CONTEXT.md`/ADRs na hora, conforme as decisões forem entrando.
+4. **Sabatine (se necessário).** Se o pedido precisar ser desenvolvido, carregue as skills `"sabatina-mp"` e `"modelagem-de-dominio-mp"` (leia o `SKILL.md` de cada uma, em `../<nome-da-skill>/SKILL.md`), e sabatine-o até dar forma, uma rodada de perguntas por vez, afiando termos de domínio e atualizando `CONTEXT.md`/ADRs na hora, conforme as decisões forem entrando.
 
 5. **Aplique o desfecho:**
    - `ready-for-agent`: publique um comentário com o briefing de agente ([references/briefing-de-agente.md](references/briefing-de-agente.md)).

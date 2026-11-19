@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Faça de cada pacote deste repositório um **módulo profundo**: muito comportamento atrás de uma interface pequena. A superfície pública de um pacote são seus **pontos de entrada** (os arquivos na raiz do pacote), e tudo o que estiver nas subpastas fica escondido. Esta skill instala o [dependency-cruiser](https://github.com/sverweij/dependency-cruiser) e as regras que tornam os pontos de entrada a única porta de acesso, e depois comprova que as regras mordem.
 
-Para o vocabulário (módulo profundo, interface, costura, profundidade), carregue a skill `design-de-codebase-mp` (chamando a ferramenta `Skill` no Claude Code ou lendo `~/.gemini/config/skills/design-de-codebase-mp/SKILL.md` com `read_file` no Antigravity) e use a linguagem dela em todo o processo.
+Para o vocabulário (módulo profundo, interface, costura, profundidade), carregue a skill `design-de-codebase-mp` (leia `../design-de-codebase-mp/SKILL.md`) e use a linguagem dela em todo o processo.
 
 ## O formato que isto impõe
 

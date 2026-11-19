@@ -23,7 +23,7 @@ Uma **costura** (seam) é a fronteira pública na qual você testa: a interface 
 
 Pergunte: "Qual é a interface pública, e quais costuras devemos testar?"
 
-Quando o próprio formato dessa interface estiver em questão (quão profundo é o módulo, onde a costura pertence, o que a interface deveria expor), carregue a skill `"design-de-codebase-mp"` (chamando a ferramenta `Skill` no Claude Code ou lendo `~/.gemini/config/skills/design-de-codebase-mp/SKILL.md` com `read_file` no Antigravity) para pegar o vocabulário. Ela é a fonte compartilhada dos termos módulo, interface, profundidade, costura, adaptador, alavancagem e localidade, e é uma referência a consultar, não uma sessão a executar.
+Quando o próprio formato dessa interface estiver em questão (quão profundo é o módulo, onde a costura pertence, o que a interface deveria expor), carregue a skill `"design-de-codebase-mp"` (leia `../design-de-codebase-mp/SKILL.md`) para pegar o vocabulário. Ela é a fonte compartilhada dos termos módulo, interface, profundidade, costura, adaptador, alavancagem e localidade, e é uma referência a consultar, não uma sessão a executar.
 
 ## Antipadrões
 

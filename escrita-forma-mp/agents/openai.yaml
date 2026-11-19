@@ -1,0 +1,6 @@
+interface:
+  display_name: "Dar forma ao texto"
+  short_description: "Dar forma ao texto — guia prático"
+  default_prompt: "Use $escrita-forma-mp para transformar este material em um artigo, parágrafo a parágrafo."
+policy:
+  allow_implicit_invocation: false

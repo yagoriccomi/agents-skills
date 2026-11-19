@@ -1,0 +1,4 @@
+interface:
+  display_name: "Email diagnostico tributario"
+  short_description: "Redige o e-mail de Diego ao parceiro que indicou o cliente"
+  default_prompt: "Use $email-diagnostico-tributario-fiscal para a tarefa abaixo."
