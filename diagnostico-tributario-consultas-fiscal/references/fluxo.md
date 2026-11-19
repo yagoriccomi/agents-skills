@@ -9,7 +9,7 @@ Pontos a registrar no inventário: meses de EFD ICMS-IPI × EFD-Contribuições 
 
 Consultas padrão do pool: 003, 004/005, 010, 011, 012, 013, 014, 015, 017, 021 (909), 024 (680), 031, 073 (IPI 005), 079, 081 (IPI 071), 082, 085, 098/100/101 (Central), e em `ICMS e IPI` 006, 009, 034–058; em `IRPJ e CSLL` 007/008, 030, 067, 068, 071, 074. A 092 foi dispensada pelo Diego. Consulta vazia não falta: ela diz que o dado não existe (019/020 vazias confirmam que o Tema 69 está todo no C180/C185).
 
-## 2. Central (só com autorização)
+## 2. Central (autorizada permanentemente pelo Diego em 15/11/2026: rode sem perguntar quando 098/100/101 faltarem)
 
 - Copiar o E-CAC para `output\` (`DCTF`, `DCTF Web`, `Informe de Rendimento`, `PERDCOMP`, `Pagamentos`, `Situacao Fiscal`).
 - `dctf_dec_exportar.js` (DCTF `.dec` → JSON), `perdcomp:saldo` (papel 100, lê DARF dos comprovantes), `debitos:quitacao` (101), `retencoes:fonte` (098), todos com `EMPRESA_CNPJ` e `CLIENTE_PASTA`.
@@ -21,6 +21,7 @@ Consultas padrão do pool: 003, 004/005, 010, 011, 012, 013, 014, 015, 017, 021 
 - **Regime (003).** Faixas por mês. "3 - Não-cumulativo e Cumulativo" conta como não cumulativo. O 0110 pode estar errado: conferir com a forma de tributação da ECF e com os códigos da DCTF (8109/2172 = cumulativo; 6912/5856 = não cumulativo).
 - **Virada de regime.** Cumulativo → não cumulativo: crédito presumido do estoque de abertura (F150) e, a partir do mês da virada, as frentes de crédito. Lucro Presumido → Lucro Real: IRPJ 0220 e CSLL 6012 na Situação Fiscal.
 - **Forma de tributação (071).** Presumido = sem prejuízo, JCP, PAT, subvenção. Real = abre tudo.
+- **Regime: cruze quatro fontes por trimestre** (0110/003, ECF 0010/071, apuração das EFD-Contribuições M200/M600 e códigos da DCTF/DCTFWeb) e registre a decisão em `contexto.md`. Divergência entre elas (ex.: 0110 "ambos" sem receita não cumulativa; ECF "3 – Presumido/Real" no mesmo ano) é achado, não detalhe: a forma de tributação é irretratável no ano-calendário.
 - **Situação Fiscal.** Certidão (validade), parcelamentos e valor suspenso, inscrições em DAU (3623-CLT é multa trabalhista), processos em manifestação de inconformidade (DCOMP não homologada), Cadin.
 
 ## 4. Teses de saída
@@ -28,11 +29,21 @@ Consultas padrão do pool: 003, 004/005, 010, 011, 012, 013, 014, 015, 017, 021 
 - **Tema 69** (909): rode `scripts/tema69_desconto.py`. Se o desconto da NF é o ICMS rateado, a exclusão já foi feita; só entra o período em que a empresa **deixou de excluir**. Resíduo imaterial não vira linha.
 - **024 (PIS/COFINS na própria base):** tese, grau Alto, judicial (PC-055). O valor da linha é sempre o "Total PIS a Recuperar" + "Total COFINS a Recuperar" da consulta (Metodologia 01, decisão do Diego; é ~1,2–1,3× a diferença simples). Não troque pela diferença simples nem diga que a consulta embute SELIC: a Metodologia 01 é a regra do pool. Cite a diferença simples só como piso na evidência. Calcula sobre a base já sem ICMS quando a empresa exclui pelo desconto: não aplicar fator de sobreposição.
 - **ICMS-ST (Tema 1.125):** antes de calcular, verificar se o ST já saiu da base (desconto, M220/M620, base menor que item − desconto na proporção do ST). Sem XML, o valor é prévia (Médio) e **o fluxo inclui gerar a relação das NF-e de compra a pedir ao cliente**: `python scripts/xml_compras_st.py "<cliente>"` (CFOP 1403/2403 por padrão; EFD ICMS-IPI, última transmissão do mês; tira as notas cujo XML já está em `1. Documentos\Xml`; grava em `2. Diagnóstico`, com aba por fornecedor para pedir em etapas). O ICMS-ST não vem da EFD (campo dos itens zerado): só do XML. Citar o arquivo no Pendências.
+- **ISS na base (Tema 118/STF) — obrigatório:** `python scripts/iss_base.py "<pasta>"`. Última EFD-Contribuições de cada competência, A100 de saída e todos os A170; ISS informado (`VL_ISS`) vale; nota de CST misto recebe rateio proporcional (valor ESTIMADO, critério exposto); `VL_ISS` vazio vira pendência com prévia pela alíquota implícita do tomador; PIS e COFINS separados pelas alíquotas efetivas do item; efeito adicional à O1/024 = ISS × alíq. × (1 − alíq.). DRE 082 só confere (alíquota efetiva redonda = provisão, não prova). Reconcilia o parser com a linha A100 da 011 (F550 e F100 não têm nota). Resultado por competência em `iss_avaliacao.json`; `validar_iss.py` barra o diagnóstico sem ele.
 - **011:** CST × regra fiscal, CFOP × item (ativo 5551 só se o item é de fato ativo), bonificação/doação, LC 224 (só o que está no DGT 2026).
 
 ## 5. Fase não cumulativa
 
 Energia (012/015: notas só na EFD ICMS-IPI, base sem o ICMS, 9,25%), insumos (017), fretes (015), imobilizado (014), estoque de abertura (`scripts/estoque_abertura.py`: estoque contábil × 3,65% como prévia Médio; H005 zerada e F150 ausente confirmam). Base de crédito de 2026: conferir que o ICMS das entradas já foi excluído (item − ICMS ≈ base).
+
+## 5b. Checagem obrigatória antes de qualquer "pago a maior", "indébito" ou saldo (Diego, 15/11/2026)
+
+Oportunidade de pagamento a maior só vale depois de provar que **não foi pedida**:
+1. **Cobertura do PER/DCOMP.** O inventário imprime o intervalo das transmissões coletadas. DARF arrecadado **depois da última transmissão coletada** é "não verificável": peça o Meu PER/DCOMP atualizado ao Diego e rode a 100 de novo. Não escreva "não há PER" quando o DARF é mais novo que a coleta.
+2. **Busca direta.** Procure o número do DARF, a data de arrecadação e o valor nos PDFs de PER/DCOMP (crédito "Pagamento Indevido ou a Maior"), no `Mapeamento PerDcomps.xlsx` e na aba "Créditos pleiteados" da 100.
+3. **Outras absorções.** DCTFWeb do período (créditos vinculados/compensações), débitos exigíveis na Situação Fiscal e DCOMPs que já consumiram o crédito (100, "Consumo por crédito": se o consumido passa do excesso, é risco, não oportunidade).
+4. **Duplicidade.** Dois DARF para o mesmo tributo/PA (ex.: DARF da DCTFWeb e DARFs por tributo): confirme que o segundo não paga outro débito.
+Sem 1 a 4 concluídos, a linha vai para "a conferir" (Pendências), nunca para o total de oportunidades.
 
 ## 6. IPI, IRPJ/CSLL, 100/101, ICMS
 

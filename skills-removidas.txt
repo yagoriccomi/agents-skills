@@ -19,3 +19,6 @@ monitor-contabil
 montar-sumario-evidencias
 preenchimento-planilha-oportunidades-riscos
 processar-ncm
+
+# 2026-11-19: substituida pela pesquisar-mp
+pesquisa

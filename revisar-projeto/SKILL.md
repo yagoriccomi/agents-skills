@@ -5,7 +5,7 @@ description: "Auditoria geral de código: Clean Code e SOLID, bugs, segurança b
 
 # Revisar Projeto
 
-Audite o código que foi pedido e entregue um relatório por gravidade, com evidência e correção proposta em cada achado. Esta skill é a auditoria geral: qualidade, bugs, segurança básica, LGPD e performance. Quando o pedido é só segurança, ou pede profundidade (pentest, CVE, mobile, criptografia), use `seguranca-projeto` (`../seguranca-projeto/SKILL.md`).
+Audite o código que foi pedido e entregue um relatório por gravidade, com evidência e correção proposta em cada achado. Esta skill é a auditoria geral: qualidade, bugs, segurança básica, LGPD e performance. Quando o pedido é só segurança, ou pede profundidade (pentest, CVE, mobile, criptografia), use `seguranca-projeto` (`../seguranca-projeto/SKILL.md`). Quando o pedido é conferir um diff contra a spec ou contra os padrões documentados do repositório, use `revisar-codigo-mp` (`../revisar-codigo-mp/SKILL.md`).
 
 ## Regras
 

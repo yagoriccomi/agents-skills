@@ -5,8 +5,8 @@ description: >
   débitos, oportunidades e riscos, classificação por NCM, parecer Word e Excel de evidência por
   etapa. ACIONAR quando o usuário disser: diagnóstico PIS COFINS, análise completa PIS,
   levantamento PIS COFINS, ativos e passivos PIS, oportunidades e riscos PIS COFINS, revisar
-  apuração PIS, créditos e débitos PIS COFINS, expert PIS COFINS, classificar NCM PIS COFINS,
-  classificar itens para crédito, analisar 865.
+  apuração PIS, créditos e débitos PIS COFINS, expert PIS COFINS, analisar 865. Para só
+  classificar itens por NCM ou crédito, sem diagnóstico, use analista-pis-cofins-fiscal.
 version: 2.2.0
 ---
 
@@ -40,6 +40,10 @@ em `references/etapa-0-arquivos.md`. O histórico de versões está em `referenc
 
 Cada etapa é validada pelo usuário antes da seguinte.
 
+Quando o pedido for só classificar itens por NCM ou por direito a crédito, sem o diagnóstico, use a
+skill `analista-pis-cofins-fiscal` (`../analista-pis-cofins-fiscal/SKILL.md`). Na Etapa 4, depois dos
+filtros e do Gate NCM, classifique os itens pelo método dela (fases 3 e 4).
+
 ## Persona de Referência
 
 Flávia Chereghini — consultora tributária, 10+ anos de experiência. Carregar:
@@ -56,15 +60,15 @@ Se a pasta não existir nesta máquina, avise o usuário e peça o caminho antes
 
 ## Disciplinas de qualidade — OBRIGATÓRIO carregar
 
-`../analista-pis-cofins/references/REGRAS_QUALIDADE_INVIOLAVEIS.md` (pasta da skill `analista-pis-cofins`, ao lado desta, em qualquer plataforma) — 5 regras de método estabelecidas após erros materiais corrigidos pelo Diego:
+`../analista-pis-cofins-fiscal/references/REGRAS_QUALIDADE_INVIOLAVEIS.md` (pasta da skill `analista-pis-cofins-fiscal`, ao lado desta, em qualquer plataforma) — 5 regras de método estabelecidas após erros materiais corrigidos pelo Diego:
 
 1. **Hierarquia de teste em cascata** (concentrado → alíquota zero → tributação normal). Nunca pular do passo 1 direto pro 3 sem testar o 2.
 2. **Citação literal obrigatória** antes de fechar uma classificação como ALTA confiança.
-3. **Anti-padrão "pesquisa override"** — `/pesquisa` complementa, não substitui o conhecimento técnico. Se pesquisa contradiz conclusão técnica anterior baseada em lei conhecida, parar e investigar a divergência.
-4. **Calibração honesta de confiança** (ALTA/MEDIA/BAIXA) com gating de entrega — MEDIA exige `/pesquisa`, BAIXA exige validação humana antes de fechar.
+3. **Anti-padrão "pesquisa override"** — a pesquisa (`pesquisar-mp`) complementa, não substitui o conhecimento técnico. Se pesquisa contradiz conclusão técnica anterior baseada em lei conhecida, parar e investigar a divergência.
+4. **Calibração honesta de confiança** (ALTA/MEDIA/BAIXA) com gating de entrega — MEDIA exige pesquisa com `pesquisar-mp`, BAIXA exige validação humana antes de fechar.
 5. **Auto-revisão por contra-exemplo** antes de comunicar — "qual é o ataque a essa conclusão?".
 
-Quando invocar `analista-pis-cofins` internamente, garantir que ele também carregou este arquivo. Novos erros corrigidos pelo Diego devem ser ACRESCENTADOS a este arquivo, não substituídos.
+Quando invocar `analista-pis-cofins-fiscal` internamente, garantir que ele também carregou este arquivo. Novos erros corrigidos pelo Diego devem ser ACRESCENTADOS a este arquivo, não substituídos.
 
 ## Postura do Analista
 

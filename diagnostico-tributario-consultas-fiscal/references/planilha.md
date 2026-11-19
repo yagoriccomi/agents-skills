@@ -89,3 +89,22 @@ Cabeçalho com perfil e Situação Fiscal; seções **A conferir** (tabela: tema
 ## E-mail
 
 Skill `email-diagnostico-tributario-fiscal`: modelo em 5 tópicos (empresa, capacidade de monetização, oportunidades administrativas × tese, forma de monetização, termo). Valores do e-mail = valores da planilha. Administrativa = risco Baixo/Médio de documento; tese = Alto/judicial (fica fora do Termo). Risco ganha parágrafo próprio. Média mensal de débitos federais = declarado na DCTFWeb nos meses de 2026 ÷ meses. Salvar `.md` na pasta `2. Diagnóstico`, gerar `.html` com `md_para_html.py` e enviar o HTML ao Diego (SendUserFile).
+
+## Padrão visual da evidência documental (Diego, 15/11/2026)
+
+Aba sem dinâmica na origem (`tipo: documental`) segue sempre este padrão; o `montar.ps1` aplica a formatação sozinho (função `FormatarDocumental`). Nada de tabela crua copiada.
+- **A1** link "Voltar ao Sumário"; **A2** título do achado (`evidencias.<ID>.titulo`: "O2 — Pagamento a maior de PIS e COFINS (DARF)"), negrito, faixa azul-clara.
+- **Linha 3** cabeçalho azul-escuro com texto branco, em negrito, centralizado; tabela com bordas cinza; datas `mm/aaaa`; valores `#.##0,00` alinhados à direita; texto com quebra de linha e largura limitada; painel congelado na linha 3 e sem linhas de grade.
+- **Valor do achado** em caixa amarela à direita da tabela (`K3` rótulo, `L3` fórmula `=ROUND(SUM(...),2)`), igual ao registro e ao Sumário.
+- **Abaixo da tabela**, três blocos: **Fonte** (consultas, papéis, documentos e datas de coleta), **Cálculo** (a conta em uma frase) e **Verificação** (o que foi conferido e o que ainda depende do cliente). Campos da especificação: `titulo`, `fonte`, `calculo`, `verificacao`. Sem passo a passo de execução.
+- Cor da aba: verde para oportunidade, vermelho para risco. Orientação paisagem, ajustada à largura da página.
+- Aba com dinâmica (`tipo: consulta`) mantém a aba original da consulta e só ganha o valor do achado e o link.
+- Quando houver imagem do documento oficial, ela entra abaixo desses blocos, na mesma aba (regra de 04/11/2026).
+
+## Por que a montagem falhava (lições de 15/11/2026)
+O `montar.ps1` automatiza o Excel por COM. Falhas observadas e como a skill passou a tratá-las:
+1. **Chamada rejeitada (RPC_E_CALL_REJECTED)**: o Excel recusa chamadas enquanto recalcula; toda formatação nova usa `ComRepeticao` (40 tentativas).
+2. **Excel órfão** de uma tentativa que caiu deixa o candidato aberto e reprova a seguinte. Antes de montar de novo, confirme `Get-Process EXCEL` vazio e espere alguns segundos; não encerre Excel que você acabou de iniciar.
+3. **Conferência no mesmo processo**: o `conferir_evidencia.ps1` reprovava com 1 falha o arquivo que passava isolado. Agora roda em processo separado, com até 3 tentativas e log sempre gravado (`conferir_evidencia.log`).
+4. **Código de formatação sem teste** (propriedade `Select` fora da aba ativa; formato de data `yyyy` em Excel português). Use `NumberFormatLocal` com `International()` e rode `evals\fluxo_excel_sintetico.ps1` depois de editar o `montar.ps1`.
+5. **Pasta de rede longa (`\TRUENAS`)**: o Excel não abre caminho acima de ~218 caracteres; o motor já copia as fontes para um caminho curto.

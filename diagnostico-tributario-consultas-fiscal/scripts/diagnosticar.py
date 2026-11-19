@@ -12,6 +12,8 @@ import uuid
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from levantamento import Contexto, executar_recortes
 from contrato import carregar_spec, caminho, dinheiro, hash_base, parametros_analise, salvar_json, versao_arquivo
+from iss_base import caminho_avaliacao, linha_resumo
+from validar_iss import validar as validar_iss
 
 
 def arquivar(origem, destino, esperado=None):
@@ -35,6 +37,11 @@ def diagnosticar(especificacao):
             'raiz_cliente': str(raiz), 'escopo': spec.get('escopo') or list(spec.get('consultas', {}))}
     salvar_json(estado, dict(meta, estado='em andamento'))
     try:
+        # Conferência obrigatória do ISS (Tema 118): sem registro rastreável por competência, a versão não é concluída.
+        falhas_iss = validar_iss(raiz)
+        if falhas_iss:
+            raise ValueError('Conferência ISS reprovada (' + str(len(falhas_iss)) + ' falha(s)): ' + ' | '.join(falhas_iss[:3]))
+        avaliacao_iss = caminho_avaliacao(raiz)
         ctx = Contexto(especificacao)
         ctx.saida = pacote
         regras = caminho(raiz, spec['recortes'])
@@ -43,6 +50,7 @@ def diagnosticar(especificacao):
         salvar_json(pacote / 'parametros.json', parametros)
         for relativo in spec.get('arquivos_analise', []):
             ctx.documentos[relativo] = versao_arquivo(caminho(raiz, relativo))
+        ctx.documentos[str(avaliacao_iss.relative_to(raiz))] = versao_arquivo(avaliacao_iss)
         ctx.verificar_conteudo = True
         executar_recortes(ctx)
         if hash_base(regras) != hash_base(pacote / 'recortes.py'):
@@ -81,9 +89,33 @@ def diagnosticar(especificacao):
         for tipo in ('Oportunidade', 'Risco'):
             totais[tipo] = {}
             for situacao in ('aprovado', 'pendente', 'cancelado'):
-                valores = [Decimal(str(a['valor'])) for a in ctx.achados if a['tipo'] == tipo and a['status'] == situacao]
-                totais[tipo][situacao] = {'quantidade': len(valores), 'valor': dinheiro(sum(valores))}
+                grupo = [a for a in ctx.achados if a['tipo'] == tipo and a['status'] == situacao]
+                valores = [Decimal(str(a['valor'])) for a in grupo if a['valor'] is not None]
+                totais[tipo][situacao] = {'quantidade': len(grupo), 'valor': dinheiro(sum(valores)),
+                                          'sem_valor': len(grupo) - len(valores)}
             resumo.append(tipo + ' · ' + ' | '.join(f"{k}: {v['quantidade']} (R$ {v['valor']:.2f})" for k,v in totais[tipo].items()))
+            # Regra de 16/11/2026: estimadas e "a apurar" vão ao Sumário/e-mail, fora do total confirmado.
+            # Sobrepostas ficam fora de qualquer subtotal conjunto até a conciliação.
+            apresentaveis = [a for a in ctx.achados if a['tipo'] == tipo and a['status'] == 'pendente'
+                             and (a.get('apresentacao') or {}).get('classe') in ('estimada', 'a_apurar')]
+            sobrepostas = {a['id'] for a in apresentaveis
+                           if a['apresentacao'].get('sobreposicao') or a['apresentacao'].get('sobreposicao_externa')}
+            for a in apresentaveis:
+                sobrepostas |= set(a['apresentacao'].get('sobreposicao') or []) & {b['id'] for b in apresentaveis}
+            estimadas = [a for a in apresentaveis if a['apresentacao']['classe'] == 'estimada']
+            livres = [a for a in estimadas if a['id'] not in sobrepostas]
+            totais[tipo]['apresentacao'] = {
+                'confirmado': totais[tipo]['aprovado']['valor'],
+                'estimadas': len(estimadas), 'a_apurar': len(apresentaveis) - len(estimadas),
+                'estimado_sem_sobreposicao': dinheiro(sum(Decimal(str(a['valor'])) for a in livres)),
+                'sobrepostas_fora_do_subtotal': sorted(sobrepostas)}
+            if apresentaveis:
+                ap = totais[tipo]['apresentacao']
+                resumo.append(f"{tipo} · total confirmado R$ {ap['confirmado']:.2f} | estimadas: {ap['estimadas']} "
+                              f"(R$ {ap['estimado_sem_sobreposicao']:.2f} sem sobreposição; fora do total) | a apurar: {ap['a_apurar']}"
+                              + (f" | sobrepostas, sem subtotal conjunto: {', '.join(ap['sobrepostas_fora_do_subtotal'])}" if sobrepostas else ''))
+        iss = json.loads(avaliacao_iss.read_text(encoding='utf-8-sig'))
+        resumo.append(linha_resumo(iss))
         resumo.extend(f'{k}: {v}' for k,v in cobertura['fora_da_leitura'].items())
         resumo.extend(cobertura['limitacoes'])
         if cobertura['sem_achados']:
@@ -106,7 +138,9 @@ def diagnosticar(especificacao):
                 comuns = ids.intersection(b['linhas_origem'])
                 if comuns:
                     sobreposicoes.append({'achados': [b['id'], a['id']], 'linhas_origem': sorted(comuns)})
-        reg.update(meta, sobreposicoes=sobreposicoes, cobertura=cobertura, totais_por_status=totais, documentos_arquivados=documentos)
+        reg.update(meta, sobreposicoes=sobreposicoes, cobertura=cobertura, totais_por_status=totais, documentos_arquivados=documentos,
+                   iss={'totais': iss['totais'], 'cenarios': iss['cenarios'], 'avaliacao': str(avaliacao_iss.relative_to(raiz)),
+                        'entradas_hash': iss['entradas_hash']})
         salvar_json(pacote / 'achados.json', reg)
         (pacote / 'resumo.txt').write_text('\n'.join(resumo) + '\n', encoding='utf-8')
         salvar_json(apresentacao / 'estado.json', dict(versao_analise=versao, estado='aguardando montagem'))
