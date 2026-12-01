@@ -22,3 +22,38 @@ processar-ncm
 
 # 2026-11-19: substituida pela pesquisar-mp
 pesquisa
+
+# 2026-11-30: skills dubladas do Matt Pocock trocadas pelo plugin mattpocock-skills
+# (instalado e traduzido por atualizar-matt-skills.ps1); handoff-mp virou handoff-projeto
+configurar-pre-commit-mp
+configurar-skills-matt-pocock-mp
+configurar-ts-modulos-profundos-mp
+design-de-codebase-mp
+diagnosticar-bugs-mp
+ensinar-mp
+escrever-para-agentes-mp
+escrita-beats-mp
+escrita-forma-mp
+escrita-fragmentos-mp
+gerar-exercicios-mp
+gerar-questionario-mp
+gerar-spec-mp
+gerar-tickets-mp
+guardrails-git-mp
+handoff-mp
+implementar-mp
+mago-de-scripts-mp
+mapear-caminho-mp
+melhorar-arquitetura-mp
+migrar-para-shoehorn-mp
+modelagem-de-dominio-mp
+perguntar-ao-matt-mp
+pesquisar-mp
+prototipar-mp
+repetir-em-loop-mp
+resolver-conflitos-merge-mp
+retrospectiva-mp
+revisar-codigo-mp
+sabatina-mp
+tdd-mp
+triagem-mp

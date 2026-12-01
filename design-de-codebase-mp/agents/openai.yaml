@@ -1,4 +1,0 @@
-interface:
-  display_name: "Design da base de código"
-  short_description: "Design da base de código — guia prático"
-  default_prompt: "Use $design-de-codebase-mp para melhorar a interface e a testabilidade deste módulo."

@@ -46,7 +46,7 @@ Se não tenho o texto literal na mão → não fecho. Marco como `[PESQUISAR]` o
 
 ## Regra 3 — Anti-padrão "pesquisa override"
 
-A skill `pesquisar-mp` **complementa, não substitui** o conhecimento técnico do analista PIS/COFINS.
+A skill `research` (plugin mattpocock-skills) **complementa, não substitui** o conhecimento técnico do analista PIS/COFINS.
 
 | Situação | Ação correta |
 |---|---|
@@ -66,7 +66,7 @@ Cada classificação carrega campo `confianca: ALTA | MEDIA | BAIXA`.
 | Nível | Critério | Pode virar entrega? |
 |---|---|---|
 | **ALTA** | Lei + texto literal + fonte primária + vigência confirmada | Sim, direto. |
-| **MEDIA** | Lei conhecida mas sem texto literal recente, OU divergência entre fontes secundárias, OU regra com exceção provável | Não. **Obrigatório passar por `pesquisar-mp` antes de virar entrega.** |
+| **MEDIA** | Lei conhecida mas sem texto literal recente, OU divergência entre fontes secundárias, OU regra com exceção provável | Não. **Obrigatório passar por `research` (plugin mattpocock-skills) antes de virar entrega.** |
 | **BAIXA** | Dúvida material, descrição ambígua, NCM sem amostras claras, item edge case | Não. **Obrigatório validação humana do Diego antes de fechar.** |
 
 **Calibração honesta:** se tenho dúvida real, marcar MEDIA mesmo que pareça "lei clássica". O custo de sobrechecar é pequeno; o custo de errar uma classificação que vira entrega ao cliente é alto.

@@ -1,6 +1,0 @@
-interface:
-  display_name: "Explorar fragmentos de escrita"
-  short_description: "Explorar fragmentos de escrita — guia prático"
-  default_prompt: "Use $escrita-fragmentos-mp para explorar ideias e reunir fragmentos para este texto."
-policy:
-  allow_implicit_invocation: false

@@ -1,6 +1,0 @@
-interface:
-  display_name: "Desenhar um fluxo recorrente"
-  short_description: "Desenhar um fluxo recorrente — guia prático"
-  default_prompt: "Use $repetir-em-loop-mp para especificar o fluxo recorrente abaixo sem agendá-lo ainda."
-policy:
-  allow_implicit_invocation: false
