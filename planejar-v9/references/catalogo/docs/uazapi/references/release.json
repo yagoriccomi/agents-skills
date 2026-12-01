@@ -1,0 +1,2231 @@
+{
+  "channel": "stable",
+  "apiVersion": "3.0.2",
+  "contractSha256": "4cb4591fa308a4b079abe4494d5115a218f522884dcb9b9698870b36a3c06077",
+  "documents": [
+    {
+      "title": "Visão geral",
+      "url": "/docs/overview",
+      "markdown": "/docs/collections/overview.md",
+      "section": "Comece aqui",
+      "version": "3.0.2",
+      "sha256": "31d254a45de84235481a2f63edb9505c9c09804d64128a5e2ee1b24f6c4413d3"
+    },
+    {
+      "title": "Server URL da API",
+      "url": "/docs/server-url",
+      "markdown": "/docs/collections/server-url.md",
+      "section": "Conceitos",
+      "version": "3.0.2",
+      "sha256": "1477cdf32f2ac096736fb61a25386126dd5aeaf6e0041f63ceb0ed441eb797bd"
+    },
+    {
+      "title": "Instâncias e sessões",
+      "url": "/docs/instances",
+      "markdown": "/docs/collections/instances.md",
+      "section": "Conceitos",
+      "version": "3.0.2",
+      "sha256": "3404f2ae4b991250645ac1a0db609169f3f10d203871ea241d163f61c7ee58fe"
+    },
+    {
+      "title": "Início rápido",
+      "url": "/docs/getting-started",
+      "markdown": "/docs/collections/getting-started.md",
+      "section": "Comece aqui",
+      "version": "3.0.2",
+      "sha256": "78bf8b282a16c79b93a466d3bf6356327e8de797ec0911f791ac3896b5ed3cb3"
+    },
+    {
+      "title": "Autenticação",
+      "url": "/docs/authentication",
+      "markdown": "/docs/collections/authentication.md",
+      "section": "Conceitos",
+      "version": "3.0.2",
+      "sha256": "c418fc55d4deb82e573cae21e132b16e482f9bc7d805cc9e55f0fe66d082082d"
+    },
+    {
+      "title": "Identificadores e eventos",
+      "url": "/docs/concepts",
+      "markdown": "/docs/collections/concepts.md",
+      "section": "Conceitos",
+      "version": "3.0.2",
+      "sha256": "39a952d02a0395c8ba5382f6b95bfba77b54b64391b9c719557bbb5328cef5dd"
+    },
+    {
+      "title": "Proxy da instância",
+      "url": "/docs/proxy",
+      "markdown": "/docs/collections/proxy.md",
+      "section": "Conceitos",
+      "version": "3.0.2",
+      "sha256": "02b35e0ff403641039c987e4c546a3420652fdac8409ba13f12efc0c83190bcc"
+    },
+    {
+      "title": "Integrações",
+      "url": "/docs/integrations",
+      "markdown": "/docs/collections/integrations.md",
+      "section": "Guias",
+      "version": "3.0.2",
+      "sha256": "ef4b1b6a35d2781630d55bb6acc8c326602f683dbf15c42b019a3f2b81fc3e64"
+    },
+    {
+      "title": "Webhooks: configuração e eventos",
+      "url": "/docs/integrations-webhooks",
+      "markdown": "/docs/collections/integrations-webhooks.md",
+      "section": "Guias",
+      "version": "3.0.2",
+      "sha256": "1f4259e62531b5c0eebfcfc989e8a695cfcbde5a8bc2eba47c08df2e31b03baf"
+    },
+    {
+      "title": "uazapi web no seu site",
+      "url": "/docs/web-embed",
+      "markdown": "/docs/collections/web-embed.md",
+      "section": "Guias",
+      "version": "3.0.2",
+      "sha256": "9d39dc33157681bc7351ce0b04f3096f561bbe1ef91855672ee39abf18b0239e"
+    },
+    {
+      "title": "Grupos",
+      "url": "/docs/groups",
+      "markdown": "/docs/collections/groups.md",
+      "section": "Guias",
+      "version": "3.0.2",
+      "sha256": "29f53e7c2206056724e82ca298251e47ea08cb2b499b16be4a9186c69e2a4cd0"
+    },
+    {
+      "title": "Canais e newsletters",
+      "url": "/docs/newsletters",
+      "markdown": "/docs/collections/newsletters.md",
+      "section": "Guias",
+      "version": "3.0.2",
+      "sha256": "bd2395ab94f6274ccf952e6c4778ccd8687a26c31718b793b8ad02e330f5d2d3"
+    },
+    {
+      "title": "Catálogo comercial",
+      "url": "/docs/business-catalog",
+      "markdown": "/docs/collections/business-catalog.md",
+      "section": "Guias",
+      "version": "3.0.2",
+      "sha256": "f1d33d4b2ff7e9f5b7a789d827acb5863e355077c7b40c0301c4e787260ede4c"
+    },
+    {
+      "title": "Chats e contatos",
+      "url": "/docs/chats-and-contacts",
+      "markdown": "/docs/collections/chats-and-contacts.md",
+      "section": "Guias",
+      "version": "3.0.2",
+      "sha256": "a332e5da27a4ddaa147abddbf875ab886a7d0371cfa4fe1ac0d28f3930624e00"
+    },
+    {
+      "title": "Mensagens e mídias",
+      "url": "/docs/messages-and-media",
+      "markdown": "/docs/collections/messages-and-media.md",
+      "section": "Guias",
+      "version": "3.0.2",
+      "sha256": "f7ae628b06d2821952b18abc3d63c30628e3d9b6dce365966efcf4fd27f7eed3"
+    },
+    {
+      "title": "Download de mídias",
+      "url": "/docs/media-downloads",
+      "markdown": "/docs/collections/media-downloads.md",
+      "section": "Guias",
+      "version": "3.0.2",
+      "sha256": "66c6ef1842d9d01a4e8b7ded88481f8b444da25f6976c3a4695c4c898fa86db9"
+    },
+    {
+      "title": "Filas de mensagem",
+      "url": "/docs/message-queues",
+      "markdown": "/docs/collections/message-queues.md",
+      "section": "Guias",
+      "version": "3.0.2",
+      "sha256": "0f67f43e40ab98ebb8357218843ac5845c8485efcb7a7c6cf92a9c3947709799"
+    },
+    {
+      "title": "Mensagem em massa",
+      "url": "/docs/bulk-messaging",
+      "markdown": "/docs/collections/bulk-messaging.md",
+      "section": "Guias",
+      "version": "3.0.2",
+      "sha256": "3a93e0b1a7212dae8123881a14afc908fcc376c97de41adad85252dd005c58c9"
+    },
+    {
+      "title": "Histórico de mensagens",
+      "url": "/docs/message-history-retention",
+      "markdown": "/docs/collections/message-history-retention.md",
+      "section": "Guias",
+      "version": "3.0.2",
+      "sha256": "c029e6777575ec1645bb0d23015cd95f61eb1e346bfd3e394e77288289e47a06"
+    },
+    {
+      "title": "Entrega e status",
+      "url": "/docs/message-delivery",
+      "markdown": "/docs/collections/message-delivery.md",
+      "section": "Guias",
+      "version": "3.0.2",
+      "sha256": "011d1bf0ab5751bbfac115ada5928a9d245c386af9498b7f8c01b568554d3693"
+    },
+    {
+      "title": "Erros e confiabilidade",
+      "url": "/docs/errors-and-retries",
+      "markdown": "/docs/collections/errors-and-retries.md",
+      "section": "Guias",
+      "version": "3.0.2",
+      "sha256": "2600837a1859b832350db12131de1695c272d9394c85c9ead2ecd3fff0537ce9"
+    },
+    {
+      "title": "2.1.0",
+      "url": "/updates/2.1.0",
+      "markdown": "/docs/collections/changelog/2.1.0.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "5d812e40367836b20bfa27be38bc7737068e6ca98f44c95c24191a8aa33a1129"
+    },
+    {
+      "title": "2.1.1",
+      "url": "/updates/2.1.1",
+      "markdown": "/docs/collections/changelog/2.1.1.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "0859c7742eed3128f5fafb121088c1b82f0491ab0d1be2e065a4394f5e4c503c"
+    },
+    {
+      "title": "2.1.2",
+      "url": "/updates/2.1.2",
+      "markdown": "/docs/collections/changelog/2.1.2.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "8a8ef7b0574ea1e9cee9011131850a2d25238de8649e5da173bc19562f85b985"
+    },
+    {
+      "title": "2.1.3",
+      "url": "/updates/2.1.3",
+      "markdown": "/docs/collections/changelog/2.1.3.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "d57adef90341775ff8e4f66b00047a5c468062d71eb0e1f03d4c2bc63e1bd7f6"
+    },
+    {
+      "title": "2.1.4",
+      "url": "/updates/2.1.4",
+      "markdown": "/docs/collections/changelog/2.1.4.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "4dc895b372bbe0f2eb13459c65d563bcf526f86d0c20cba0be0b741117ecc89e"
+    },
+    {
+      "title": "2.1.5",
+      "url": "/updates/2.1.5",
+      "markdown": "/docs/collections/changelog/2.1.5.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "e924360d2d3284b2e3f702be1761d753d200d886d97f3fc56adbf31d57598fec"
+    },
+    {
+      "title": "2.1.6",
+      "url": "/updates/2.1.6",
+      "markdown": "/docs/collections/changelog/2.1.6.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "0bec2d4d19c602e748669126f0120afab7dc95bbaed7f65e96923e0dfab040ba"
+    },
+    {
+      "title": "2.1.7",
+      "url": "/updates/2.1.7",
+      "markdown": "/docs/collections/changelog/2.1.7.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "41f74433ed3115fc77bebe7cc4c90e61e91f53027c3b6c446c83e65015e34573"
+    },
+    {
+      "title": "2.1.8",
+      "url": "/updates/2.1.8",
+      "markdown": "/docs/collections/changelog/2.1.8.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "0d5b2f4034e3b9741db5f67a4937f6c324f09d034e2f99f7dd85a5386c350406"
+    },
+    {
+      "title": "2.1.9",
+      "url": "/updates/2.1.9",
+      "markdown": "/docs/collections/changelog/2.1.9.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "8028d39002baa66452091bfb0ac3250ed2b1f7bac8d1907ba81f49f72a9950f1"
+    },
+    {
+      "title": "2.2.0",
+      "url": "/updates/2.2.0",
+      "markdown": "/docs/collections/changelog/2.2.0.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "a9323a5dc6dad13086408c735350ecdcf8d610436dbc305aea85965b4d64ccb6"
+    },
+    {
+      "title": "2.2.1",
+      "url": "/updates/2.2.1",
+      "markdown": "/docs/collections/changelog/2.2.1.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "d2481d600182c13d8a7c49b9bac0ffa2ef0ab136fa7a5f4751bd58736e01245e"
+    },
+    {
+      "title": "2.2.2",
+      "url": "/updates/2.2.2",
+      "markdown": "/docs/collections/changelog/2.2.2.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "48eda44df33f50b6f1f0ff29e3a38b44d50288d16c713905eae87303aff1bff0"
+    },
+    {
+      "title": "2.2.3",
+      "url": "/updates/2.2.3",
+      "markdown": "/docs/collections/changelog/2.2.3.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "01d55d1b742fe16ecc719c6dcb5e2127abc199fa474ce6f6b61c905225ac35b2"
+    },
+    {
+      "title": "2.2.4",
+      "url": "/updates/2.2.4",
+      "markdown": "/docs/collections/changelog/2.2.4.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "d2ff9305c0555f45cd7cc00c3c86a4f0c6525d9130989265520c0ad09a82a17a"
+    },
+    {
+      "title": "2.3.0",
+      "url": "/updates/2.3.0",
+      "markdown": "/docs/collections/changelog/2.3.0.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "f16d1042efef8b2f3eb0e956d907feda4c284830c072ee8204527cdb2e459cc7"
+    },
+    {
+      "title": "2.3.1",
+      "url": "/updates/2.3.1",
+      "markdown": "/docs/collections/changelog/2.3.1.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "10f29a3d6cc0482d3e5f001e45fe795eb40449e9e6e9c83f8bf74f565c71f410"
+    },
+    {
+      "title": "2.3.2",
+      "url": "/updates/2.3.2",
+      "markdown": "/docs/collections/changelog/2.3.2.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "f50776986d6f1b1d4041ff63d80ed3e0e0c330ba28bc305b4dfbdb498c56a134"
+    },
+    {
+      "title": "2.4.0",
+      "url": "/updates/2.4.0",
+      "markdown": "/docs/collections/changelog/2.4.0.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "054a86e4f1d56a6f640273f4f2102bdb6aa5fa27ade13157f5d8a7d3beb533fd"
+    },
+    {
+      "title": "2.4.1",
+      "url": "/updates/2.4.1",
+      "markdown": "/docs/collections/changelog/2.4.1.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "f1568f20c32d703f3d5369041fa58e18f3ff66b8fc952623f9c3232df1b797a0"
+    },
+    {
+      "title": "2.4.2",
+      "url": "/updates/2.4.2",
+      "markdown": "/docs/collections/changelog/2.4.2.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "7410934f6ca2fc5eb4785eff0281ea67873afaad02bbf13c45a9c457064fb106"
+    },
+    {
+      "title": "2.4.3",
+      "url": "/updates/2.4.3",
+      "markdown": "/docs/collections/changelog/2.4.3.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "b53b8cf96d914efc00162e8d3c071e74556b45e64c77291193e6eb3d08a12945"
+    },
+    {
+      "title": "2.4.4",
+      "url": "/updates/2.4.4",
+      "markdown": "/docs/collections/changelog/2.4.4.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "d079304d474713d21f57c192e6cdd19df4327850db461100dd45d24b40a20018"
+    },
+    {
+      "title": "2.5.3",
+      "url": "/updates/2.5.3",
+      "markdown": "/docs/collections/changelog/2.5.3.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "ba1de4cab8fe26b8ac440759b03140f1efad06c70a822a9d8ce59865f06f2bb4"
+    },
+    {
+      "title": "2.5.4",
+      "url": "/updates/2.5.4",
+      "markdown": "/docs/collections/changelog/2.5.4.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "ad2a6a975e3f9cfe953f66c979d26e89d8246b0ab500d2264773de119d8ebccb"
+    },
+    {
+      "title": "2.6.0",
+      "url": "/updates/2.6.0",
+      "markdown": "/docs/collections/changelog/2.6.0.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "d207efb1e68b0c2ff761f63bbaf785a0fbfa030b78d0c4b2f7a6a5c3086129e6"
+    },
+    {
+      "title": "2.6.3",
+      "url": "/updates/2.6.3",
+      "markdown": "/docs/collections/changelog/2.6.3.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "967de1c263593794da44a2a01775199c01ea4187f798e987a3177b0ba8917d66"
+    },
+    {
+      "title": "2.6.4",
+      "url": "/updates/2.6.4",
+      "markdown": "/docs/collections/changelog/2.6.4.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "0d64e47d673752d965ea0591b59ef81b5e939ff4447e3a4495d8726ac227e909"
+    },
+    {
+      "title": "2.6.5",
+      "url": "/updates/2.6.5",
+      "markdown": "/docs/collections/changelog/2.6.5.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "5bd93d7513a561a5d1e95c32ab3b7d89abd408036b69da57f8daf6f211e606c9"
+    },
+    {
+      "title": "2.6.6",
+      "url": "/updates/2.6.6",
+      "markdown": "/docs/collections/changelog/2.6.6.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "6436cd4615b7d66e6dfe3adc8ad65bf6d23002902645b05e2fe74b9dfa001a85"
+    },
+    {
+      "title": "2.6.7",
+      "url": "/updates/2.6.7",
+      "markdown": "/docs/collections/changelog/2.6.7.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "8ad876aa6d57b9e040293b312267d92f5fce41888b140da08be46bb8306b3126"
+    },
+    {
+      "title": "2.6.9",
+      "url": "/updates/2.6.9",
+      "markdown": "/docs/collections/changelog/2.6.9.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "12e5fa316c9afc1cefbc851f3abd2613693002458ca3bd6b411cb93e8b5e62f1"
+    },
+    {
+      "title": "3.0.0",
+      "url": "/updates/3.0.0",
+      "markdown": "/docs/collections/changelog/3.0.0.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "620627db600eb22b88c841ae4ab80591e2f6617bfa8022f3211fc1733e444cc2"
+    },
+    {
+      "title": "3.0.1",
+      "url": "/updates/3.0.1",
+      "markdown": "/docs/collections/changelog/3.0.1.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "d5b4dcc450dcaddb703b5a8134848b78339c8ea046818cb884e66c835a346b8f"
+    },
+    {
+      "title": "3.0.2",
+      "url": "/updates/3.0.2",
+      "markdown": "/docs/collections/changelog/3.0.2.md",
+      "section": "Atualizações",
+      "version": "3.0.2",
+      "sha256": "a2d225520319b219b14438b345e1d8d6445102901eb850a9bb36d71a4e16535e"
+    },
+    {
+      "title": "Consultar status do servidor",
+      "url": "/endpoint/get/status",
+      "markdown": "/reference/getServerStatus.md",
+      "section": "Administração",
+      "version": "3.0.2",
+      "sha256": "371bbd2ff3fb72c3708ee5efb459bba8149629a81dc9c1b48f91f883ce302dfc"
+    },
+    {
+      "title": "Criar Instancia",
+      "url": "/endpoint/post/instance~create",
+      "markdown": "/reference/createInstance.md",
+      "section": "Administração",
+      "version": "3.0.2",
+      "sha256": "f0c52ab99a605f8c45abd9fb75212a4fc922494e1f4dd830f9a4cb17739110c9"
+    },
+    {
+      "title": "Rotacionar token da instância",
+      "url": "/endpoint/post/instance~token~rotate",
+      "markdown": "/reference/rotateInstanceToken.md",
+      "section": "Administração",
+      "version": "3.0.2",
+      "sha256": "203a8d19eb144d4ffb3a633f57c7145b1aa583b4a0d25409ec3dbf98c87846f1"
+    },
+    {
+      "title": "Listar todas as instâncias",
+      "url": "/endpoint/get/instance~all",
+      "markdown": "/reference/listAllInstances.md",
+      "section": "Administração",
+      "version": "3.0.2",
+      "sha256": "92d05ed6df34be4e4e4da3d919a3b54f3eb66d7b6ed5d8519f71356fea857d44"
+    },
+    {
+      "title": "Conectar instância ao WhatsApp",
+      "url": "/endpoint/post/instance~connect",
+      "markdown": "/reference/connectInstance.md",
+      "section": "Instancia",
+      "version": "3.0.2",
+      "sha256": "0bffd16e4692d9a17886812560f396af7d950d84104f9b5b84b56b13d36e63f0"
+    },
+    {
+      "title": "Desconectar instância",
+      "url": "/endpoint/post/instance~disconnect",
+      "markdown": "/reference/disconnectInstance.md",
+      "section": "Instancia",
+      "version": "3.0.2",
+      "sha256": "3a7bbb1e6a09696cb9494de1fc6ff83897267d0a9789bb8e86145ccd5fc33787"
+    },
+    {
+      "title": "Reiniciar a conexão da instância",
+      "url": "/endpoint/post/instance~reset",
+      "markdown": "/reference/resetInstance.md",
+      "section": "Instancia",
+      "version": "3.0.2",
+      "sha256": "fe0a94192331d891aa009ff29c6fae55d776400b10ba245f5a53aafdc08c2ebc"
+    },
+    {
+      "title": "Verificar status da instância",
+      "url": "/endpoint/get/instance~status",
+      "markdown": "/reference/getInstanceStatus.md",
+      "section": "Instancia",
+      "version": "3.0.2",
+      "sha256": "595e8f1f5f4cb5c2caa6c8473d0dadee16e2bd1c1c38e1585ccb6b63b8c04b00"
+    },
+    {
+      "title": "Consultar limites atuais de novas conversas no WhatsApp",
+      "url": "/endpoint/get/instance~wa_messages_limits",
+      "markdown": "/reference/getWAMessageLimits.md",
+      "section": "Instancia",
+      "version": "3.0.2",
+      "sha256": "bed8f2bea5b1385d74bedbc7e371727e1e1fc4c0a4d7e928f9df468b4a75ceb3"
+    },
+    {
+      "title": "Nomear campos personalizados de leads",
+      "url": "/endpoint/post/instance~updateFieldsMap",
+      "markdown": "/reference/updateFieldsMap.md",
+      "section": "CRM",
+      "version": "3.0.2",
+      "sha256": "6a25cfee25f38d8b45154ec45190298c6a94d125c4bce22c569c83564b96af0e"
+    },
+    {
+      "title": "Atualizar nome da instância",
+      "url": "/endpoint/post/instance~updateInstanceName",
+      "markdown": "/reference/updateInstanceName.md",
+      "section": "Instancia",
+      "version": "3.0.2",
+      "sha256": "0faaf058fa9758bc99e9cf0874207bbb540fc8bde5ba8e47060b7166e829d3d1"
+    },
+    {
+      "title": "Atualizar campos administrativos",
+      "url": "/endpoint/post/instance~updateAdminFields",
+      "markdown": "/reference/updateAdminFields.md",
+      "section": "Administração",
+      "version": "3.0.2",
+      "sha256": "896bf54986ffe03e8378d8261d8d069487e2e2a091e7d80cb255dd18d39379c9"
+    },
+    {
+      "title": "Obter configuração de proxy da instância",
+      "url": "/endpoint/get/instance~proxy",
+      "markdown": "/reference/getProxyConfig.md",
+      "section": "Proxy",
+      "version": "3.0.2",
+      "sha256": "36c2b5a0d6a3456a548a7844f1222eaa441dcbc4d71d92de9ab381e8ef169cc9"
+    },
+    {
+      "title": "Configurar ou alterar o proxy",
+      "url": "/endpoint/post/instance~proxy",
+      "markdown": "/reference/updateProxyConfig.md",
+      "section": "Proxy",
+      "version": "3.0.2",
+      "sha256": "e19f165dc6fdec723c343a0699b102fd87ab8fc2dea1b87fea895939ef202fca"
+    },
+    {
+      "title": "Proxy Interno - Listar países disponíveis",
+      "url": "/endpoint/get/proxy-managed~countries",
+      "markdown": "/reference/listRegionCountries.md",
+      "section": "Proxy",
+      "version": "3.0.2",
+      "sha256": "cd0d191a241a3ed12ffda08394ad2a5c0d45f222233fa7c7c27b9c75b0d7a92a"
+    },
+    {
+      "title": "Proxy Interno - Listar cidades disponíveis",
+      "url": "/endpoint/get/proxy-managed~cities",
+      "markdown": "/reference/listRegionCities.md",
+      "section": "Proxy",
+      "version": "3.0.2",
+      "sha256": "dd3137468ec590e30debb07242f3fb65ff034db8042764ef08be901e7562148c"
+    },
+    {
+      "title": "Altera o nome do perfil do WhatsApp",
+      "url": "/endpoint/post/profile~name",
+      "markdown": "/reference/updateProfileName.md",
+      "section": "Perfil",
+      "version": "3.0.2",
+      "sha256": "b138408c213080d8a098ab62d6d32af5ef865da147111330dc038e0dc3bed8f6"
+    },
+    {
+      "title": "Altera a imagem do perfil do WhatsApp",
+      "url": "/endpoint/post/profile~image",
+      "markdown": "/reference/updateProfileImage.md",
+      "section": "Perfil",
+      "version": "3.0.2",
+      "sha256": "460949c02bcb3185f8cc1a1bb6426d33ffcf0fdc1a18a45a83f309faa39973b8"
+    },
+    {
+      "title": "Deletar instância",
+      "url": "/endpoint/delete/instance",
+      "markdown": "/reference/deleteInstance.md",
+      "section": "Instancia",
+      "version": "3.0.2",
+      "sha256": "bd4fab765e1f65bff96e08ab486ab68bbf255bc909caa6055db8d44d2daf0699"
+    },
+    {
+      "title": "Buscar configurações de privacidade",
+      "url": "/endpoint/get/instance~privacy",
+      "markdown": "/reference/getInstancePrivacy.md",
+      "section": "Instancia",
+      "version": "3.0.2",
+      "sha256": "cee56797839ff8b76693c760ebfb245497f513e07a5a3014b9bd95db57b890e6"
+    },
+    {
+      "title": "Alterar configurações de privacidade",
+      "url": "/endpoint/post/instance~privacy",
+      "markdown": "/reference/setPrivacySetting.md",
+      "section": "Instancia",
+      "version": "3.0.2",
+      "sha256": "5008aa843ba454e40fa012e02262149736cfcb78a4daccc6aaeb5e029173b11b"
+    },
+    {
+      "title": "Atualizar status de presença da instância",
+      "url": "/endpoint/post/instance~presence",
+      "markdown": "/reference/updateInstancePresence.md",
+      "section": "Instancia",
+      "version": "3.0.2",
+      "sha256": "a2061b0fa5e348943a43db791dec2382f1034e164fac3891e50821cd3693ae28"
+    },
+    {
+      "title": "Enviar mensagem de texto",
+      "url": "/endpoint/post/send~text",
+      "markdown": "/reference/sendText.md",
+      "section": "Enviar Mensagem",
+      "version": "3.0.2",
+      "sha256": "76d2e5d07e9d23037bd6809ae45f5e80b228bb9e8448ab42065815542c38a53a"
+    },
+    {
+      "title": "Enviar mídia (imagem, vídeo, áudio ou documento)",
+      "url": "/endpoint/post/send~media",
+      "markdown": "/reference/sendMedia.md",
+      "section": "Enviar Mensagem",
+      "version": "3.0.2",
+      "sha256": "7b7bbb5051123842391134b136e4d212ffc0d60f3d1c227370ec3485759dfc29"
+    },
+    {
+      "title": "Enviar cartão de contato (vCard)",
+      "url": "/endpoint/post/send~contact",
+      "markdown": "/reference/sendContact.md",
+      "section": "Enviar Mensagem",
+      "version": "3.0.2",
+      "sha256": "f67d59ff03cf12593e313be0d09f30a9bac71a4f4e80f3b7362d10d6247e21fb"
+    },
+    {
+      "title": "Enviar localização geográfica",
+      "url": "/endpoint/post/send~location",
+      "markdown": "/reference/sendLocation.md",
+      "section": "Enviar Mensagem",
+      "version": "3.0.2",
+      "sha256": "cdd83aa0668ca490e0c8e64f001592fa7ca6b096a9cc16729441fcfd526147ce"
+    },
+    {
+      "title": "Enviar atualização de presença",
+      "url": "/endpoint/post/message~presence",
+      "markdown": "/reference/sendPresence.md",
+      "section": "Enviar Mensagem",
+      "version": "3.0.2",
+      "sha256": "7dc2028d7acc95ec0d23c69fd83a586760bf5ed1fcda8e61472c57c47a7ec0fb"
+    },
+    {
+      "title": "Enviar status (stories)",
+      "url": "/endpoint/post/send~status",
+      "markdown": "/reference/sendStatus.md",
+      "section": "Enviar Mensagem",
+      "version": "3.0.2",
+      "sha256": "83726030ca7c37c821a6247babcc53edcedbb85e0fa77e75ef39efd2a4950022"
+    },
+    {
+      "title": "Enviar menu interativo (botões, carrossel, lista ou enquete)",
+      "url": "/endpoint/post/send~menu",
+      "markdown": "/reference/sendMenu.md",
+      "section": "Enviar Mensagem",
+      "version": "3.0.2",
+      "sha256": "eba1df5cd82951ec5956a6ef43b3167a6cd1d70bcdb87f49d92ee3101dccdb26"
+    },
+    {
+      "title": "Enviar carrossel de mídia com botões",
+      "url": "/endpoint/post/send~carousel",
+      "markdown": "/reference/sendCarousel.md",
+      "section": "Enviar Mensagem",
+      "version": "3.0.2",
+      "sha256": "e4b04ce757b6244809519f00e78a55dbf44528bf404c5033a8785dec8bf10ba8"
+    },
+    {
+      "title": "Solicitar localização do usuário",
+      "url": "/endpoint/post/send~location-button",
+      "markdown": "/reference/sendLocationButton.md",
+      "section": "Enviar Mensagem",
+      "version": "3.0.2",
+      "sha256": "b8ac46c81dfbb886bdbb35c1404229d9d953701dc7ac8295cb9bb6abe24f2342"
+    },
+    {
+      "title": "Solicitar pagamento",
+      "url": "/endpoint/post/send~request-payment",
+      "markdown": "/reference/sendRequestPayment.md",
+      "section": "Enviar Mensagem",
+      "version": "3.0.2",
+      "sha256": "6a6d61d843ce9df6c7b84b1dea4b33273b968f5ac2b96590f89abd88ffdceb86"
+    },
+    {
+      "title": "Atualizar pagamento e pedido",
+      "url": "/endpoint/post/message~payment~status",
+      "markdown": "/reference/updatePaymentStatus.md",
+      "section": "Enviar Mensagem",
+      "version": "3.0.2",
+      "sha256": "5cf84cff3e19d7544dedff8d271263a390b2d772d89728e21eac66c20c76d3f1"
+    },
+    {
+      "title": "Enviar botão PIX",
+      "url": "/endpoint/post/send~pix-button",
+      "markdown": "/reference/sendPixButton.md",
+      "section": "Enviar Mensagem",
+      "version": "3.0.2",
+      "sha256": "dad9208a1c98af058a39c7ad9a40cd7ea747efb852fa708a45574e6ff0658fa3"
+    },
+    {
+      "title": "Consultar fila async de envio direto",
+      "url": "/endpoint/get/message~async",
+      "markdown": "/reference/getAsyncQueueStatus.md",
+      "section": "Mensagem Async",
+      "version": "3.0.2",
+      "sha256": "997256d358e4f6db8fa9902c0678322c71fdd2ca66746eef407b0dedbb28ec8e"
+    },
+    {
+      "title": "Limpar fila async de envio direto",
+      "url": "/endpoint/delete/message~async",
+      "markdown": "/reference/clearAsyncQueue.md",
+      "section": "Mensagem Async",
+      "version": "3.0.2",
+      "sha256": "18b538a8a711dd3b99bc449d3fb1f6ce3f5744d7634ddd8c1dcf73d06506c8c9"
+    },
+    {
+      "title": "Configurar delay entre mensagens async",
+      "url": "/endpoint/post/instance~updateDelaySettings",
+      "markdown": "/reference/updateDelaySettings.md",
+      "section": "Mensagem Async",
+      "version": "3.0.2",
+      "sha256": "4ca785a643fb3446c792020e02bbfe8e9535ad3b2c00cedf78d1dd61c528a17b"
+    },
+    {
+      "title": "Baixar arquivo de uma mensagem",
+      "url": "/endpoint/post/message~download",
+      "markdown": "/reference/downloadMessage.md",
+      "section": "Ações na mensagem e Buscar",
+      "version": "3.0.2",
+      "sha256": "4be71ec3b1cd16f282fe89024f4e520baec9be4ed73579a472255ef399925b7c"
+    },
+    {
+      "title": "Buscar mensagens em um chat",
+      "url": "/endpoint/post/message~find",
+      "markdown": "/reference/findMessages.md",
+      "section": "Ações na mensagem e Buscar",
+      "version": "3.0.2",
+      "sha256": "ce0a9a8ccdc45a3a05e99b4581b97435c5f5f4192b25d6f9e77bb16e5459f432"
+    },
+    {
+      "title": "Status da mensagem em grupo",
+      "url": "/endpoint/post/message~status",
+      "markdown": "/reference/getMessageReceipts.md",
+      "section": "Ações na mensagem e Buscar",
+      "version": "3.0.2",
+      "sha256": "f9631138ff83a7f9e751b04403c672a46819119dc47657de2508f8d4d6548c8c"
+    },
+    {
+      "title": "Solicitar histórico sob demanda de um chat",
+      "url": "/endpoint/post/message~history-sync",
+      "markdown": "/reference/requestHistorySync.md",
+      "section": "Ações na mensagem e Buscar",
+      "version": "3.0.2",
+      "sha256": "fe7282fd6de562758fbdc7280bf6d278cd18bc52aef75860409fcde601347e77"
+    },
+    {
+      "title": "Recuperar mensagem que não abriu",
+      "url": "/endpoint/post/message~reload",
+      "markdown": "/reference/reloadMessage.md",
+      "section": "Ações na mensagem e Buscar",
+      "version": "3.0.2",
+      "sha256": "5e00f8f0fd251ed2ef0530c748e4c193031c7f2817b309bd643f6f6e78a5641c"
+    },
+    {
+      "title": "Consultar o processamento do histórico inicial",
+      "url": "/endpoint/get/instance~history-sync~status",
+      "markdown": "/reference/getHistorySyncStatus.md",
+      "section": "Instancia",
+      "version": "3.0.2",
+      "sha256": "aeec6edb86231a357a095c8899b28a30659367aaa6fb3931f4a7a029bc792a66"
+    },
+    {
+      "title": "Marcar mensagens como lidas",
+      "url": "/endpoint/post/message~markread",
+      "markdown": "/reference/markMessageRead.md",
+      "section": "Ações na mensagem e Buscar",
+      "version": "3.0.2",
+      "sha256": "93d97e1f24b391bc5ad293a3a83de887226530baba1e9b770064bba96c60c677"
+    },
+    {
+      "title": "Enviar reação a uma mensagem",
+      "url": "/endpoint/post/message~react",
+      "markdown": "/reference/reactToMessage.md",
+      "section": "Ações na mensagem e Buscar",
+      "version": "3.0.2",
+      "sha256": "b783832831de580df77edca69f2303474dc8336f147fa65955fece3e80509ba7"
+    },
+    {
+      "title": "Apagar Mensagem Para Todos",
+      "url": "/endpoint/post/message~delete",
+      "markdown": "/reference/deleteMessage.md",
+      "section": "Ações na mensagem e Buscar",
+      "version": "3.0.2",
+      "sha256": "a0e96465ca5d196683231a056acf061997e2c70b81d8b3aa0ef780a43995e649"
+    },
+    {
+      "title": "Edita uma mensagem enviada",
+      "url": "/endpoint/post/message~edit",
+      "markdown": "/reference/editMessage.md",
+      "section": "Ações na mensagem e Buscar",
+      "version": "3.0.2",
+      "sha256": "340bae7776dc39b71b7fc6ff089d65ad9d2b058edbab7161734e9172150ad524"
+    },
+    {
+      "title": "Fixa ou desafixa uma mensagem",
+      "url": "/endpoint/post/message~pin",
+      "markdown": "/reference/pinMessage.md",
+      "section": "Ações na mensagem e Buscar",
+      "version": "3.0.2",
+      "sha256": "4ca2fb49bb4a7b6b42e454885840a820d1a76ed86c84a52340a6a5e4cdaa3c43"
+    },
+    {
+      "title": "Criar um novo grupo",
+      "url": "/endpoint/post/group~create",
+      "markdown": "/reference/createGroup.md",
+      "section": "Grupos e Comunidades",
+      "version": "3.0.2",
+      "sha256": "5afd77a6877c67c9ff5ab4324ade0d8c40045fdfeb7e4c9a46539551d91cd64c"
+    },
+    {
+      "title": "Consultar detalhes e membros de um grupo",
+      "url": "/endpoint/post/group~info",
+      "markdown": "/reference/getGroupInfo.md",
+      "section": "Grupos e Comunidades",
+      "version": "3.0.2",
+      "sha256": "26c642139eaf420c3a5ea2a654bee97d298a85f4289ca6e42445eb26cdf1c8d7"
+    },
+    {
+      "title": "Obter informações de um grupo pelo código de convite",
+      "url": "/endpoint/post/group~inviteInfo",
+      "markdown": "/reference/getGroupInviteInfo.md",
+      "section": "Grupos e Comunidades",
+      "version": "3.0.2",
+      "sha256": "8ce7f55a112bea1f70b48fcedd141e741e46b4d5f6b9e1a19c205620eb9f3a58"
+    },
+    {
+      "title": "Gerar link de convite para um grupo",
+      "url": "/endpoint/get/group~invitelink~:groupJID",
+      "markdown": "/reference/getGroupInviteLink.md",
+      "section": "Grupos e Comunidades",
+      "version": "3.0.2",
+      "sha256": "fe7c7e4dbd67173c368dde7cda503920f07b90bdcb46fd580079a533bf0079fa"
+    },
+    {
+      "title": "Entrar em um grupo usando código de convite",
+      "url": "/endpoint/post/group~join",
+      "markdown": "/reference/joinGroup.md",
+      "section": "Grupos e Comunidades",
+      "version": "3.0.2",
+      "sha256": "665ce47d782ec0302aaf81c7a54fc20259162adc9188b723e746cf905211b556"
+    },
+    {
+      "title": "Sair de um grupo",
+      "url": "/endpoint/post/group~leave",
+      "markdown": "/reference/leaveGroup.md",
+      "section": "Grupos e Comunidades",
+      "version": "3.0.2",
+      "sha256": "777f6a98fbd32aed75db73da9d9096e7d06e67f40a8753c05becfea4fe83dc5a"
+    },
+    {
+      "title": "Listar todos os grupos (legado)",
+      "url": "/endpoint/get/group~list",
+      "markdown": "/reference/listGroups.md",
+      "section": "Grupos e Comunidades",
+      "version": "3.0.2",
+      "sha256": "39ed5cc38d99a8eba14e857c3a3b14ab79933c49929f3742bc3ecbd81052d09d"
+    },
+    {
+      "title": "Listar grupos em páginas (recomendado)",
+      "url": "/endpoint/post/group~list",
+      "markdown": "/reference/refreshGroups.md",
+      "section": "Grupos e Comunidades",
+      "version": "3.0.2",
+      "sha256": "51f3da41f3c18440dd4522384905711f2149a9ed8de10def1cdad74633023220"
+    },
+    {
+      "title": "Resetar código de convite do grupo",
+      "url": "/endpoint/post/group~resetInviteCode",
+      "markdown": "/reference/resetGroupInviteCode.md",
+      "section": "Grupos e Comunidades",
+      "version": "3.0.2",
+      "sha256": "59ce23815255ad847f354a9cc043ae5e3d8c944ec917ca6906ac89e055c4c725"
+    },
+    {
+      "title": "Configurar permissões de envio de mensagens no grupo",
+      "url": "/endpoint/post/group~updateAnnounce",
+      "markdown": "/reference/updateGroupAnnounce.md",
+      "section": "Grupos e Comunidades",
+      "version": "3.0.2",
+      "sha256": "432bf50ba3a505cc598e1f6af66ccd2533239c08cab973a1ef8914c60e14a6a9"
+    },
+    {
+      "title": "Configurar aprovação para entrada no grupo",
+      "url": "/endpoint/post/group~updateJoinApproval",
+      "markdown": "/reference/updateGroupJoinApproval.md",
+      "section": "Grupos e Comunidades",
+      "version": "3.0.2",
+      "sha256": "82d66b6ebafbaf6dc001787d5aa82150e15104ad76abaa2e8094a275a26d8cb6"
+    },
+    {
+      "title": "Configurar quem pode adicionar novos membros ao grupo",
+      "url": "/endpoint/post/group~updateMemberAddMode",
+      "markdown": "/reference/updateGroupMemberAddMode.md",
+      "section": "Grupos e Comunidades",
+      "version": "3.0.2",
+      "sha256": "fcd0c439c9357599699f7fc003a8be16644d9cf05635d1adfbe6f0bf6535bd26"
+    },
+    {
+      "title": "Atualizar descrição do grupo",
+      "url": "/endpoint/post/group~updateDescription",
+      "markdown": "/reference/updateGroupDescription.md",
+      "section": "Grupos e Comunidades",
+      "version": "3.0.2",
+      "sha256": "2b7cacb69090ecac18fc35a973a9452d60fccc18b38983daa29184087f972edd"
+    },
+    {
+      "title": "Configurar mensagens temporárias em grupo",
+      "url": "/endpoint/post/group~ephemeral",
+      "markdown": "/reference/updateGroupEphemeral.md",
+      "section": "Grupos e Comunidades",
+      "version": "3.0.2",
+      "sha256": "e40610e71307f3ff957c5c428f781fd21532819497acf2250f468abfbd99c411"
+    },
+    {
+      "title": "Atualizar imagem do grupo",
+      "url": "/endpoint/post/group~updateImage",
+      "markdown": "/reference/updateGroupImage.md",
+      "section": "Grupos e Comunidades",
+      "version": "3.0.2",
+      "sha256": "1601394113bbefe9fd488b5b8825f8c7b6af2ee3a3eb6de529c1eea82ee43477"
+    },
+    {
+      "title": "Configurar permissão de edição do grupo",
+      "url": "/endpoint/post/group~updateLocked",
+      "markdown": "/reference/updateGroupLocked.md",
+      "section": "Grupos e Comunidades",
+      "version": "3.0.2",
+      "sha256": "0e77df403910879277780a77aca71e216fef28518ab6b01b9a3ddbc0fc455303"
+    },
+    {
+      "title": "Atualizar nome do grupo",
+      "url": "/endpoint/post/group~updateName",
+      "markdown": "/reference/updateGroupName.md",
+      "section": "Grupos e Comunidades",
+      "version": "3.0.2",
+      "sha256": "73e13a6ffc2aaab99a9bc5f237723152a8787329631396fcba86a1d4f92865cb"
+    },
+    {
+      "title": "Gerenciar participantes do grupo",
+      "url": "/endpoint/post/group~updateParticipants",
+      "markdown": "/reference/updateGroupParticipants.md",
+      "section": "Grupos e Comunidades",
+      "version": "3.0.2",
+      "sha256": "5b2ba90e7d39daf053e1ea094555da5d504ec243b7c2370d24aa617605e7c7b9"
+    },
+    {
+      "title": "Criar uma comunidade",
+      "url": "/endpoint/post/community~create",
+      "markdown": "/reference/createCommunity.md",
+      "section": "Grupos e Comunidades",
+      "version": "3.0.2",
+      "sha256": "530151ad51a449c0e513009e0a3706461b3c2d9519cd6cff0643d4bdd95027f7"
+    },
+    {
+      "title": "Gerenciar grupos em uma comunidade",
+      "url": "/endpoint/post/community~editgroups",
+      "markdown": "/reference/editCommunityGroups.md",
+      "section": "Grupos e Comunidades",
+      "version": "3.0.2",
+      "sha256": "65efd44660570fb887d1baab81979a3a8f8f065e7b4ec4215471c70d438599c4"
+    },
+    {
+      "title": "Criar canal",
+      "url": "/endpoint/post/newsletter~create",
+      "markdown": "/reference/createNewsletter.md",
+      "section": "Newsletters e Canais",
+      "version": "3.0.2",
+      "sha256": "50c1418debb981b8c6148f85198bed9dd007f4a787372591aae5da74d90540c5"
+    },
+    {
+      "title": "Listar canais inscritos",
+      "url": "/endpoint/get/newsletter~list",
+      "markdown": "/reference/listNewsletters.md",
+      "section": "Newsletters e Canais",
+      "version": "3.0.2",
+      "sha256": "9ed818512593e428576cb57d36a319e88efb1e935810873ea0df1f130ec7d59d"
+    },
+    {
+      "title": "Buscar informações de um canal",
+      "url": "/endpoint/post/newsletter~info",
+      "markdown": "/reference/getNewsletterInfo.md",
+      "section": "Newsletters e Canais",
+      "version": "3.0.2",
+      "sha256": "f3716bc6f3a0622d37b3c93af468fca7fc0a8e7b904fbe73252ce69243ead47c"
+    },
+    {
+      "title": "Buscar canal por link-chave de convite",
+      "url": "/endpoint/post/newsletter~link",
+      "markdown": "/reference/getNewsletterInfoWithInvite.md",
+      "section": "Newsletters e Canais",
+      "version": "3.0.2",
+      "sha256": "ab5cd134915d06927d0beff1cf93312630e5bd68cbfce2af2bf5f5ba7c137638"
+    },
+    {
+      "title": "Assinar live updates temporários de um canal",
+      "url": "/endpoint/post/newsletter~subscribe",
+      "markdown": "/reference/subscribeNewsletterLiveUpdates.md",
+      "section": "Newsletters e Canais",
+      "version": "3.0.2",
+      "sha256": "cd44d20f8ac99948864bc715c9ffdd9920523d02ceb6c5b081d0946c1253d134"
+    },
+    {
+      "title": "Buscar mensagens de um canal",
+      "url": "/endpoint/post/newsletter~messages",
+      "markdown": "/reference/getNewsletterMessages.md",
+      "section": "Newsletters e Canais",
+      "version": "3.0.2",
+      "sha256": "6d15529e30ecc2153842622e8bc89abd1394b2d85fb5cd9adce17a3d6428ee9a"
+    },
+    {
+      "title": "Editar mensagem recente de um canal",
+      "url": "/endpoint/post/newsletter~messages~edit",
+      "markdown": "/reference/editNewsletterMessage.md",
+      "section": "Newsletters e Canais",
+      "version": "3.0.2",
+      "sha256": "2b7eac1c9667b6aadc058e746d2ff3eb0c97e0a5706ea89acd04f3950494f802"
+    },
+    {
+      "title": "Deletar mensagem recente de um canal",
+      "url": "/endpoint/post/newsletter~messages~delete",
+      "markdown": "/reference/deleteNewsletterMessage.md",
+      "section": "Newsletters e Canais",
+      "version": "3.0.2",
+      "sha256": "5d31157e9af4d8e64e92489b100827fded5ee96dca9cbb0124c0e18ee03894c5"
+    },
+    {
+      "title": "Buscar updates de mensagens de um canal",
+      "url": "/endpoint/post/newsletter~updates",
+      "markdown": "/reference/getNewsletterMessageUpdates.md",
+      "section": "Newsletters e Canais",
+      "version": "3.0.2",
+      "sha256": "6823285d74c11a94f2447117b830d4223e09e88f29da1514c26bd252de94b0cf"
+    },
+    {
+      "title": "Marcar posts do canal como visualizados",
+      "url": "/endpoint/post/newsletter~viewed",
+      "markdown": "/reference/markNewsletterViewed.md",
+      "section": "Newsletters e Canais",
+      "version": "3.0.2",
+      "sha256": "987ca14a4a3dbdc66b778b602299ad08050d115cb2fbf6f84551f3054b4b1812"
+    },
+    {
+      "title": "Reagir a um post do canal",
+      "url": "/endpoint/post/newsletter~reaction",
+      "markdown": "/reference/reactNewsletterMessage.md",
+      "section": "Newsletters e Canais",
+      "version": "3.0.2",
+      "sha256": "b29c7ca37d3264e3e19f05ada0402f6b51b6798c358609033aa2fdb0ce339817"
+    },
+    {
+      "title": "Seguir canal",
+      "url": "/endpoint/post/newsletter~follow",
+      "markdown": "/reference/followNewsletter.md",
+      "section": "Newsletters e Canais",
+      "version": "3.0.2",
+      "sha256": "b8f067409d4840edb1bc45c66edf8653a5c100c38444ac23baaa2e3768f23ded"
+    },
+    {
+      "title": "Deixar de seguir canal",
+      "url": "/endpoint/post/newsletter~unfollow",
+      "markdown": "/reference/unfollowNewsletter.md",
+      "section": "Newsletters e Canais",
+      "version": "3.0.2",
+      "sha256": "8e1ec8c50fc327bed6e3da2122da1d6d41df6ab272ca60d780906f2893d5a54f"
+    },
+    {
+      "title": "Silenciar canal",
+      "url": "/endpoint/post/newsletter~mute",
+      "markdown": "/reference/muteNewsletter.md",
+      "section": "Newsletters e Canais",
+      "version": "3.0.2",
+      "sha256": "f7ab9a40e10685d57d326ae7890e1897695ffd0eea9f03dbc9e30c5909e94cbd"
+    },
+    {
+      "title": "Remover mute do canal",
+      "url": "/endpoint/post/newsletter~unmute",
+      "markdown": "/reference/unmuteNewsletter.md",
+      "section": "Newsletters e Canais",
+      "version": "3.0.2",
+      "sha256": "65e2f85d29c8e6c1fb4b241313d21d59d0975e46800ba27b098f40b351a5327e"
+    },
+    {
+      "title": "Deletar canal",
+      "url": "/endpoint/post/newsletter~delete",
+      "markdown": "/reference/deleteNewsletter.md",
+      "section": "Newsletters e Canais",
+      "version": "3.0.2",
+      "sha256": "a48e9dcba1be350873f87a15709a9e5de4577517fb968c934baa538132dee945"
+    },
+    {
+      "title": "Atualizar foto do canal",
+      "url": "/endpoint/post/newsletter~picture",
+      "markdown": "/reference/updateNewsletterPicture.md",
+      "section": "Newsletters e Canais",
+      "version": "3.0.2",
+      "sha256": "729e750e69fb1a825cd4a74215a09041152106a594f1d0877afdd0ae403d0d7d"
+    },
+    {
+      "title": "Atualizar nome do canal",
+      "url": "/endpoint/post/newsletter~name",
+      "markdown": "/reference/updateNewsletterName.md",
+      "section": "Newsletters e Canais",
+      "version": "3.0.2",
+      "sha256": "ab2e7b5d63c684da0d48f46b970e4ee9c207c8100918afcf36122b7d15c829a8"
+    },
+    {
+      "title": "Atualizar descrição do canal",
+      "url": "/endpoint/post/newsletter~description",
+      "markdown": "/reference/updateNewsletterDescription.md",
+      "section": "Newsletters e Canais",
+      "version": "3.0.2",
+      "sha256": "f42eeee474f33c33d0db41c72fb572e70917697c565957349f71fa95b5744bf2"
+    },
+    {
+      "title": "Atualizar configurações do canal",
+      "url": "/endpoint/post/newsletter~settings",
+      "markdown": "/reference/updateNewsletterSettings.md",
+      "section": "Newsletters e Canais",
+      "version": "3.0.2",
+      "sha256": "ea108db2721047eef5ec742619d06c2d50f4a9bd7cf6b3b5dd34704a5ebca44b"
+    },
+    {
+      "title": "Pesquisar canais públicos",
+      "url": "/endpoint/post/newsletter~search",
+      "markdown": "/reference/searchNewsletterDirectory.md",
+      "section": "Newsletters e Canais",
+      "version": "3.0.2",
+      "sha256": "6aa64e83a6c4bed21dc1911cf6eaa4304bbfd668b88ffc7a7bc858e2056b2dba"
+    },
+    {
+      "title": "Convidar admin do canal",
+      "url": "/endpoint/post/newsletter~admin~invite",
+      "markdown": "/reference/inviteNewsletterAdmin.md",
+      "section": "Newsletters e Canais",
+      "version": "3.0.2",
+      "sha256": "4035faf1f925f621a099da7c3fc3711b58314e3f1f6f69d3d5f63a6e58c53bb9"
+    },
+    {
+      "title": "Aceitar convite de admin do canal",
+      "url": "/endpoint/post/newsletter~admin~accept",
+      "markdown": "/reference/acceptNewsletterAdminInvite.md",
+      "section": "Newsletters e Canais",
+      "version": "3.0.2",
+      "sha256": "dd97a2eccb5f15a1ee9c92470afa2d01bc6b5b1102ceaa35d88919d8396e1fb7"
+    },
+    {
+      "title": "Remover admin do canal",
+      "url": "/endpoint/post/newsletter~admin~remove",
+      "markdown": "/reference/removeNewsletterAdmin.md",
+      "section": "Newsletters e Canais",
+      "version": "3.0.2",
+      "sha256": "c4ddb5e75e0a092a291a08c180af90cdabb292b3a7ce4ba3d5d330f7d47e70a8"
+    },
+    {
+      "title": "Revogar convite de admin do canal",
+      "url": "/endpoint/post/newsletter~admin~revoke",
+      "markdown": "/reference/revokeNewsletterAdminInvite.md",
+      "section": "Newsletters e Canais",
+      "version": "3.0.2",
+      "sha256": "95fd6334b2cf74db70ca5a5fe2cd9b86a9b8d56e094d72297ba8b60272e0618c"
+    },
+    {
+      "title": "Transferir dono do canal",
+      "url": "/endpoint/post/newsletter~owner~transfer",
+      "markdown": "/reference/transferNewsletterOwnership.md",
+      "section": "Newsletters e Canais",
+      "version": "3.0.2",
+      "sha256": "8b5b1db4b74612eab75df1626130e868f937e06365dc260322554fa47ec5aab3"
+    },
+    {
+      "title": "Ver Webhook da Instância",
+      "url": "/endpoint/get/webhook",
+      "markdown": "/reference/getWebhook.md",
+      "section": "Webhooks e SSE",
+      "version": "3.0.2",
+      "sha256": "33a8915626ecc72f08dad49de388f6bda9b7df27600d6d69835d214b31e7f2ca"
+    },
+    {
+      "title": "Configurar Webhook da Instância",
+      "url": "/endpoint/post/webhook",
+      "markdown": "/reference/updateWebhook.md",
+      "section": "Webhooks e SSE",
+      "version": "3.0.2",
+      "sha256": "6dc45b1165212e2edb0145f0264bb5d2ce55a63ae84d573d3def654ca85b9878"
+    },
+    {
+      "title": "Ver as falhas do webhook local",
+      "url": "/endpoint/get/webhook~errors",
+      "markdown": "/reference/getWebhookErrors.md",
+      "section": "Webhooks e SSE",
+      "version": "3.0.2",
+      "sha256": "f296dbeac25d8415de5957a160303032f2f7218f5897cc16350b4251d66d0bfe"
+    },
+    {
+      "title": "Ver Webhook Global",
+      "url": "/endpoint/get/globalwebhook",
+      "markdown": "/reference/getGlobalWebhook.md",
+      "section": "Administração",
+      "version": "3.0.2",
+      "sha256": "7b14d1e8cba01f4b723350653acdbe6b65eb3933c9814422c9a11604700ee840"
+    },
+    {
+      "title": "Configurar Webhook Global",
+      "url": "/endpoint/post/globalwebhook",
+      "markdown": "/reference/updateGlobalWebhook.md",
+      "section": "Administração",
+      "version": "3.0.2",
+      "sha256": "9e99b53706891f88d52a75fe1a7424456425a8827e81639201644fcff386b45a"
+    },
+    {
+      "title": "Ver as falhas do webhook global",
+      "url": "/endpoint/get/globalwebhook~errors",
+      "markdown": "/reference/getGlobalWebhookErrors.md",
+      "section": "Administração",
+      "version": "3.0.2",
+      "sha256": "a0e3279b6f420b940e4e057c2d0a79c9b674af166ce77282e92a074e18207a72"
+    },
+    {
+      "title": "Server-Sent Events (SSE)",
+      "url": "/endpoint/get/sse",
+      "markdown": "/reference/subscribeSSE.md",
+      "section": "Webhooks e SSE",
+      "version": "3.0.2",
+      "sha256": "a88e7803a5c23b19f93ba14c7b11f046a775e6b3b2683cda612b47690847944a"
+    },
+    {
+      "title": "Criar nova campanha (Simples)",
+      "url": "/endpoint/post/sender~simple",
+      "markdown": "/reference/sendSimpleCampaign.md",
+      "section": "Mensagem em massa",
+      "version": "3.0.2",
+      "sha256": "b5df0a8bb142e7c95bc419ae9f2ca1ef1e444ad41ea2714fde8ff049e0adbdee"
+    },
+    {
+      "title": "Criar envio em massa avançado",
+      "url": "/endpoint/post/sender~advanced",
+      "markdown": "/reference/sendAdvancedCampaign.md",
+      "section": "Mensagem em massa",
+      "version": "3.0.2",
+      "sha256": "db0d81336bb2a9471144acd18a81bc19cf00f1715d3295b28cf8a3b319ca4d15"
+    },
+    {
+      "title": "Controlar campanha de envio em massa",
+      "url": "/endpoint/post/sender~edit",
+      "markdown": "/reference/editCampaign.md",
+      "section": "Mensagem em massa",
+      "version": "3.0.2",
+      "sha256": "934a9cf4d53d055d230f463dfc507fb5adcc02b787d2001ac13b6c8b8c888c2e"
+    },
+    {
+      "title": "Limpar mensagens enviadas",
+      "url": "/endpoint/post/sender~cleardone",
+      "markdown": "/reference/clearDoneCampaigns.md",
+      "section": "Mensagem em massa",
+      "version": "3.0.2",
+      "sha256": "7c4c9a767ff5236e6bcdc8ad301b45b9f6d0eb128284711e0fc2f8d1d55a9aa7"
+    },
+    {
+      "title": "Limpar toda fila de mensagens",
+      "url": "/endpoint/delete/sender~clearall",
+      "markdown": "/reference/clearAllCampaigns.md",
+      "section": "Mensagem em massa",
+      "version": "3.0.2",
+      "sha256": "9119157ba25be1072e656a1d7eb63a3a7224bb665395d1a7357aeb70809a8e2f"
+    },
+    {
+      "title": "Listar campanhas de envio",
+      "url": "/endpoint/get/sender~listfolders",
+      "markdown": "/reference/listCampaignFolders.md",
+      "section": "Mensagem em massa",
+      "version": "3.0.2",
+      "sha256": "7340912697e7fffa72e4e87f3b8e32c4229007e9234add5e05684b5e873d9aa3"
+    },
+    {
+      "title": "Listar mensagens de uma campanha",
+      "url": "/endpoint/post/sender~listmessages",
+      "markdown": "/reference/listCampaignMessages.md",
+      "section": "Mensagem em massa",
+      "version": "3.0.2",
+      "sha256": "b0c3bb9d0ebcbf2ec3cdcb9db4bfeee947387ddf5ae35c457c942882dbe2550b"
+    },
+    {
+      "title": "Consultar estado e métricas das campanhas",
+      "url": "/endpoint/get/sender~stats",
+      "markdown": "/reference/getCampaignStats.md",
+      "section": "Mensagem em massa",
+      "version": "3.0.2",
+      "sha256": "5fe0c474666be3fa29048a3564c7eddbb7160480744ff53b35568e01937aa5dd"
+    },
+    {
+      "title": "Bloqueia ou desbloqueia contato do WhatsApp",
+      "url": "/endpoint/post/chat~block",
+      "markdown": "/reference/blockChat.md",
+      "section": "Bloqueios",
+      "version": "3.0.2",
+      "sha256": "6647579421975a4bb90ead4b83c1ecbecc0e12621a4580d69d9c2c879d52ec2f"
+    },
+    {
+      "title": "Lista contatos bloqueados",
+      "url": "/endpoint/get/chat~blocklist",
+      "markdown": "/reference/getBlocklist.md",
+      "section": "Bloqueios",
+      "version": "3.0.2",
+      "sha256": "a7c6f370d36168f598751717329e1226031f91c84d821e5357c0590975c60bc6"
+    },
+    {
+      "title": "Gerencia labels de um chat",
+      "url": "/endpoint/post/chat~labels",
+      "markdown": "/reference/setChatLabels.md",
+      "section": "Etiquetas",
+      "version": "3.0.2",
+      "sha256": "ac31854aa1cde59957502b0434bc32d812f33f8323a0078b27840f2b953849a5"
+    },
+    {
+      "title": "Deleta chat",
+      "url": "/endpoint/post/chat~delete",
+      "markdown": "/reference/deleteChat.md",
+      "section": "Chats",
+      "version": "3.0.2",
+      "sha256": "9a066e335311dc584ae418ccbca4110595606c2fd45239ac02cb1d8501e51d54"
+    },
+    {
+      "title": "Arquivar/desarquivar chat",
+      "url": "/endpoint/post/chat~archive",
+      "markdown": "/reference/archiveChat.md",
+      "section": "Chats",
+      "version": "3.0.2",
+      "sha256": "de4f773907c255db8b69ba76ded103845c31c6cbcc7e6651f920766f4961e64d"
+    },
+    {
+      "title": "Configurar mensagens temporárias em chat privado",
+      "url": "/endpoint/post/chat~ephemeral",
+      "markdown": "/reference/updateChatEphemeral.md",
+      "section": "Chats",
+      "version": "3.0.2",
+      "sha256": "418a77eabdb7aa2eeb0882e5d772ee71a4e21cb0b4305d445303e659ffef43ec"
+    },
+    {
+      "title": "Marcar chat como lido/não lido",
+      "url": "/endpoint/post/chat~read",
+      "markdown": "/reference/markChatRead.md",
+      "section": "Chats",
+      "version": "3.0.2",
+      "sha256": "2dbfce2cea412e774bd297340e1ce333d9f237565075ef8507b3721d6e735f1b"
+    },
+    {
+      "title": "Silenciar chat",
+      "url": "/endpoint/post/chat~mute",
+      "markdown": "/reference/muteChat.md",
+      "section": "Chats",
+      "version": "3.0.2",
+      "sha256": "2143438f941c697d7b67279f36c6f5104f45628329b349e8773e8b94ca905ad8"
+    },
+    {
+      "title": "Fixar/desafixar chat",
+      "url": "/endpoint/post/chat~pin",
+      "markdown": "/reference/pinChat.md",
+      "section": "Chats",
+      "version": "3.0.2",
+      "sha256": "ce2ea1ad2d255295449629f8d9039dfb1ce27ded4f897294fc15ea19984cc9e4"
+    },
+    {
+      "title": "Busca chats com filtros",
+      "url": "/endpoint/post/chat~find",
+      "markdown": "/reference/findChats.md",
+      "section": "Chats",
+      "version": "3.0.2",
+      "sha256": "54a953c031ff2468d6c5320011754dbbb55daff8cfe428ef3dd5b767e386de77"
+    },
+    {
+      "title": "Consultar notas internas do chat",
+      "url": "/endpoint/post/chat~notes",
+      "markdown": "/reference/getChatNotes.md",
+      "section": "Chats",
+      "version": "3.0.2",
+      "sha256": "86c20dee54824c7bbe716ecfb135ec259c8c213be17f80ea973a209b7cf7fb0d"
+    },
+    {
+      "title": "Recarregar notas internas do chat no WhatsApp",
+      "url": "/endpoint/post/chat~notes~refresh",
+      "markdown": "/reference/refreshChatNotes.md",
+      "section": "Chats",
+      "version": "3.0.2",
+      "sha256": "c8d4db39d1e68a8b919445ea72efce40148a411cc2e772d31462496a4971b195"
+    },
+    {
+      "title": "Editar notas internas do chat",
+      "url": "/endpoint/post/chat~notes~edit",
+      "markdown": "/reference/editChatNotes.md",
+      "section": "Chats",
+      "version": "3.0.2",
+      "sha256": "58e6b97763a6d8f0fd1383fb8c8156d211d30e15083abb08074487531f6a0dd2"
+    },
+    {
+      "title": "Consultar contadores de chats",
+      "url": "/endpoint/get/chat~totalcount",
+      "markdown": "/reference/countChats.md",
+      "section": "Chats",
+      "version": "3.0.2",
+      "sha256": "09331a78e1a8c62f59472577918ee8b47d1b318d596b581d4d7d7ed6b38256ab"
+    },
+    {
+      "title": "Edita informações de lead",
+      "url": "/endpoint/post/chat~editLead",
+      "markdown": "/reference/editLead.md",
+      "section": "CRM",
+      "version": "3.0.2",
+      "sha256": "dde39af1a90ba9dc725551b2621706fa50e6611db613afe70a77f917f85c82e5"
+    },
+    {
+      "title": "Conclui conversas (aguardando você)",
+      "url": "/endpoint/post/lead~resolve",
+      "markdown": "/reference/resolveLeads.md",
+      "section": "CRM",
+      "version": "3.0.2",
+      "sha256": "fefb3d4292d095f4c202c4e70128bcc1fc7b3304ae20d46a9e6a71df3b24256b"
+    },
+    {
+      "title": "Lista tags de lead",
+      "url": "/endpoint/get/lead~tags",
+      "markdown": "/reference/listLeadTags.md",
+      "section": "CRM",
+      "version": "3.0.2",
+      "sha256": "9f856901a521c32be239c89ca80371fca70dc94f846ad11ce429bf6e03bc2e09"
+    },
+    {
+      "title": "Cria, edita ou apaga uma tag de lead",
+      "url": "/endpoint/post/lead~tags~edit",
+      "markdown": "/reference/editLeadTag.md",
+      "section": "CRM",
+      "version": "3.0.2",
+      "sha256": "699a46ce8695d05583faa4662d9322a142ab298c535de38aba1f5dc5c7565f4b"
+    },
+    {
+      "title": "Retorna lista de contatos do WhatsApp",
+      "url": "/endpoint/get/contacts",
+      "markdown": "/reference/checkContacts.md",
+      "section": "Contatos",
+      "version": "3.0.2",
+      "sha256": "676b4c24ec43d657e07f922d6b622f777cf8bda421827f2cf35a61448b17ec74"
+    },
+    {
+      "title": "Listar todos os contatos com paginacao",
+      "url": "/endpoint/post/contacts~list",
+      "markdown": "/reference/listContacts.md",
+      "section": "Contatos",
+      "version": "3.0.2",
+      "sha256": "b41836460776f2312fb4f5b76d7dcd852a5f6a225d42eb98ad4da0835539b51b"
+    },
+    {
+      "title": "Adiciona um contato à agenda",
+      "url": "/endpoint/post/contact~add",
+      "markdown": "/reference/addContact.md",
+      "section": "Contatos",
+      "version": "3.0.2",
+      "sha256": "5a2a0823c350e187de8d34250749c812089dacdf5bf80ab4b151f3c9f4ca4f8a"
+    },
+    {
+      "title": "Remove um contato da agenda",
+      "url": "/endpoint/post/contact~remove",
+      "markdown": "/reference/removeContact.md",
+      "section": "Contatos",
+      "version": "3.0.2",
+      "sha256": "7eb8645d27c6e96989a83b1c25b3bda6aa718fc73f787ca9bdcca6703532a0b2"
+    },
+    {
+      "title": "Consultar detalhes de um chat",
+      "url": "/endpoint/post/chat~details",
+      "markdown": "/reference/getChatDetails.md",
+      "section": "Contatos",
+      "version": "3.0.2",
+      "sha256": "bb13b038c1ae61594a4f94da5592ddccc05e11480515b478e0c4b6fa1a0afdd4"
+    },
+    {
+      "title": "Verificar Números no WhatsApp",
+      "url": "/endpoint/post/chat~check",
+      "markdown": "/reference/checkChat.md",
+      "section": "Contatos",
+      "version": "3.0.2",
+      "sha256": "397f6ba6eacfbc44ffb2e350b8d78940cb1d390cd697cc6d2c19ac27bba76694"
+    },
+    {
+      "title": "Criar, editar ou deletar etiqueta",
+      "url": "/endpoint/post/label~edit",
+      "markdown": "/reference/editLabel.md",
+      "section": "Etiquetas",
+      "version": "3.0.2",
+      "sha256": "98efc6a698772ad099370fe2176e22f42482a79dfb98ed48d7c3e6bb00e04c05"
+    },
+    {
+      "title": "Buscar todas as etiquetas",
+      "url": "/endpoint/get/labels",
+      "markdown": "/reference/listLabels.md",
+      "section": "Etiquetas",
+      "version": "3.0.2",
+      "sha256": "75f4e51ec181c0b3c512e2a3b4a637129fde47f906b7dd9ff2f87821dab09964"
+    },
+    {
+      "title": "Iniciar recarga de etiquetas do WhatsApp",
+      "url": "/endpoint/post/labels~refresh",
+      "markdown": "/reference/refreshLabels.md",
+      "section": "Etiquetas",
+      "version": "3.0.2",
+      "sha256": "bd393929daebfec00e301f027da0d1701e5e5d756982f92a7958c074710931f5"
+    },
+    {
+      "title": "Iniciar chamada de voz",
+      "url": "/endpoint/post/call~make",
+      "markdown": "/reference/makeCall.md",
+      "section": "Chamadas",
+      "version": "3.0.2",
+      "sha256": "7dd7536074e61c72ced6da5a7ff61af4838e9848a519eb2079fea16d17b2ecbc"
+    },
+    {
+      "title": "Rejeitar chamada recebida",
+      "url": "/endpoint/post/call~reject",
+      "markdown": "/reference/rejectCall.md",
+      "section": "Chamadas",
+      "version": "3.0.2",
+      "sha256": "30252a4fecaea9bfa79a8095074677897b4f0a701f036fd37a24ac3b092f4cfc"
+    },
+    {
+      "title": "Obter configuração do Chatwoot",
+      "url": "/endpoint/get/chatwoot~config",
+      "markdown": "/reference/getChatwootConfig.md",
+      "section": "Integração Chatwoot",
+      "version": "3.0.2",
+      "sha256": "866e5a75dee0969e1fe254e2e59cb2e47ed3a340ff0a5af3cf3871684ccaddad"
+    },
+    {
+      "title": "Atualizar configuração do Chatwoot",
+      "url": "/endpoint/put/chatwoot~config",
+      "markdown": "/reference/updateChatwootConfig.md",
+      "section": "Integração Chatwoot",
+      "version": "3.0.2",
+      "sha256": "837f3055383a554d33ac88f4381a93f4ed50fc80378c1b578bd143d850062085"
+    },
+    {
+      "title": "Obter o perfil comercial",
+      "url": "/endpoint/post/business~get~profile",
+      "markdown": "/reference/postBusinessGetProfile.md",
+      "section": "Business",
+      "version": "3.0.2",
+      "sha256": "6b8194a6b63a94b8a51a57036f6725417edbdd43422a1295f2d1cca7cfaa02b1"
+    },
+    {
+      "title": "Obter as categorias de negócios",
+      "url": "/endpoint/get/business~get~categories",
+      "markdown": "/reference/getBusinessGetCategories.md",
+      "section": "Business",
+      "version": "3.0.2",
+      "sha256": "5f980cce9674d0d7f39506dc065f44b0d8c5069a5e6576d7115df1e0a183a293"
+    },
+    {
+      "title": "Atualizar o perfil comercial",
+      "url": "/endpoint/post/business~update~profile",
+      "markdown": "/reference/postBusinessUpdateProfile.md",
+      "section": "Business",
+      "version": "3.0.2",
+      "sha256": "0b7e324a29c55f5104d30463969e3e6a47600c73c399a9fafdfe0ecb7b873c72"
+    },
+    {
+      "title": "Listar os produtos do catálogo",
+      "url": "/endpoint/post/business~catalog~list",
+      "markdown": "/reference/getCatalog.md",
+      "section": "Business",
+      "version": "3.0.2",
+      "sha256": "437115b08297cd12ad6f81b065a5d5b30b166c1e96fcb7b850f49fdd90fdccfa"
+    },
+    {
+      "title": "Obter informações de um produto do catálogo",
+      "url": "/endpoint/post/business~catalog~info",
+      "markdown": "/reference/postBusinessCatalogInfo.md",
+      "section": "Business",
+      "version": "3.0.2",
+      "sha256": "623d4a3f7469cfb7aa0115b79eaa29b3c1732e44db638c2155f88d3b93957df9"
+    },
+    {
+      "title": "Deletar um produto do catálogo",
+      "url": "/endpoint/post/business~catalog~delete",
+      "markdown": "/reference/postBusinessCatalogDelete.md",
+      "section": "Business",
+      "version": "3.0.2",
+      "sha256": "663ff04d59f0449e3c79eab21be93e9f5621877b5a350cf30b95e0f19bb9e698"
+    },
+    {
+      "title": "Mostrar um produto do catálogo",
+      "url": "/endpoint/post/business~catalog~show",
+      "markdown": "/reference/postBusinessCatalogShow.md",
+      "section": "Business",
+      "version": "3.0.2",
+      "sha256": "d16c392d90aa0229c2d6f3a817ebbf7cdf7f116e9ac6819d9cd2807c6572d835"
+    },
+    {
+      "title": "Ocultar um produto do catálogo",
+      "url": "/endpoint/post/business~catalog~hide",
+      "markdown": "/reference/postBusinessCatalogHide.md",
+      "section": "Business",
+      "version": "3.0.2",
+      "sha256": "9079e43ba1860bdafe39a66a0c6d253c4fdbd65cff9ff4fc19612b9ae1c80670"
+    },
+    {
+      "title": "Reiniciar a aplicação",
+      "url": "/endpoint/post/admin~restart",
+      "markdown": "/reference/postAdminRestart.md",
+      "section": "Administração",
+      "version": "3.0.2",
+      "sha256": "7fa3059c17cb3dc752d525ab602ba1657d27b887c53f617e0e624e1174d43766"
+    },
+    {
+      "title": "Rotacionar admin token",
+      "url": "/endpoint/post/admin~token~rotate",
+      "markdown": "/reference/rotateAdminToken.md",
+      "section": "Administração",
+      "version": "3.0.2",
+      "sha256": "e846b8540a4fba75b2744566deeb652854270649afb393599c59a5fcdf66ede7"
+    },
+    {
+      "title": "Consultar avatar de um chat",
+      "url": "/endpoint/post/chat~avatar",
+      "markdown": "/reference/getChatAvatar.md",
+      "section": "Chats",
+      "version": "3.0.2",
+      "sha256": "59461011aa8445bee8b273969a1d777d6e8069f24c0382160f6cbac45834083d"
+    },
+    {
+      "title": "Criar ou editar um produto do catálogo",
+      "url": "/endpoint/post/business~catalog~save",
+      "markdown": "/reference/postBusinessCatalogSave.md",
+      "section": "Business",
+      "version": "3.0.2",
+      "sha256": "6018fa0b2c3c1824a805d278091ac38fd861fa0129ae887b96f778fa9031d189"
+    },
+    {
+      "title": "Enviar evento",
+      "url": "/endpoint/post/send~event",
+      "markdown": "/reference/sendEvent.md",
+      "section": "Enviar Mensagem",
+      "version": "3.0.2",
+      "sha256": "1758370c3791568d89d068b446be621e5c8399701faaadba2d65b62411d01d50"
+    },
+    {
+      "title": "Listar coleções do catálogo",
+      "url": "/endpoint/get/business~catalog~collection~list",
+      "markdown": "/reference/listBusinessCatalogCollections.md",
+      "section": "Business",
+      "version": "3.0.2",
+      "sha256": "29ddb4e2aad807592083c95007d4d441cc481398fd977d73cb3fb77a1ce1c5e9"
+    },
+    {
+      "title": "Criar coleção no catálogo",
+      "url": "/endpoint/post/business~catalog~collection~create",
+      "markdown": "/reference/createBusinessCatalogCollection.md",
+      "section": "Business",
+      "version": "3.0.2",
+      "sha256": "6a5376c4047bbebdb96b110e000df4618b0428a369163bdc7cf1e8f2a5df08fa"
+    },
+    {
+      "title": "Editar coleção do catálogo",
+      "url": "/endpoint/patch/business~catalog~collection~:id",
+      "markdown": "/reference/updateBusinessCatalogCollection.md",
+      "section": "Business",
+      "version": "3.0.2",
+      "sha256": "a6c72c3c333623894426fa88007215f299a808ebe56f9f52c0c3a3154de15c6e"
+    },
+    {
+      "title": "Apagar coleção do catálogo",
+      "url": "/endpoint/delete/business~catalog~collection~:id",
+      "markdown": "/reference/deleteBusinessCatalogCollection.md",
+      "section": "Business",
+      "version": "3.0.2",
+      "sha256": "f22ded41e7b423b99c6aff6ef26525f278948958bd02249de2774963df9e763f"
+    },
+    {
+      "title": "Listar respostas rápidas",
+      "url": "/endpoint/get/quick-replies",
+      "markdown": "/reference/listQuickRepliesPaginated.md",
+      "section": "Respostas Rápidas",
+      "version": "3.0.2",
+      "sha256": "23bfed07ceaaa655d4a5facc795440018c6b6e62812fd942b29a5c5457bebe2d"
+    },
+    {
+      "title": "Criar resposta rápida",
+      "url": "/endpoint/post/quick-replies",
+      "markdown": "/reference/createQuickReply.md",
+      "section": "Respostas Rápidas",
+      "version": "3.0.2",
+      "sha256": "8911bfa6e42c68cabde1030543c6ee39cd544487028754bc16efea289d98a026"
+    },
+    {
+      "title": "Ver resposta rápida",
+      "url": "/endpoint/get/quick-replies~:id",
+      "markdown": "/reference/getQuickReply.md",
+      "section": "Respostas Rápidas",
+      "version": "3.0.2",
+      "sha256": "0c444feb5bb1f3a4acef7e1fc8bc5e1d936dc5a74ec885f6bdd33f758d2277bf"
+    },
+    {
+      "title": "Editar resposta rápida",
+      "url": "/endpoint/patch/quick-replies~:id",
+      "markdown": "/reference/updateQuickReply.md",
+      "section": "Respostas Rápidas",
+      "version": "3.0.2",
+      "sha256": "725efe91585d4fa22565ae111e11f5a24afad6948f7382b81d5b2a5cc421c38a"
+    },
+    {
+      "title": "Apagar resposta rápida",
+      "url": "/endpoint/delete/quick-replies~:id",
+      "markdown": "/reference/deleteQuickReply.md",
+      "section": "Respostas Rápidas",
+      "version": "3.0.2",
+      "sha256": "1ee34cb68c8deda6058b2cdfe285799779543904c00d2565099f94de0a726dcb"
+    },
+    {
+      "title": "Instance",
+      "url": "/schema/Instance",
+      "markdown": "/reference/schemas/Instance.md",
+      "section": "Schemas",
+      "version": "3.0.2",
+      "sha256": "83435647b907e902e250eeba6996825ffc53056d306efae81f16b6ec99711dec"
+    },
+    {
+      "title": "Webhook",
+      "url": "/schema/Webhook",
+      "markdown": "/reference/schemas/Webhook.md",
+      "section": "Schemas",
+      "version": "3.0.2",
+      "sha256": "a22927100416e42902f3d3b5716b93555f443a85b2b73791432c97df408ab2c3"
+    },
+    {
+      "title": "WebhookHealth",
+      "url": "/schema/WebhookHealth",
+      "markdown": "/reference/schemas/WebhookHealth.md",
+      "section": "Schemas",
+      "version": "3.0.2",
+      "sha256": "81d52677ce317c69de92f987c4750f0a835c8141a66bde87aff65afa0ba647f6"
+    },
+    {
+      "title": "Chat",
+      "url": "/schema/Chat",
+      "markdown": "/reference/schemas/Chat.md",
+      "section": "Schemas",
+      "version": "3.0.2",
+      "sha256": "f468a7e718f431e508ed8fb7c72fb2548983c6419daffa279402d4336352ad87"
+    },
+    {
+      "title": "Message",
+      "url": "/schema/Message",
+      "markdown": "/reference/schemas/Message.md",
+      "section": "Schemas",
+      "version": "3.0.2",
+      "sha256": "48ba32b6bd50f791e2a04748e74097747541eabe19601f9f487c8f1b8ebc10e5"
+    },
+    {
+      "title": "Label",
+      "url": "/schema/Label",
+      "markdown": "/reference/schemas/Label.md",
+      "section": "Schemas",
+      "version": "3.0.2",
+      "sha256": "e2c21306d81967357c86ef5d3618a46ec5d3e3a8a6e41d5ba5de932076d23bb2"
+    },
+    {
+      "title": "MessageQueueFolder",
+      "url": "/schema/MessageQueueFolder",
+      "markdown": "/reference/schemas/MessageQueueFolder.md",
+      "section": "Schemas",
+      "version": "3.0.2",
+      "sha256": "d6f56f2551fba7b18b0d8da6e54a16c7e4110e5a25e6ebbdf5b13d5918157bd0"
+    },
+    {
+      "title": "Group",
+      "url": "/schema/Group",
+      "markdown": "/reference/schemas/Group.md",
+      "section": "Schemas",
+      "version": "3.0.2",
+      "sha256": "b5d8e816da37cdda76673b00ec31616c8cd94ab2837bb6bea2283aa89d71f3ef"
+    },
+    {
+      "title": "GroupParticipant",
+      "url": "/schema/GroupParticipant",
+      "markdown": "/reference/schemas/GroupParticipant.md",
+      "section": "Schemas",
+      "version": "3.0.2",
+      "sha256": "8f74abfde70cae47c33970cda1950e7025b134fcd6670ffe2f1beef3c09a3b87"
+    },
+    {
+      "title": "BusinessCatalogPage",
+      "url": "/schema/BusinessCatalogPage",
+      "markdown": "/reference/schemas/BusinessCatalogPage.md",
+      "section": "Schemas",
+      "version": "3.0.2",
+      "sha256": "cca39f045b0cd280c566fc866da03fc4a17ec94ea15f56eb85b2a83202ad0a5d"
+    },
+    {
+      "title": "BusinessProduct",
+      "url": "/schema/BusinessProduct",
+      "markdown": "/reference/schemas/BusinessProduct.md",
+      "section": "Schemas",
+      "version": "3.0.2",
+      "sha256": "bc7437452acb78746f50036b739e5e429f4b30330bb3bb9d772283fe3e857108"
+    },
+    {
+      "title": "LeadTag",
+      "url": "/schema/LeadTag",
+      "markdown": "/reference/schemas/LeadTag.md",
+      "section": "Schemas",
+      "version": "3.0.2",
+      "sha256": "dab75410d83dc465b8c99c8f54352b5bed876503df70266ab426cd834c81a87c"
+    },
+    {
+      "title": "WebhookEvent",
+      "url": "/schema/WebhookEvent",
+      "markdown": "/reference/schemas/WebhookEvent.md",
+      "section": "Schemas",
+      "version": "3.0.2",
+      "sha256": "c00ef8ea72a6623fe6b3708ca1943e0c233641b6a380e885fe8eccf94fcb7126"
+    },
+    {
+      "title": "BusinessAddress",
+      "url": "/schema/BusinessAddress",
+      "markdown": "/reference/schemas/BusinessAddress.md",
+      "section": "Schemas",
+      "version": "3.0.2",
+      "sha256": "90b0b4cc9bd8e51359e55c56dafed2cf1ae86f5d4ef27016ef7b945cc3bbc9fa"
+    },
+    {
+      "title": "BusinessComplianceInfo",
+      "url": "/schema/BusinessComplianceInfo",
+      "markdown": "/reference/schemas/BusinessComplianceInfo.md",
+      "section": "Schemas",
+      "version": "3.0.2",
+      "sha256": "19019f6669cc39bd3e3bc616d390c4d002e803b2c230f30329fdae3c1ca7178e"
+    },
+    {
+      "title": "BusinessCollectionPage",
+      "url": "/schema/BusinessCollectionPage",
+      "markdown": "/reference/schemas/BusinessCollectionPage.md",
+      "section": "Schemas",
+      "version": "3.0.2",
+      "sha256": "455fb2da773ff2f8f12a82d69f0bff4a5d39e44f4dc6daf47f02b153611fb4f3"
+    },
+    {
+      "title": "BusinessCollection",
+      "url": "/schema/BusinessCollection",
+      "markdown": "/reference/schemas/BusinessCollection.md",
+      "section": "Schemas",
+      "version": "3.0.2",
+      "sha256": "78177210359b01a651d87d7cb5ce549fb0704aad1b361f77271eb424dd54efd3"
+    },
+    {
+      "title": "BusinessCollectionMutationResult",
+      "url": "/schema/BusinessCollectionMutationResult",
+      "markdown": "/reference/schemas/BusinessCollectionMutationResult.md",
+      "section": "Schemas",
+      "version": "3.0.2",
+      "sha256": "fc6301e8284b747292d6dccadf48b9deba7a365050cd27afbb914ac7c17f697e"
+    },
+    {
+      "title": "MessageReceipt",
+      "url": "/schema/MessageReceipt",
+      "markdown": "/reference/schemas/MessageReceipt.md",
+      "section": "Schemas",
+      "version": "3.0.2",
+      "sha256": "878363c9b4290b70dbee8fab7c8dbeb70985ad274b136b517709cb84d4ff8403"
+    },
+    {
+      "title": "ApiError",
+      "url": "/schema/ApiError",
+      "markdown": "/reference/schemas/ApiError.md",
+      "section": "Schemas",
+      "version": "3.0.2",
+      "sha256": "a3ad4634b4ffb707bb9dec5c2b10d73954cec393b2dd4f6d52d2cf4e7b55bb85"
+    },
+    {
+      "title": "OffsetPagination",
+      "url": "/schema/OffsetPagination",
+      "markdown": "/reference/schemas/OffsetPagination.md",
+      "section": "Schemas",
+      "version": "3.0.2",
+      "sha256": "85839eea86a2dd807e8d6f6b440390f636a34663ec996a87b568af9080657c3a"
+    },
+    {
+      "title": "QuickReplyMessage",
+      "url": "/schema/QuickReplyMessage",
+      "markdown": "/reference/schemas/QuickReplyMessage.md",
+      "section": "Schemas",
+      "version": "3.0.2",
+      "sha256": "766633257cefcc0ec077227cf5c06113843ca7db0f5ae14a6b73b2b98aa6d0cc"
+    },
+    {
+      "title": "QuickReplyItem",
+      "url": "/schema/QuickReplyItem",
+      "markdown": "/reference/schemas/QuickReplyItem.md",
+      "section": "Schemas",
+      "version": "3.0.2",
+      "sha256": "e50fb0bd5f9cd7ec5a9dbe18d3845b98efe3fe9c5ba74b5a7729df505d69936a"
+    },
+    {
+      "title": "QuickReplyItemInput",
+      "url": "/schema/QuickReplyItemInput",
+      "markdown": "/reference/schemas/QuickReplyItemInput.md",
+      "section": "Schemas",
+      "version": "3.0.2",
+      "sha256": "9848a0f14a37305032a1e4aa6c992acf1a74da54106601b2b05c0a2508c3a81d"
+    },
+    {
+      "title": "QuickReplyItemList",
+      "url": "/schema/QuickReplyItemList",
+      "markdown": "/reference/schemas/QuickReplyItemList.md",
+      "section": "Schemas",
+      "version": "3.0.2",
+      "sha256": "f9012a1d450551c8f273b8eb1bbc0ec54bd6bbaf2ccdb02efabc1f22354b6cc1"
+    },
+    {
+      "title": "AuthError",
+      "url": "/schema/AuthError",
+      "markdown": "/reference/schemas/AuthError.md",
+      "section": "Schemas",
+      "version": "3.0.2",
+      "sha256": "842e617ea1f015e3c4c8efbe66645cf41574093c665d7c2e505d9306d44e7522"
+    },
+    {
+      "title": "Conexão da instância",
+      "url": "/webhook/connection",
+      "markdown": "/reference/webhooks/connection.md",
+      "section": "Webhooks",
+      "version": "3.0.2",
+      "sha256": "7ce493d40519cf8cc1e725d2ff5b5402d3e79860e9d9acc67f35935e44ceee21"
+    },
+    {
+      "title": "Sincronização de histórico",
+      "url": "/webhook/history",
+      "markdown": "/reference/webhooks/history.md",
+      "section": "Webhooks",
+      "version": "3.0.2",
+      "sha256": "99dad2f76a17ca60c91740b00061df260f01daa4ea93d1588f5a30752e1b1579"
+    },
+    {
+      "title": "Mensagens",
+      "url": "/webhook/messages",
+      "markdown": "/reference/webhooks/messages.md",
+      "section": "Webhooks",
+      "version": "3.0.2",
+      "sha256": "0e726916d09069dca864b137db730e8f34e010b0c03da549d05dc40c7c80a087"
+    },
+    {
+      "title": "Entrega e leitura",
+      "url": "/webhook/messages_update",
+      "markdown": "/reference/webhooks/messages_update.md",
+      "section": "Webhooks",
+      "version": "3.0.2",
+      "sha256": "f0a85cf348ccb530021bf17c37b982461d32a28f9b26a3fbb9482e497bab2a53"
+    },
+    {
+      "title": "Mensagens de canais",
+      "url": "/webhook/newsletter_messages",
+      "markdown": "/reference/webhooks/newsletter_messages.md",
+      "section": "Webhooks",
+      "version": "3.0.2",
+      "sha256": "5561af1672091f0e1350aad6c20b4e808d327aedeb49f052ee4e6fa93ce33cf7"
+    },
+    {
+      "title": "Publicações de Status",
+      "url": "/webhook/status_posts",
+      "markdown": "/reference/webhooks/status_posts.md",
+      "section": "Webhooks",
+      "version": "3.0.2",
+      "sha256": "28e7b01c4a70f69001143cefce0a351e6fb96af33b10fe75652a8e8848823ee0"
+    },
+    {
+      "title": "Chamadas",
+      "url": "/webhook/call",
+      "markdown": "/reference/webhooks/call.md",
+      "section": "Webhooks",
+      "version": "3.0.2",
+      "sha256": "c52505e55cf7e30753067965696ecb77f8a3a01961537f891e3c9318e3d494b9"
+    },
+    {
+      "title": "Contatos",
+      "url": "/webhook/contacts",
+      "markdown": "/reference/webhooks/contacts.md",
+      "section": "Webhooks",
+      "version": "3.0.2",
+      "sha256": "84c4d0b809abcaedbc4cbb69b08b21f4bdf22bd4f4ef70614a8caa30bdabfbce"
+    },
+    {
+      "title": "Digitação e gravação",
+      "url": "/webhook/presence",
+      "markdown": "/reference/webhooks/presence.md",
+      "section": "Webhooks",
+      "version": "3.0.2",
+      "sha256": "2405346c33798174cafc5dc3e95a85e4b547caa8db2b618d242ce2a397ca1c5f"
+    },
+    {
+      "title": "Alterações de grupos",
+      "url": "/webhook/groups",
+      "markdown": "/reference/webhooks/groups.md",
+      "section": "Webhooks",
+      "version": "3.0.2",
+      "sha256": "3772ee4ecec886eb1af32b3c06f86aaddae36e2dcb6d767d893f26d004131ee5"
+    },
+    {
+      "title": "Definição de etiquetas",
+      "url": "/webhook/labels",
+      "markdown": "/reference/webhooks/labels.md",
+      "section": "Webhooks",
+      "version": "3.0.2",
+      "sha256": "8eb6f66354e57165f16986c229219efeddd9b7aba34fd8d500724365a6897e78"
+    },
+    {
+      "title": "Atualizações de chats",
+      "url": "/webhook/chats",
+      "markdown": "/reference/webhooks/chats.md",
+      "section": "Webhooks",
+      "version": "3.0.2",
+      "sha256": "0b57f9c09651220f107d9f341aa3ce2f46dd4597e47c23f4beacb6c8cd06536d"
+    },
+    {
+      "title": "Etiquetas de um chat",
+      "url": "/webhook/chat_labels",
+      "markdown": "/reference/webhooks/chat_labels.md",
+      "section": "Webhooks",
+      "version": "3.0.2",
+      "sha256": "2ea5112ad3baa30f6573efae161e3d8c2b3c71ee2276af3dda053de7a4a7ac90"
+    },
+    {
+      "title": "Processamento de campanhas",
+      "url": "/webhook/sender",
+      "markdown": "/reference/webhooks/sender.md",
+      "section": "Webhooks",
+      "version": "3.0.2",
+      "sha256": "ecae799a4426e07dcfbbc9e22e9657742af788c39a28f7d76619af0e45b90b05"
+    },
+    {
+      "title": "Administração",
+      "url": "/tag/Administra%C3%A7%C3%A3o",
+      "markdown": "/reference/tags/Administra%C3%A7%C3%A3o.md",
+      "section": "Áreas da API",
+      "version": "3.0.2",
+      "sha256": "e709f1c64109dc63862de47d03f17032eb9fa8ab260153b8e79ae9c96bc9fb43"
+    },
+    {
+      "title": "Instancia",
+      "url": "/tag/Instancia",
+      "markdown": "/reference/tags/Instancia.md",
+      "section": "Áreas da API",
+      "version": "3.0.2",
+      "sha256": "fac52251e2cee5c79a6c0426c3dd494fbf3e78587e3a27070f21320f88b72b9e"
+    },
+    {
+      "title": "Proxy",
+      "url": "/tag/Proxy",
+      "markdown": "/reference/tags/Proxy.md",
+      "section": "Áreas da API",
+      "version": "3.0.2",
+      "sha256": "170318f28f5682a56498140574fbf7cb7b942035506fde24461cf544fb963bab"
+    },
+    {
+      "title": "Perfil",
+      "url": "/tag/Perfil",
+      "markdown": "/reference/tags/Perfil.md",
+      "section": "Áreas da API",
+      "version": "3.0.2",
+      "sha256": "edd37e416c0b02ce3da59ff852e230f2e5cb8727b8e648b51212a84098eab002"
+    },
+    {
+      "title": "Business",
+      "url": "/tag/Business",
+      "markdown": "/reference/tags/Business.md",
+      "section": "Áreas da API",
+      "version": "3.0.2",
+      "sha256": "5e6bdf4df5f84bff3684d6bfd8af9cb8a21b86211cc64f1d7cd90b01fdc152b5"
+    },
+    {
+      "title": "Chamadas",
+      "url": "/tag/Chamadas",
+      "markdown": "/reference/tags/Chamadas.md",
+      "section": "Áreas da API",
+      "version": "3.0.2",
+      "sha256": "52028f7af8f6f7bc5765a2a86425a0408122418144423c33a32d779ec7519ce1"
+    },
+    {
+      "title": "Webhooks e SSE",
+      "url": "/tag/Webhooks%20e%20SSE",
+      "markdown": "/reference/tags/Webhooks%20e%20SSE.md",
+      "section": "Áreas da API",
+      "version": "3.0.2",
+      "sha256": "3df6c6879bd8175743fb35f74f2aed6341f0d71d3b2cb3d673b80e78458015d1"
+    },
+    {
+      "title": "Enviar Mensagem",
+      "url": "/tag/Enviar%20Mensagem",
+      "markdown": "/reference/tags/Enviar%20Mensagem.md",
+      "section": "Áreas da API",
+      "version": "3.0.2",
+      "sha256": "d83b473d130f20edaeaf41c1f1acfdf8917dbf46d6b51c1ece6a50b3a9799695"
+    },
+    {
+      "title": "Mensagem Async",
+      "url": "/tag/Mensagem%20Async",
+      "markdown": "/reference/tags/Mensagem%20Async.md",
+      "section": "Áreas da API",
+      "version": "3.0.2",
+      "sha256": "923b060989ca8ca92f181362e61e28e73accbc109e63fc910c94bcd8a424df16"
+    },
+    {
+      "title": "Ações na mensagem e Buscar",
+      "url": "/tag/A%C3%A7%C3%B5es%20na%20mensagem%20e%20Buscar",
+      "markdown": "/reference/tags/A%C3%A7%C3%B5es%20na%20mensagem%20e%20Buscar.md",
+      "section": "Áreas da API",
+      "version": "3.0.2",
+      "sha256": "d3397630997e2488fa3267bf69280614291471d8e75f53d3562ee7efe739a224"
+    },
+    {
+      "title": "Chats",
+      "url": "/tag/Chats",
+      "markdown": "/reference/tags/Chats.md",
+      "section": "Áreas da API",
+      "version": "3.0.2",
+      "sha256": "b1d6ff18dd4790373a74a436b3e058aafdd074b064beefc2f4588ea24783473f"
+    },
+    {
+      "title": "Contatos",
+      "url": "/tag/Contatos",
+      "markdown": "/reference/tags/Contatos.md",
+      "section": "Áreas da API",
+      "version": "3.0.2",
+      "sha256": "d6c9cb03356f03eab59328812f2b459e2a0805c55b6cdbdbc89362c2ab81e277"
+    },
+    {
+      "title": "Bloqueios",
+      "url": "/tag/Bloqueios",
+      "markdown": "/reference/tags/Bloqueios.md",
+      "section": "Áreas da API",
+      "version": "3.0.2",
+      "sha256": "c76702f6eba604ae4c649bdf313e21d020e235c5ae05ef11930b0ea9cfe72692"
+    },
+    {
+      "title": "Etiquetas",
+      "url": "/tag/Etiquetas",
+      "markdown": "/reference/tags/Etiquetas.md",
+      "section": "Áreas da API",
+      "version": "3.0.2",
+      "sha256": "7cc498873d6774e010ce73656a512d7c76e3b19202e08b57ebe70064a8973384"
+    },
+    {
+      "title": "Grupos e Comunidades",
+      "url": "/tag/Grupos%20e%20Comunidades",
+      "markdown": "/reference/tags/Grupos%20e%20Comunidades.md",
+      "section": "Áreas da API",
+      "version": "3.0.2",
+      "sha256": "bca138edc2054ee1715e13e45a9e4bb0b672b2837826d7131325e9cd01c4953b"
+    },
+    {
+      "title": "Newsletters e Canais",
+      "url": "/tag/Newsletters%20e%20Canais",
+      "markdown": "/reference/tags/Newsletters%20e%20Canais.md",
+      "section": "Áreas da API",
+      "version": "3.0.2",
+      "sha256": "81f6105dfb7e5539abe00a29558007bf6ee7e9b451b3d79a834d94e54c2654e2"
+    },
+    {
+      "title": "Respostas Rápidas",
+      "url": "/tag/Respostas%20R%C3%A1pidas",
+      "markdown": "/reference/tags/Respostas%20R%C3%A1pidas.md",
+      "section": "Áreas da API",
+      "version": "3.0.2",
+      "sha256": "bcb17189aeb5c58917ca577d8729f3031ae9dd870adf9151a3cdbea20c5c591a"
+    },
+    {
+      "title": "CRM",
+      "url": "/tag/CRM",
+      "markdown": "/reference/tags/CRM.md",
+      "section": "Áreas da API",
+      "version": "3.0.2",
+      "sha256": "47420be01d75e65b9b0573c3a147eac951fb0b9856fd7e749d966277365d6b07"
+    },
+    {
+      "title": "Mensagem em massa",
+      "url": "/tag/Mensagem%20em%20massa",
+      "markdown": "/reference/tags/Mensagem%20em%20massa.md",
+      "section": "Áreas da API",
+      "version": "3.0.2",
+      "sha256": "b060a0bf4677822a5eb10cebfb6a98c1f9ce7b3000e31582f0f37b4c19c8f2c6"
+    },
+    {
+      "title": "Integração Chatwoot",
+      "url": "/tag/Integra%C3%A7%C3%A3o%20Chatwoot",
+      "markdown": "/reference/tags/Integra%C3%A7%C3%A3o%20Chatwoot.md",
+      "section": "Áreas da API",
+      "version": "3.0.2",
+      "sha256": "4b969896a1049bdd78deb59ad61bf4b3d46045a93ab10cd8a00c79df51ff08fa"
+    }
+  ]
+}

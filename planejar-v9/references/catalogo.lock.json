@@ -1,0 +1,1383 @@
+{
+  "schema_version": 1,
+  "fontes": {
+    "better-auth": {
+      "repositorio": "https://github.com/better-auth/skills.git",
+      "commit": "20c9e88a5c007461a703f1c213572b073196113e",
+      "data_commit": "2026-09-01T09:22:31+09:00",
+      "sincronizado_em": "2026-11-14",
+      "files": [
+        {
+          "path": "references/catalogo/better-auth/best-practices/SKILL.md",
+          "sha256": "a5337f186300d187fea2c8f7af339e091afdd130d36c070d0a2dcb8ca04dd413",
+          "bytes": 8231
+        },
+        {
+          "path": "references/catalogo/better-auth/create-auth/SKILL.md",
+          "sha256": "e3f24141de734690c803c577cc30f19aa0b7a6e408def0d0de7f8e1b6780c5fc",
+          "bytes": 14368
+        },
+        {
+          "path": "references/catalogo/better-auth/emailAndPassword/SKILL.md",
+          "sha256": "70591495def0161b5adec5c697dd7740b75e80b16526654beff51f5611098e0a",
+          "bytes": 6027
+        },
+        {
+          "path": "references/catalogo/better-auth/organization/SKILL.md",
+          "sha256": "d0450769aab02fbddfddca5c17257dca451233ac8ae7c6b395fa6a3bad104d27",
+          "bytes": 11060
+        },
+        {
+          "path": "references/catalogo/better-auth/twoFactor/SKILL.md",
+          "sha256": "a9d80a07fcedb8298277356f8dcc2ea4f1bddfc8341075edee675f886ea57d5b",
+          "bytes": 7631
+        }
+      ]
+    },
+    "better-auth-security": {
+      "repositorio": "https://github.com/better-auth/skills.git",
+      "commit": "20c9e88a5c007461a703f1c213572b073196113e",
+      "data_commit": "2026-09-01T09:22:31+09:00",
+      "sincronizado_em": "2026-11-14",
+      "files": [
+        {
+          "path": "references/catalogo/better-auth-security/security/SKILL.md",
+          "sha256": "042f01c76b63b436c71797c8a1b84470c5b6e0c7cd2400aa0928f733da96facf",
+          "bytes": 10604
+        }
+      ]
+    },
+    "cloudflare-security": {
+      "repositorio": "https://github.com/cloudflare/security-audit-skill.git",
+      "commit": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+      "data_commit": "2026-09-14T20:28:54+01:00",
+      "sincronizado_em": "2026-11-15",
+      "files": [
+        {
+          "path": "references/catalogo/cloudflare-security/LICENSE",
+          "sha256": "e598e694aa506650c7192d5ea3be0e50aca0d356ea00551c53429f0b01eb6391",
+          "bytes": 1078
+        },
+        {
+          "path": "references/catalogo/cloudflare-security/security-audit/AI-AND-LLM.md",
+          "sha256": "7335a95c43554eadefcf03ece639291bb0e038c398a179299e3887ffe06bd2ef",
+          "bytes": 10617
+        },
+        {
+          "path": "references/catalogo/cloudflare-security/security-audit/ATTACK-CLASSES.md",
+          "sha256": "3ee4f00c6e8c9dcf6dd02dd5ac2a4ceb322e2085f3e9fbe79cf0c6330bc7ef83",
+          "bytes": 15695
+        },
+        {
+          "path": "references/catalogo/cloudflare-security/security-audit/CLIENT-SIDE.md",
+          "sha256": "613f6b98f86083e045525c5b60154ffdab122bac35f1e05eb17488e6e453370c",
+          "bytes": 8594
+        },
+        {
+          "path": "references/catalogo/cloudflare-security/security-audit/CLOUD-AND-DEPLOYMENT.md",
+          "sha256": "3c80f3088be22345e07b057c056d6ed99fe2b0304f794398964f7ccd5a496ca3",
+          "bytes": 8291
+        },
+        {
+          "path": "references/catalogo/cloudflare-security/security-audit/DATA-ISOLATION-AND-LIFECYCLE.md",
+          "sha256": "307dcb3e24d292715c4a041190e7bb135646a37eb6187619ae01d000a634a4ad",
+          "bytes": 7798
+        },
+        {
+          "path": "references/catalogo/cloudflare-security/security-audit/DESKTOP-MOBILE-AND-LOCAL-IPC.md",
+          "sha256": "58eae8ee0ca6a46611c501ec5a3ab47fdff88dd7db0d8d74789bbf8bb19d8cb2",
+          "bytes": 8739
+        },
+        {
+          "path": "references/catalogo/cloudflare-security/security-audit/HUNTING.md",
+          "sha256": "71c121decea1322c47c718f6e110f1a892980bb4266bd7ac55ef043a213ade09",
+          "bytes": 22446
+        },
+        {
+          "path": "references/catalogo/cloudflare-security/security-audit/MEMORY-SAFETY-AND-BINARY.md",
+          "sha256": "7c8b0dccfb35315cca2455509674d49632b2fe37e1f3aac16c1a496a7e9924a7",
+          "bytes": 10513
+        },
+        {
+          "path": "references/catalogo/cloudflare-security/security-audit/PROTOCOLS-RPC-AND-MESSAGING.md",
+          "sha256": "8b73816fa5b3697c9c40977f0c836b40f01d6e81929ff2720fe83ce089e9a619",
+          "bytes": 7483
+        },
+        {
+          "path": "references/catalogo/cloudflare-security/security-audit/RECONNAISSANCE.md",
+          "sha256": "02ca887aca84de8ae137f1891bd2f0a54f28d3fa6da92a27f54734382b3381a2",
+          "bytes": 15902
+        },
+        {
+          "path": "references/catalogo/cloudflare-security/security-audit/RESOURCE-EXHAUSTION-AND-AVAILABILITY.md",
+          "sha256": "4326fab5c92a0b4c420a70196254040105cd794026562130b59bf1a6db3e4baa",
+          "bytes": 7476
+        },
+        {
+          "path": "references/catalogo/cloudflare-security/security-audit/SKILL.md",
+          "sha256": "5e3e96a1e438d8f35fef0a1e38f02d4f00e2bdf910401b7dfe00e6779c6dac85",
+          "bytes": 22026
+        },
+        {
+          "path": "references/catalogo/cloudflare-security/security-audit/SUPPLY-CHAIN-AND-RELEASE.md",
+          "sha256": "f372e919940e335468ba1ae09f99026c3986a345f7fe26f8068f132e199f52a5",
+          "bytes": 7258
+        },
+        {
+          "path": "references/catalogo/cloudflare-security/security-audit/VALIDATION-AND-REPORTING.md",
+          "sha256": "b892470cb89bb31f33403e050d4bdfbe2cdaef940ade1496fa65e32b2e129449",
+          "bytes": 17843
+        },
+        {
+          "path": "references/catalogo/cloudflare-security/security-audit/WEB-PROTOCOL-AND-AUTH.md",
+          "sha256": "4f3066dffa23c5635859187be9b96c32f2aff29a688186b91ff0c63e47d62b5c",
+          "bytes": 12300
+        },
+        {
+          "path": "references/catalogo/cloudflare-security/security-audit/report-schema.json",
+          "sha256": "6575c9de4a62255699ea052ebf9a49ebfb373a32891bcd89af6f55cc84b35519",
+          "bytes": 14494
+        },
+        {
+          "path": "references/catalogo/cloudflare-security/security-audit/validate-coverage-ledger.cjs",
+          "sha256": "2eb280bd2e33c002916f86db9b29f9edfedb6454e5db973c766290465b868ac8",
+          "bytes": 33522
+        },
+        {
+          "path": "references/catalogo/cloudflare-security/security-audit/validate-coverage-ledger.test.cjs",
+          "sha256": "cfb9df26b03469a4279a70e7664a2a5434dd6f8c2c204e91f9b0aeb9dd71e648",
+          "bytes": 28483
+        },
+        {
+          "path": "references/catalogo/cloudflare-security/security-audit/validate-findings.cjs",
+          "sha256": "e85f232e36bfac0f866f244da50376692d6b45c690beadcb00608b0e6c8b5283",
+          "bytes": 28806
+        },
+        {
+          "path": "references/catalogo/cloudflare-security/security-audit/validate-findings.test.cjs",
+          "sha256": "b92001117a92c4161d43777a0ba2fa182a8a4d97f2304cc8c0cee5331497b73b",
+          "bytes": 26384
+        }
+      ]
+    },
+    "emilkowalski": {
+      "repositorio": "https://github.com/emilkowalski/skills.git",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "data_commit": "2026-11-15T13:42:50+01:00",
+      "sincronizado_em": "2026-11-25",
+      "files": [
+        {
+          "path": "references/catalogo/emilkowalski/LICENSE",
+          "sha256": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
+          "bytes": 1070
+        },
+        {
+          "path": "references/catalogo/emilkowalski/animate-expo/RECIPES.md",
+          "sha256": "31373774c7eef1d3d9f366b638fa2b722f9c730a98e292cda1aa7df2c2b39a56",
+          "bytes": 16954
+        },
+        {
+          "path": "references/catalogo/emilkowalski/animate-expo/SKILL.md",
+          "sha256": "67e5d2ebe23b3edf52ce9d399532f2ead2bd7eff127919dd1c3bbe489b04dd4d",
+          "bytes": 18046
+        },
+        {
+          "path": "references/catalogo/emilkowalski/animate/RECIPES.md",
+          "sha256": "129cddcba35dedacd307ef2de7f2c71e6d23efd9c1756dde44168241207581f9",
+          "bytes": 8060
+        },
+        {
+          "path": "references/catalogo/emilkowalski/animate/SKILL.md",
+          "sha256": "4ce49ea635ec175b45552bae070ea07b2d6aa5367047994250c1c095b71c8585",
+          "bytes": 12122
+        },
+        {
+          "path": "references/catalogo/emilkowalski/animation-performance/SKILL.md",
+          "sha256": "6481e7a611b54c0d1d229ac3ac516c05648e63aa79de88c0a1bdc5ae2666ab80",
+          "bytes": 14002
+        },
+        {
+          "path": "references/catalogo/emilkowalski/animation-vocabulary/SKILL.md",
+          "sha256": "42df33f1583483cc441fcd76693b3399148602705d2e9b8a26665d6b1951cd0b",
+          "bytes": 13363
+        },
+        {
+          "path": "references/catalogo/emilkowalski/apple-design/SKILL.md",
+          "sha256": "7fbacf928637e136da6d475358d0639667a3637ba772f03f8e815bb4c0b86946",
+          "bytes": 22852
+        },
+        {
+          "path": "references/catalogo/emilkowalski/ask-emil/SKILL.md",
+          "sha256": "b14d6fec27af1ce59e48c5444520c08abc3ae90e93e1843e19ca382512ac6233",
+          "bytes": 4948
+        },
+        {
+          "path": "references/catalogo/emilkowalski/ask-sonner/API.md",
+          "sha256": "0e0c44a4a28c5f2ceaefc5fb215bf75febe29166066dd502fc7a47ef390c0593",
+          "bytes": 4663
+        },
+        {
+          "path": "references/catalogo/emilkowalski/ask-sonner/SKILL.md",
+          "sha256": "4350ebfef0437875de80cc989059900b21ad621ea09f4709cc2917e7dee82d46",
+          "bytes": 7326
+        },
+        {
+          "path": "references/catalogo/emilkowalski/break-ui/CATALOG.md",
+          "sha256": "80522dcc81039bf317bce5adcb7b499e9d9da3c98952abb4dfb34ba6c1c32360",
+          "bytes": 8215
+        },
+        {
+          "path": "references/catalogo/emilkowalski/break-ui/SKILL.md",
+          "sha256": "fb126d176f3b6bf7dfe71f2ae6620ab3dd81e6282c672a1801720055addfce18",
+          "bytes": 14660
+        },
+        {
+          "path": "references/catalogo/emilkowalski/choreograph/RECIPES.md",
+          "sha256": "c256ff760f42d905b19f97becd2c0caaf40a95b41b49770c973281374c9600cf",
+          "bytes": 10079
+        },
+        {
+          "path": "references/catalogo/emilkowalski/choreograph/SKILL.md",
+          "sha256": "0a6802bb2fd5a3993842d48332b8ab56ae5bab369ffa8700f85f6fcff56b8478",
+          "bytes": 15666
+        },
+        {
+          "path": "references/catalogo/emilkowalski/emil-design-eng/SKILL.md",
+          "sha256": "cdbfe467e6c9a4940c3a19e795cecf1ba659378d7412e06c245c6ae49da47da6",
+          "bytes": 28257
+        },
+        {
+          "path": "references/catalogo/emilkowalski/find-animation-opportunities/SKILL.md",
+          "sha256": "331479e0d867f90d637ef3ef1bdbbd38498d144ab493442afdfbc138abc751b4",
+          "bytes": 9884
+        },
+        {
+          "path": "references/catalogo/emilkowalski/gestures/SKILL.md",
+          "sha256": "1928c86cce924a2a178ddd156ba5ed0f184665a1f95b549724ffb5ae703e994f",
+          "bytes": 8823
+        },
+        {
+          "path": "references/catalogo/emilkowalski/improve-animations/AUDIT.md",
+          "sha256": "90312d201cd8ce7dc8add4147570cd47cdb6c901e9980951d9f7b4851b738524",
+          "bytes": 8062
+        },
+        {
+          "path": "references/catalogo/emilkowalski/improve-animations/PLAN-TEMPLATE.md",
+          "sha256": "e25250c49937e183cca5bc42a057d9f5407a0cacd30d0aad1a4b6d59d7b2a844",
+          "bytes": 2915
+        },
+        {
+          "path": "references/catalogo/emilkowalski/improve-animations/SKILL.md",
+          "sha256": "632be90e04261192112571b05abd5708fbb846808a4a7780717ee206daa6c6f6",
+          "bytes": 8666
+        },
+        {
+          "path": "references/catalogo/emilkowalski/learn-taste/SKILL.md",
+          "sha256": "d624b8cd475eec24c5dc3f49b0380b56c8dab8399df11b92d7c9685aa8d4d33e",
+          "bytes": 9251
+        },
+        {
+          "path": "references/catalogo/emilkowalski/mobile-native/SKILL.md",
+          "sha256": "705e267bc47ea61e4c6f94d121efeebdb994055f482673b8a72f4a0dd62f1968",
+          "bytes": 16904
+        },
+        {
+          "path": "references/catalogo/emilkowalski/pick-ui-library/SKILL.md",
+          "sha256": "db10dc6b2a0c340d873f69e35140ceb3c929e15664b33fcacd1ecb25c5574df3",
+          "bytes": 4699
+        },
+        {
+          "path": "references/catalogo/emilkowalski/prototype/PICKER.md",
+          "sha256": "6c1d7a8d1f34dbc83a2e2068cd49f42107f1d02fb4e80369bb4e978d1e026b8d",
+          "bytes": 7705
+        },
+        {
+          "path": "references/catalogo/emilkowalski/prototype/SKILL.md",
+          "sha256": "30def86c5a5a0794a954b2a046d24c847c7129f316d79892abff73d54d79adc0",
+          "bytes": 8095
+        },
+        {
+          "path": "references/catalogo/emilkowalski/remove-animations/SKILL.md",
+          "sha256": "228d98a3d05637f2ff8fc2d1c2bd88c14783c8c901105cac39a7ae24a4d3e408",
+          "bytes": 11555
+        },
+        {
+          "path": "references/catalogo/emilkowalski/review-animations/SKILL.md",
+          "sha256": "9ceb5072ce5d5e51b07efa60817c66d06fc6492b7900b44dff5ff0f8f7bcf188",
+          "bytes": 8309
+        },
+        {
+          "path": "references/catalogo/emilkowalski/review-animations/STANDARDS.md",
+          "sha256": "2d2c28e9fe98dd55a879bafa1684827c812eb31f6b63fe578141d3978ddc664e",
+          "bytes": 10347
+        },
+        {
+          "path": "references/catalogo/emilkowalski/write-swift/SKILL.md",
+          "sha256": "ad8f3af70b627c165ecd73ecdba49449e35301dd845c397cf813f06582bbdac2",
+          "bytes": 42776
+        }
+      ]
+    },
+    "jakubkrehel": {
+      "repositorio": "https://github.com/jakubkrehel/skills.git",
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "data_commit": "2026-11-18T23:11:30-05:00",
+      "sincronizado_em": "2026-11-25",
+      "files": [
+        {
+          "path": "references/catalogo/jakubkrehel/LICENSE",
+          "sha256": "ed1dfe988fc40511b4845ccd9050a143a2002fee3bedc8064c47fa342b5d8d4f",
+          "bytes": 1069
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/afk/SKILL.md",
+          "sha256": "67f03cbf8e096511603fb000430b1c2fed2af7f1f151aef56e36f355c9accb86",
+          "bytes": 11735
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/afk/agents/openai.yaml",
+          "sha256": "1f0f34f1022c4b9a0218f46ff4bd1cda0e5b4beb3dc87bb3a37b70a2d6f7867b",
+          "bytes": 154
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-accessibility/SKILL.md",
+          "sha256": "7f943812c4f3e89372fc2b094f73148dc1eb424676e8532dd57730b89016e32a",
+          "bytes": 10478
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-accessibility/agents/openai.yaml",
+          "sha256": "98699206d4fb00b72bcaf69bb446f541644cc0cc3d23967e266731e100a55563",
+          "bytes": 121
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-accessibility/focus-and-keyboard.md",
+          "sha256": "ace66413242a31df97f1d5101bddc98d871c97716cbc936a439291ea5fda7e54",
+          "bytes": 6356
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-accessibility/forms.md",
+          "sha256": "ed63f7424eb1d3515e4261504467d77840317dda7c0df86c965ee334b3499589",
+          "bytes": 3628
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-accessibility/hit-areas.md",
+          "sha256": "c723a5c5a0935148dbf54dcc1b9fa140251f50a6e953ed79f77af498eae3b615",
+          "bytes": 3385
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-accessibility/motion-and-zoom.md",
+          "sha256": "743bae6a93843ff07ebb283d8de31e3ecd184e04f8de639b0e3b0949088fc13a",
+          "bytes": 2055
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-accessibility/reporting.md",
+          "sha256": "6203f74162d308d844bd6db8b677502757da922b274ef72cacdba63819073659",
+          "bytes": 1174
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-accessibility/screen-readers.md",
+          "sha256": "a65faa6f28ef972b71328d5aaafb1c13fc9796b02bfa0557ae23a02569267c3b",
+          "bytes": 4450
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-accessibility/semantics-and-aria.md",
+          "sha256": "dfbadab983f65cd5f666ee4e1aecdf9a243ea206876a3f575a12f0b1314f6e37",
+          "bytes": 4380
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-colors/SKILL.md",
+          "sha256": "9337ae0216848e5fde233e6aa101c98286d8e70b967c5bd96bde08a29436b17e",
+          "bytes": 6808
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-colors/agents/openai.yaml",
+          "sha256": "9568572146c8d7d1dc2e12536c2b8ea63480f83f2f2ebfcf2f9a500a56830d4a",
+          "bytes": 110
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-colors/color-formats.md",
+          "sha256": "3218f763a4dded7a599eb27482647cb3c500d241e1b67399fe7dbf28decb4007",
+          "bytes": 4276
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-colors/color-usage.md",
+          "sha256": "2e7d775c85f7168ffb61dcf7be7b04c8928ebebc54b4848dfc49d37618bb14d0",
+          "bytes": 5192
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-colors/contrast.md",
+          "sha256": "25cbbe55c61530d6170ae11f45353c5ab8798e2781a73aea8caaf122151d1919",
+          "bytes": 3879
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-colors/palette-generation.md",
+          "sha256": "40c57150775debab7b073549c5e4a2cc8f9ec307e9045842eb57771f0e60c432",
+          "bytes": 6113
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-colors/palette-structure.md",
+          "sha256": "55b9ff6fa3064ffc3c252c06712b4e4bbd04161b3b18f90b961412a5e420285b",
+          "bytes": 5037
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-colors/reporting.md",
+          "sha256": "a1bc3a334d51ae7d48da0fb5807cecd36f4446913240edb3365793527ef16bec",
+          "bytes": 1114
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-colors/token-naming.md",
+          "sha256": "be879f4ef883f20c16b8aac3505e04c914fef2f230c601c9dec24eb36580c02a",
+          "bytes": 5326
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-interface/SKILL.md",
+          "sha256": "e93f1b6e60337ccca0b7caaea9da7cc60ba9dd86b08f958e03b0d1defa23100c",
+          "bytes": 8778
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-interface/agents/openai.yaml",
+          "sha256": "541c5d823f474543d4f3a314a9292215f8c90c152249e72411ff3e3632cf55bc",
+          "bytes": 103
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-interface/review-format.md",
+          "sha256": "21655c85833395f0a617a54ae4517e365e663aada17d8995f0b4a65cf31d2697",
+          "bytes": 2221
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-layout/SKILL.md",
+          "sha256": "59599cf3087df9c28a1ada41532274704d16b23a1486288609b8943516d5be31",
+          "bytes": 7670
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-layout/agents/openai.yaml",
+          "sha256": "d51a2ca663c9331f8f23b7a550e5f848f83e81361e21f2280cc384e99cc0ae15",
+          "bytes": 117
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-layout/grouping-and-alignment.md",
+          "sha256": "30057c8e063a3cb0026140c82de0c16510080c7c306876caacba1206d7e2483a",
+          "bytes": 3936
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-layout/reporting.md",
+          "sha256": "57a9bb08903f5005254bf09fe771f72f383934272812c21160041a704121ee3c",
+          "bytes": 1051
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-layout/spacing-and-adaptivity.md",
+          "sha256": "c823e1c53250497047d809206e4866a3de2ef335612e41d7422bde16cc6c93c0",
+          "bytes": 5767
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-motion/SKILL.md",
+          "sha256": "cb2da9e1ad468e2c3c80ec8070c0c3d1ecddd585834418cf0b45cc49e8dc82c3",
+          "bytes": 14621
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-motion/agents/openai.yaml",
+          "sha256": "e1041cbdd5991b9ac21029ea108172876ec7bfff5b00d26bd5a3f3ff38821d09",
+          "bytes": 151
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-motion/drag.md",
+          "sha256": "0f66fefb30518f9fd66e9d0c281048a1d755f118123381938c0520dc4bcbcc1b",
+          "bytes": 3817
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-motion/enter-exit.md",
+          "sha256": "f06e041992dd06f6f4758d501794a86b9df7fa1f3feac7f34564bc3eac8eedf1",
+          "bytes": 4921
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-motion/icon-transitions.md",
+          "sha256": "f89c6a3e63128a64e5502a37118977e30e52d857faa48b514f823fa3e42ae65e",
+          "bytes": 3120
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-motion/layout-animation.md",
+          "sha256": "3c93a3cad5c1fa4425246526764521662ab18322eff0b81deb0154b44fd8fc7d",
+          "bytes": 5295
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-motion/performance.md",
+          "sha256": "4d8f37cd45317280563ccd636ff63756435a5ee5bcd7ec822fe85195d0b1347c",
+          "bytes": 3231
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-motion/reporting.md",
+          "sha256": "6678abcc298b094410621253d7fb19df6fe1970d4b667ca0b3987ec7cc6b24ea",
+          "bytes": 1322
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-motion/slow-motion.md",
+          "sha256": "23264f6b3ad314d4f5705fcf7d2a19b357720e7efca595e355c9dd8a2be60096",
+          "bytes": 2181
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-motion/transitions.md",
+          "sha256": "2e9c791563df67fcb884a9a679051d90ddc3532321aa4e7cd078d5d7d386b507",
+          "bytes": 5446
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-typography/SKILL.md",
+          "sha256": "b3ce4facc8a774baa5b456d1f1958e91bf4b12e489789ea4308a25dcdc9bf2b4",
+          "bytes": 11508
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-typography/agents/openai.yaml",
+          "sha256": "01d8b8f835112e97ba0e4d97a07775e919407ebb5aab0cce9b4fa280e66b19b8",
+          "bytes": 111
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-typography/choosing-fonts.md",
+          "sha256": "a5c1691ebc68d09f094638ed7133a4cd67d1a58e5d59f8cebce2562540ac1b46",
+          "bytes": 1105
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-typography/css-cheat-sheet.md",
+          "sha256": "c8af752864f740583c183d1793bc6049c5e11475f4ddca16d325429f3578e3f8",
+          "bytes": 1391
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-typography/details-and-accessibility.md",
+          "sha256": "705176db1784beed8b85086dd92dcfad6658e61fa8f9d017e648005029b7ab23",
+          "bytes": 3339
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-typography/reporting.md",
+          "sha256": "f644606a4e399860501c2f106987e7d5d34518e59e427402fcaed75b0eba2991",
+          "bytes": 1086
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-typography/spacing-and-sizing.md",
+          "sha256": "c82c5951893945c50acdb631fbf73a70bddc855ff56e58ded55012199fb7c183",
+          "bytes": 2161
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-typography/variable-fonts-and-opentype.md",
+          "sha256": "bd590fbb10001e69771ddfd0eaec656d72de04eaccba45cae769dcc8c7e4963d",
+          "bytes": 2497
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-typography/wrapping-and-punctuation.md",
+          "sha256": "db373af9d72884eb5d84cd7ad89a7e62519fe3e6cb03c7aa15f1bae818072e2c",
+          "bytes": 1676
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-ui/SKILL.md",
+          "sha256": "6e1d613ee9f8fd03cbfb9eb321252855779e88cff2c941e18f84b31f35faaff1",
+          "bytes": 5250
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-ui/agents/openai.yaml",
+          "sha256": "799e0b58bded32edf5c217f97e08c364660ec24234978b2e3f7dee1868bea871",
+          "bytes": 113
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-ui/icons.md",
+          "sha256": "8c927f41001a774665ecf8aebfec9757538c8788f482b6258e2f41565efa3cb5",
+          "bytes": 3940
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-ui/reporting.md",
+          "sha256": "ef99d565552b45172c69410e073bbe1a198ef8160aa9b50b37fb661d440025d0",
+          "bytes": 921
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-ui/surfaces.md",
+          "sha256": "036f4957885754ed93f3256790c8b6d6280d068f5fb2cad7554d99acacd2930e",
+          "bytes": 3597
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-writing/SKILL.md",
+          "sha256": "4e7f745ae1f6def19da579cbaa69f19d26ce7c5200d21e7bd14eb4e88fae51ce",
+          "bytes": 8723
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-writing/agents/openai.yaml",
+          "sha256": "a5aec7e0cbc87930962f139eff4341dcf87e83fd19b9447e3f614db2bc71de67",
+          "bytes": 108
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-writing/patterns.md",
+          "sha256": "7ecc6a7d34f11cb501d31d8d3aff6e59ec211c096d0c8774daa9086a2224b2cf",
+          "bytes": 2857
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/better-writing/reporting.md",
+          "sha256": "fc0fd488c6c0ce2e1a9987ed56f4e1eba08d203546884d55d320c127453c7bcf",
+          "bytes": 1021
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/break/SKILL.md",
+          "sha256": "bd8bc31723eb0a1c927edec30757cb16fb99309cf9614da87dd00dd96b406f34",
+          "bytes": 5221
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/break/agents/openai.yaml",
+          "sha256": "e3e6b1a83f90763fa8cb166b4ec483ebc78fc84311fb0594d29f03d8ef76eddc",
+          "bytes": 166
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/break/scenarios.md",
+          "sha256": "1db84afedc194c5959dfcb8ecad3466fc929e197159216c9db72588ed88c1fc5",
+          "bytes": 4378
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/build-design/SKILL.md",
+          "sha256": "91f92c3dc0a85b882ac83daabd09b47e05770a4f6c8348b1ae830606cf126664",
+          "bytes": 6104
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/build-design/agents/openai.yaml",
+          "sha256": "858842fc00a7d7f086201a02c33af730d41fb00fab1ace92b7109fd8ba23f518",
+          "bytes": 107
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/build-design/figma.md",
+          "sha256": "998359b07687762f0d4a7dc320b76fb6e985ff1e468f91ef1a14e4bcaac18942",
+          "bytes": 2543
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/explain-interface/SKILL.md",
+          "sha256": "6795aff9a133b94c6398a95b5c8958a2eaccade5db18f58e752bc02460a356e0",
+          "bytes": 8495
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/explain-interface/agents/openai.yaml",
+          "sha256": "3858853344ece1dd145523bd9d61c8905c4b2cb6c7307f023cc8666b8f4dc0bc",
+          "bytes": 160
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/explain-interface/find-the-effect.md",
+          "sha256": "a3c1062ad1c1c46c6a2bb5378c7a6a93484f7d659264d416651c9f0e71838ca6",
+          "bytes": 6336
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/explain-interface/from-an-image.md",
+          "sha256": "b1a4b003815ad905242dabb099988932f0b5bf9441150758965cba0f073b76cf",
+          "bytes": 3628
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/explain-interface/no-browser.md",
+          "sha256": "8d48861e81ff1c1634a9d0f0ffa5108aef78087b32e3f60a16edd46d864e2b17",
+          "bytes": 3704
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/explain-interface/read-the-system.md",
+          "sha256": "d21bcb5a9a1176a31a19b32f223a719326b9ad813db6f004f9a3e170bede7787",
+          "bytes": 9156
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/interface-review/SKILL.md",
+          "sha256": "57dbc1dae8b3386a4dbd8ff8b359af255af4b9d3abea905a8959544a10b8efea",
+          "bytes": 10312
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/interface-review/agents/openai.yaml",
+          "sha256": "c8bb068bbd40629f03d7d4c0284924f8df1dfdf7f1a7b0fabb88b265202fa23f",
+          "bytes": 157
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/interface-review/removed-signals.md",
+          "sha256": "85179b4e434cd2d2dbe68c0253e66d7f433a878147bfcdad8b904024c9e583cb",
+          "bytes": 3291
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/interface-review/scope-resolution.md",
+          "sha256": "7210fb22a51b5b08a2868866c65053dc214c61eb542a000f70464aebc2fba446",
+          "bytes": 8011
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/state-machine/SKILL.md",
+          "sha256": "658ff671aaa710424520a99734adf44fc8b97baaf69e604b38776e7e96a7ae7e",
+          "bytes": 5370
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/state-machine/agents/openai.yaml",
+          "sha256": "46f496a379f86d7ecd91912505b7545abd462fcaaec6529d7fe39e88ae7535ff",
+          "bytes": 177
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/state-machine/switcher.md",
+          "sha256": "32f0f1c82362557bfc7f83554359883b0c3d931d578ec8a7a390529699973c6d",
+          "bytes": 7026
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/upskill/SKILL.md",
+          "sha256": "47e293eda6f07be7991fcc1a4a35ea8a5db6a2035efac001b70ae45cb3a58e82",
+          "bytes": 11554
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/upskill/agents/openai.yaml",
+          "sha256": "b6af6987fb2a274a77f55454f6826a82721244f979be82d360a8a11814352e84",
+          "bytes": 172
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/upskill/reader-brief.md",
+          "sha256": "6e05423dcfa3148c02fe8e8b7bc97cd2fe33d33225b1d69abd4ba8dc9fcdd2a2",
+          "bytes": 1620
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/upskill/sources.md",
+          "sha256": "2e92f8567a302ba5d8bc54687ae5c0fdd11062f707c9c95943eba4062e8dd4c8",
+          "bytes": 2339
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/variant/SKILL.md",
+          "sha256": "4cfaf9113efa0ce3b41d6ece1c077067fbf1d4baf9bbd1f4ef902e69eff3abea",
+          "bytes": 6443
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/variant/agents/openai.yaml",
+          "sha256": "24e006ea99aed264541692cfd778aa758ff111fa242ec81126fd51fdf1b29ff0",
+          "bytes": 152
+        },
+        {
+          "path": "references/catalogo/jakubkrehel/variant/picker.md",
+          "sha256": "fe2e8564fd52df1699abc81d986b007df451791a32bfb0249c66f1904a6e0a34",
+          "bytes": 7042
+        }
+      ]
+    },
+    "owasp-asvs": {
+      "repositorio": "https://github.com/eoftedal/owasp-agent-skills-project.git",
+      "commit": "d82aeb35838c4a358ca3740448c6f5abf21fc887",
+      "data_commit": "2026-05-13T12:37:08+02:00",
+      "sincronizado_em": "2026-11-14",
+      "files": [
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V1.1.md",
+          "sha256": "8af731f7a1b69e939e14860ef7f0a0c277f820554e45a85a72f6e30ac5c9dd36",
+          "bytes": 2528
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V1.2.md",
+          "sha256": "d3f80c1c5270e1b9c22be129a2394a3911bd0be8b4860c0b72b3fbd4c9340ea7",
+          "bytes": 4280
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V1.3.md",
+          "sha256": "53fd0eb8b8f49d886d5a9ef12d619da27d1af1d9cb84ddd0a4b8022182e93ab8",
+          "bytes": 3666
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V1.4.md",
+          "sha256": "2ea846b2baa58c03c463d09d308ae6216511e2396635ac8609b3fc7fc5bd7cc7",
+          "bytes": 1651
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V1.5.md",
+          "sha256": "15743e1fc43d239c6a90109443d6176423fe305d6466047dc1cc5ae0e2bea8d3",
+          "bytes": 3883
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V10.1.md",
+          "sha256": "4b49793a1b87ae3e785fa0aa543edc9b4057e0d79eef580cb865d22eeedd47b5",
+          "bytes": 6222
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V10.2.md",
+          "sha256": "a79e9b696fb3d30f74466a1fad141fcea3883e583b9c9c046da074e1a5fda409",
+          "bytes": 1936
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V10.3.md",
+          "sha256": "ec4a78d2f8ad2b96086c189a0283a328871fac89ff0216047edd8548f01cfdac",
+          "bytes": 2748
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V10.4.md",
+          "sha256": "cd6e1a3fa45c5bc94b42f944d30d63b10ec7f29c06b03a8102def1297fabf166",
+          "bytes": 5454
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V10.5.md",
+          "sha256": "84a4d1b3903b7d6f6e3261b140c63ad4e00dd7741de28c0f4670f2b720404c0f",
+          "bytes": 2362
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V10.6.md",
+          "sha256": "1765fdab58b96f721949945cdd415b069bef35b625f73acc30469ec0b82e993b",
+          "bytes": 1378
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V10.7.md",
+          "sha256": "71fae06fc56872d592b39b40fe6278fef3a1df0875d3ea0687c322dc615f9f57",
+          "bytes": 3853
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V11.1.md",
+          "sha256": "10b1250af3a485a9bf02dfc75eeac2758b1368d8ec89edc5dd65b69babb32884",
+          "bytes": 4226
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V11.2.md",
+          "sha256": "6320d956ad0373f62baf6356dc0f30770bd475ea1b927c9fd99df08fe4940d78",
+          "bytes": 2472
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V11.3.md",
+          "sha256": "2dbfe0dc67b2818292a31d31a3044d0a534525ccfbbdf5e6491c4fb9d5b13c18",
+          "bytes": 1553
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V11.4.md",
+          "sha256": "e9012d16c0fe2f5476805385a36af5fcea592804cbafa631606a33d2143691bb",
+          "bytes": 2520
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V11.5.md",
+          "sha256": "577c59f3d4a59adb130f58e14ebf66cb75a89b225a17695d4bf08c96668ea69d",
+          "bytes": 1244
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V11.6.md",
+          "sha256": "e6174cb17ea962e8f5e20c166ae82111613672118a48d0bcd867fbc7997a5915",
+          "bytes": 1868
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V11.7.md",
+          "sha256": "8b81dad95f29c32c233f96c46106259fbef10d6f276dac53c5717eff6b56ccdf",
+          "bytes": 1719
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V12.1.md",
+          "sha256": "6be343535dcc479dd3050500ea3113bf27cb3a79bba99022d553a7251a5f48c2",
+          "bytes": 2972
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V12.2.md",
+          "sha256": "b9b18db04a67f567438dcd9025039be1779a4b289ae2a8e0d1013d07ef475f78",
+          "bytes": 1080
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V12.3.md",
+          "sha256": "20c0b62c21f0e68956e9999ac232fa16b4a3bb78d5048f1e9d1f87fb72d763bf",
+          "bytes": 2939
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V13.1.md",
+          "sha256": "235e081c1bf43d8b454e00105af7ec751bc99974e92bd6f2ece089859a62043a",
+          "bytes": 2587
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V13.2.md",
+          "sha256": "1bb4841c1c4d1a2366b092138c5e7d8a500ba3117fcadca376fd81f46f64a5ab",
+          "bytes": 2797
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V13.3.md",
+          "sha256": "56f3430461ad8b02faea97e92428f8f61d1d17d3187b8b314a72ed808a40da5e",
+          "bytes": 1981
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V13.4.md",
+          "sha256": "a9fca7d948e5249cba7ce55961539ede9ffdbc83cf291e92b981c5121765b74c",
+          "bytes": 2703
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V14.1.md",
+          "sha256": "7228c6b65eff4e13ef9e59e6ed8773ab66c4a298647b5d7c594c1e74637dfcb6",
+          "bytes": 3062
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V14.2.md",
+          "sha256": "e83fd2881144959d60ff26fdf5a44368d3750429de172257d4a95f3cc569994a",
+          "bytes": 3081
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V14.3.md",
+          "sha256": "c0f458ded2353e68f32e9f9720aedf7c4646e49fb135ed65130099b8e2c5ecf7",
+          "bytes": 2922
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V15.1.md",
+          "sha256": "5c6ef01a45f90ba64d63bad282438424ca5401a8baaac117c80fdc710e3c3782",
+          "bytes": 3694
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V15.2.md",
+          "sha256": "7d67519a545c1e91033b850a9e51ce8ac8055d0bda7c2da710fc8bd64ebd8322",
+          "bytes": 2604
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V15.3.md",
+          "sha256": "273f27fdd1fd82999463ebfc352e74fa04c568ded4d15d87515e3cefe525233c",
+          "bytes": 3532
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V15.4.md",
+          "sha256": "cbf8aa11c0e47d38b7ae0e87024b5d4fff091269149206fb4711ba161cd4a61b",
+          "bytes": 2918
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V16.1.md",
+          "sha256": "9c81ef090b772c6b6c140c3522a02c53e9adeee4793001b959f1ca8ba37396d4",
+          "bytes": 1781
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V16.2.md",
+          "sha256": "2235f0a8e96e7029d2dd11df69d2304077de08b4066d4e9eab3d1ed0c9f98ab7",
+          "bytes": 2409
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V16.3.md",
+          "sha256": "7823fd567237b288dde386a51dbc1e0357c462df3d69f4f1f17184bec7130d83",
+          "bytes": 2164
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V16.4.md",
+          "sha256": "c3198c6271d98c2e87ea28309c112fbb3710cdf5a26a0c27a09a2b090f2738e1",
+          "bytes": 1548
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V16.5.md",
+          "sha256": "d90002587890f5a8e3185123564fdb53c85097d9c6dec681511f0ea1028c347d",
+          "bytes": 2773
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V17.1.md",
+          "sha256": "46b840788bbac1cab168ad1bcd085f5599273e8c345d5fb9398a1921a5a4a076",
+          "bytes": 3210
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V17.2.md",
+          "sha256": "0549cbc4fe5462489667fbd5c606a4dd3ba7efcc11d640b464641bee1953d6d5",
+          "bytes": 4352
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V17.3.md",
+          "sha256": "05bf0389ce32e38453d45f4b55ad43b1a1e6bf753fb421f9b98a71629832b803",
+          "bytes": 2707
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V2.1.md",
+          "sha256": "460b7578d22c9845e4ab678291ff2623822fd57369834546f2b7c49d37f94fdb",
+          "bytes": 2123
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V2.2.md",
+          "sha256": "d830652c6d89f76e3111767105c9e8a37406573ca6aec6c45ced945f37a95e5f",
+          "bytes": 3094
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V2.3.md",
+          "sha256": "551c327417289eb567e86067da51abc468ca968d6d6ed81d950ea862980c45d8",
+          "bytes": 1995
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V2.4.md",
+          "sha256": "7515269608d1542f29d3b9cbe9fe6a361eb9d50efbc262a030cea73c27521547",
+          "bytes": 2009
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V3.1.md",
+          "sha256": "83134960ce5b27cc2a8d5c890dd9d5ca75977e9dd241706b98768bf4ac07ddf7",
+          "bytes": 1290
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V3.2.md",
+          "sha256": "296527cb259684d3b1dc02124876c84335c64dfe5a1c5879e97bee8e7f5b7d2a",
+          "bytes": 1820
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V3.3.md",
+          "sha256": "013c33dc75818705c18b27a36916b84b81174c6aee9754236947b5ed938c93bf",
+          "bytes": 2049
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V3.4.md",
+          "sha256": "99a99c4fbda660322b3e79a4ce89b393e3167fa18b12dcd834b459a3cf1ca67d",
+          "bytes": 3802
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V3.5.md",
+          "sha256": "a734efa08c8b009a3a42522c454c73fa7629bd20992014787e802032f0f2bc85",
+          "bytes": 4286
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V3.6.md",
+          "sha256": "aefcfe5eb5ddf25ea211838047bb8372b1228cb0fba2abea98c3b831d085ea41",
+          "bytes": 1044
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V3.7.md",
+          "sha256": "47f58e0202a4374dd48faa9615c39bad884d0ba7e077c82fa71870962131c5b8",
+          "bytes": 2766
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V4.1.md",
+          "sha256": "1e196339194f33fc0e2572ee27b5109e85cc8157d8a2315bc6300d2dfe625a9d",
+          "bytes": 2602
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V4.2.md",
+          "sha256": "48864333a575737b00960bf5372ec3aff9fc5e3be20d866fcce589badc54fcbd",
+          "bytes": 2737
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V4.3.md",
+          "sha256": "6b96714cb6f522ea42e1b6704fde4828eaedd2cd4a750e5d1e9541033f797a29",
+          "bytes": 1092
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V4.4.md",
+          "sha256": "052abf6bd10740a837a9746e27158ed3c037bb8cb40438b4f0e1e483c677452d",
+          "bytes": 2482
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V5.1.md",
+          "sha256": "1736911dcd5eb2cefa32ad02b69eed20c25e14c78d10810f1e547e8ae8d4c45e",
+          "bytes": 1283
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V5.2.md",
+          "sha256": "47f017240b3eb59804712a60cc8dece5b59bc3376692ec7be69532176f46558f",
+          "bytes": 2454
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V5.3.md",
+          "sha256": "5bf5687d843d9fa7f82c8900f0c07bfa066523ce8225d190eeb69467176c90e4",
+          "bytes": 1587
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V5.4.md",
+          "sha256": "ea02be272a688c93b073e4a2732873a7db5db54c902f3316a1fe013dafbffd52",
+          "bytes": 1715
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V6.1.md",
+          "sha256": "1deef19fbbb65e7b5e6bcf40f9209c3e851dd5a1eb39346ab1634379aa8e38c8",
+          "bytes": 2949
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V6.2.md",
+          "sha256": "3ad0ec5deed0e10eb6c16941b19b4d962aac5ef5f6470e0f65e5c184a9ec4e55",
+          "bytes": 3322
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V6.3.md",
+          "sha256": "8a6889967b5e711ebc13f1b6967398d50242cb6b0278faa518bd84424c7d9322",
+          "bytes": 4400
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V6.4.md",
+          "sha256": "084df37c2ef952bd862c549eee3de42605b2963fd38dea4f78ad9c80ec139e26",
+          "bytes": 2434
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V6.5.md",
+          "sha256": "a4f8c29e05d259c858dd5e349d12dce6c5af256a97a05d2b87dc1ecb8145568f",
+          "bytes": 4120
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V6.6.md",
+          "sha256": "d2053e380ab54650c2ec1899cde8844897af8a08907d835138c48f19c0625f64",
+          "bytes": 3021
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V6.7.md",
+          "sha256": "20cb1636bdc4ca7a006517accacd84fd50a2b6b7dceecb9ed8d0c26c98c6f25d",
+          "bytes": 1984
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V6.8.md",
+          "sha256": "83132a35fcf37379b371c98bd935bfa8401026acca4d041cab2b6508e0c5ee49",
+          "bytes": 4404
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V7.1.md",
+          "sha256": "921808630ce896942fae2bc2f3fc84b403cbc6dc96d60e4c02a811efeec0fd51",
+          "bytes": 3422
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V7.2.md",
+          "sha256": "0158402c36ab13aaed21fa34cd24209dcd8c36a56b7598261418defab0b3fe04",
+          "bytes": 1388
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V7.3.md",
+          "sha256": "9914052d98392042d10d3fcb762ff8555bb9cc3edb569c848bd5480bd02c0dfe",
+          "bytes": 1046
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V7.4.md",
+          "sha256": "b0263e5464458187b5ef40c781648948c86dd199be4a6639598b6b71eeea5b8f",
+          "bytes": 2473
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V7.5.md",
+          "sha256": "3f2a0ec8d32548256b9cfabaa620abe08b8c0719106bffc2a2f13be91fe68178",
+          "bytes": 1668
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V7.6.md",
+          "sha256": "0afcde224736d964d92f0c5805063c414626dd54d31f3add8c9ec9d53e5c95ae",
+          "bytes": 1626
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V8.1.md",
+          "sha256": "eed00016f68a96c7ce082946d7351fd98884d46531bef5544ec505a973fb6e60",
+          "bytes": 2419
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V8.2.md",
+          "sha256": "805f45abee4b3f43b7165e29a7ac607bf7cccf66e65463ebebd375ef320b358f",
+          "bytes": 1982
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V8.3.md",
+          "sha256": "a22e604dd151c52e5007a198addab9494932334bac07d4d8de0ec955be98d736",
+          "bytes": 1992
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V8.4.md",
+          "sha256": "32011f754224312964aaecbbd0c067c6bb1327657bc9d6c5db05ab06b799b13f",
+          "bytes": 1698
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V9.1.md",
+          "sha256": "ab79957174203a6021ea738d8d72fcf90f30585ba9086dd5b3990ab994ea1bae",
+          "bytes": 2641
+        },
+        {
+          "path": "references/catalogo/owasp-asvs/references/ASVS/V9.2.md",
+          "sha256": "a141cc4e1f8ed950d409826741750715477082c5a0b28e7eb07746132fe9f4e7",
+          "bytes": 2579
+        }
+      ]
+    },
+    "owasp-guidance": {
+      "repositorio": "https://github.com/eoftedal/owasp-agent-skills-project.git",
+      "commit": "d82aeb35838c4a358ca3740448c6f5abf21fc887",
+      "data_commit": "2026-05-13T12:37:08+02:00",
+      "sincronizado_em": "2026-11-14",
+      "files": [
+        {
+          "path": "references/catalogo/owasp-guidance/security-guidance/SKILL.md",
+          "sha256": "6bb74ab20eac077d8f8b8d538e347d5edf0c2ff9d5ebf8429f3ac9cb439ef216",
+          "bytes": 32575
+        }
+      ]
+    },
+    "owasp-playbook": {
+      "repositorio": "https://github.com/OWASP/secure-agent-playbook.git",
+      "commit": "65d4efd2cd0b081d52101e9708792b944e4ddebb",
+      "data_commit": "2026-10-15T14:58:25Z",
+      "sincronizado_em": "2026-11-14",
+      "files": [
+        {
+          "path": "references/catalogo/owasp-playbook/LICENSE",
+          "sha256": "a6ef5f90d5f4d6df60f02545fd1b2c05f7108a690af0f914098ffa0f7025dca1",
+          "bytes": 187
+        },
+        {
+          "path": "references/catalogo/owasp-playbook/api-security-review/SKILL.md",
+          "sha256": "b1359b568cfaf72a322a8445c7b8ef6c3123df53bc3ee22dad5ae93658afc00b",
+          "bytes": 2997
+        },
+        {
+          "path": "references/catalogo/owasp-playbook/sca-audit/SKILL.md",
+          "sha256": "afb2e55b0e9810aa4e5dbf89fcb71e2db36e830d5dc1c46627e8e32e64e7b7ff",
+          "bytes": 1984
+        },
+        {
+          "path": "references/catalogo/owasp-playbook/secrets-scan/SKILL.md",
+          "sha256": "dcb0c8236017a2f6530dcf310a02d5a1e49025623c800cf7fc2bd07100fa707d",
+          "bytes": 2132
+        },
+        {
+          "path": "references/catalogo/owasp-playbook/web-security-review/SKILL.md",
+          "sha256": "8c89babe48a6bd63e77af164d60507de4497e6c1febd08100e627aa7e0f79536",
+          "bytes": 2696
+        }
+      ]
+    },
+    "shadcn": {
+      "repositorio": "https://github.com/shadcn/ui.git",
+      "commit": "055aa6b7837b1808456a24beb4c97a677864aa82",
+      "data_commit": "2026-11-23T10:28:25+04:00",
+      "sincronizado_em": "2026-11-13",
+      "files": [
+        {
+          "path": "references/catalogo/shadcn/LICENSE",
+          "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f",
+          "bytes": 1063
+        },
+        {
+          "path": "references/catalogo/shadcn/shadcn/SKILL.md",
+          "sha256": "93951e5e83f616a3e046491c00d770bd54c0a64164706cd1191822a233d27592",
+          "bytes": 21606
+        },
+        {
+          "path": "references/catalogo/shadcn/shadcn/agents/openai.yml",
+          "sha256": "35db91b1eef58b2abe01da9b88577de5a44e233b740cd93d692ddeeadd2afe4d",
+          "bytes": 238
+        },
+        {
+          "path": "references/catalogo/shadcn/shadcn/assets/shadcn-small.png",
+          "sha256": "0ecc62d682727f68fc4937eed19960c706714fa084d44f63028d611ae02bf3d7",
+          "bytes": 1049
+        },
+        {
+          "path": "references/catalogo/shadcn/shadcn/assets/shadcn.png",
+          "sha256": "7d60ad6fec4d89a0d44ba5a3c9283d2fea0047af5467f9227040e20d927d39b7",
+          "bytes": 3852
+        },
+        {
+          "path": "references/catalogo/shadcn/shadcn/assets/showcase/color-pair.tsx",
+          "sha256": "6028f0b677912216822fdaf76ae6b8863c429916ed4a9626b73f4de4506f8ee4",
+          "bytes": 3448
+        },
+        {
+          "path": "references/catalogo/shadcn/shadcn/assets/showcase/preview-states.css",
+          "sha256": "8d9e3cec24dd01b11c5ba12196d0376a131797d9ad247ea624e66eb8bbf61b0e",
+          "bytes": 425
+        },
+        {
+          "path": "references/catalogo/shadcn/shadcn/assets/showcase/state-matrix.tsx",
+          "sha256": "07794119fe05ff735358b3f8ca30a8297617ab64dfb3901dce4d89fe5f443458",
+          "bytes": 1682
+        },
+        {
+          "path": "references/catalogo/shadcn/shadcn/cli.md",
+          "sha256": "a381e35bf36fe7bb851952c13707e01e82434fd7a4a4e53f6df26c6370838904",
+          "bytes": 17304
+        },
+        {
+          "path": "references/catalogo/shadcn/shadcn/customization.md",
+          "sha256": "a19e81c78843df255e85755e52659268d793845add845b34ad8091f62bff3af9",
+          "bytes": 6279
+        },
+        {
+          "path": "references/catalogo/shadcn/shadcn/design-system-page.md",
+          "sha256": "c541d661af159548744be3e27f79e7da710ab83f9afd448a4346f7ff1531d328",
+          "bytes": 15790
+        },
+        {
+          "path": "references/catalogo/shadcn/shadcn/design-system.md",
+          "sha256": "9ed11e93e7e80e34c8795d5ba82e5420ca905e8e9949fef79cbe9239184fd06b",
+          "bytes": 21621
+        },
+        {
+          "path": "references/catalogo/shadcn/shadcn/evals/evals.json",
+          "sha256": "e82c747326a5c21e37a1c962274d36b1bfebb3e6602ee368b98e2dba5db18369",
+          "bytes": 10626
+        },
+        {
+          "path": "references/catalogo/shadcn/shadcn/mcp.md",
+          "sha256": "8d696b4e45b7d0e337367248513bd9acebe8f3bcfd7b748c775e5a337c8f38c8",
+          "bytes": 3510
+        },
+        {
+          "path": "references/catalogo/shadcn/shadcn/registry.md",
+          "sha256": "4f239be36bd2b58e17047db1ca80ab7da00e15a8b73242e5e4d50d113c4caa05",
+          "bytes": 8817
+        },
+        {
+          "path": "references/catalogo/shadcn/shadcn/rules/base-vs-radix.md",
+          "sha256": "2b2deb47d004285220c1fc6b38bb2edc2d0ccbcdafd031b0b189d5d8ed0d1ba8",
+          "bytes": 6954
+        },
+        {
+          "path": "references/catalogo/shadcn/shadcn/rules/chat.md",
+          "sha256": "4b4610d487ddc9751f3cfe0c554a06560ac723fcc2460abad77a1d3c7c9a4b95",
+          "bytes": 17626
+        },
+        {
+          "path": "references/catalogo/shadcn/shadcn/rules/composition.md",
+          "sha256": "f282df828d83a91132a846ddb62eea149a7c7c94822e9ca88cfddf85af01aa41",
+          "bytes": 4892
+        },
+        {
+          "path": "references/catalogo/shadcn/shadcn/rules/forms.md",
+          "sha256": "29593e14381e34626f8e0e9c15c59f3394b92a0623af6a6ec94585400123853c",
+          "bytes": 4857
+        },
+        {
+          "path": "references/catalogo/shadcn/shadcn/rules/icons.md",
+          "sha256": "d4a58266648872d9ee07d0c2368843a1cb88b8253b7f528dd7bda9d68b6c2535",
+          "bytes": 1958
+        },
+        {
+          "path": "references/catalogo/shadcn/shadcn/rules/styling.md",
+          "sha256": "f88fbd72dff862805b786dc7d7e4c74c83030fc278c5b97c993e4e665001798c",
+          "bytes": 4675
+        },
+        {
+          "path": "references/catalogo/shadcn/shadcn/scripts/showcase-coverage.mjs",
+          "sha256": "fb593e0806414d23b51354a46881f0b2873afc226bda0926a22f83cbd60af2fa",
+          "bytes": 1453
+        }
+      ]
+    },
+    "wshobson": {
+      "repositorio": "https://github.com/wshobson/agents.git",
+      "commit": "c96b5f6552dba32e4492307493ee613581430715",
+      "data_commit": "2026-11-24T09:32:25-05:00",
+      "sincronizado_em": "2026-11-13",
+      "files": [
+        {
+          "path": "references/catalogo/wshobson/LICENSE",
+          "sha256": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746",
+          "bytes": 1068
+        },
+        {
+          "path": "references/catalogo/wshobson/tailwind-design-system/SKILL.md",
+          "sha256": "b6577edb7b7f71a6954f68b80c7eea1748ccdf31862759f864bce558fb2bcf83",
+          "bytes": 5290
+        },
+        {
+          "path": "references/catalogo/wshobson/tailwind-design-system/references/advanced-patterns.md",
+          "sha256": "40a4a9fa931f4bc95213870ea1fe7c32ce50aacf3531af07954b660c4f51e1a2",
+          "bytes": 8108
+        },
+        {
+          "path": "references/catalogo/wshobson/tailwind-design-system/references/details.md",
+          "sha256": "06db0dc31dabeced9ea5ee27dfe2f98fd1783756a3930e6aeacf09ab4fc6562a",
+          "bytes": 10661
+        }
+      ]
+    },
+    "wshobson-ui": {
+      "repositorio": "https://github.com/wshobson/agents.git",
+      "commit": "c96b5f6552dba32e4492307493ee613581430715",
+      "data_commit": "2026-11-24T09:32:25-05:00",
+      "sincronizado_em": "2026-11-14",
+      "files": [
+        {
+          "path": "references/catalogo/wshobson-ui/LICENSE",
+          "sha256": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746",
+          "bytes": 1068
+        },
+        {
+          "path": "references/catalogo/wshobson-ui/responsive-design/SKILL.md",
+          "sha256": "c8bd56f8fc0f122c4ff392b02617f0e6bb4a353b2d0189235c6ee77cdcfe8690",
+          "bytes": 1989
+        },
+        {
+          "path": "references/catalogo/wshobson-ui/responsive-design/references/breakpoint-strategies.md",
+          "sha256": "d086c14641856aacdd38fd8aebf2988fb0055b7ed1b8773feb3104e69c7d1506",
+          "bytes": 10658
+        },
+        {
+          "path": "references/catalogo/wshobson-ui/responsive-design/references/container-queries.md",
+          "sha256": "67b1697186a531751ec2aa364506919b9ae44680744603613c511d5132eb5a24",
+          "bytes": 9913
+        },
+        {
+          "path": "references/catalogo/wshobson-ui/responsive-design/references/details.md",
+          "sha256": "6b8d84250249319719fc5d4a545628267edd16b8763c107536cf7341d37740b4",
+          "bytes": 10667
+        },
+        {
+          "path": "references/catalogo/wshobson-ui/responsive-design/references/fluid-layouts.md",
+          "sha256": "d67ad19e57b015101da5d4c4a9208015909f60b89db5b7922d0bf9ca17673860",
+          "bytes": 10731
+        }
+      ]
+    }
+  }
+}
