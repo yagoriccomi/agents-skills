@@ -30,7 +30,7 @@ $Hosts = $Hosts | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() 
 
 if (-not (Test-Path -LiteralPath $Master)) { throw "Master inacessivel: $Master" }
 
-# Copia local sem a pasta backup: e o que vai por scp.
+# Copia local sem a pasta backup: e o que vai, num .tar, por scp.
 $stage = Join-Path $env:TEMP $RemoteDir
 if (Test-Path $stage) {
     # Remove-Item falha em caminho com mais de 260 caracteres; o robocopy /MIR de uma pasta vazia nao.
@@ -56,6 +56,12 @@ foreach ($skill in Get-ChildItem -LiteralPath $stage -Directory) {
 }
 [IO.File]::WriteAllText((Join-Path $stage 'master-mtimes.json'), ($masterTimes | ConvertTo-Json))
 
+# Um arquivo so por scp: o scp -r falha no host quando o caminho passa de 260 caracteres; o tar nao.
+$tarball = Join-Path $env:TEMP "$RemoteDir.tar"
+$stageFiles = @(& cmd /c dir /s /b /a-d "\\?\$stage").Count
+& "$env:SystemRoot\System32\tar.exe" -cf $tarball -C $stage .
+if ($LASTEXITCODE -ne 0) { throw "tar falhou ($LASTEXITCODE)." }
+
 function Invoke-RemotePs([string]$Target, [string]$Body) {
     $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes('$ProgressPreference="SilentlyContinue"; ' + $Body))
     & ssh @SshOptions $Target "powershell -NoProfile -ExecutionPolicy Bypass -EncodedCommand $encoded" | Out-Host
@@ -65,11 +71,15 @@ function Invoke-RemotePs([string]$Target, [string]$Body) {
 $results = foreach ($target in $Hosts) {
     Write-Host "`n########## $target ##########" -ForegroundColor Cyan
 
-    if ((Invoke-RemotePs $target "if (Test-Path ~\$RemoteDir) { Remove-Item ~\$RemoteDir -Recurse -Force }") -ne 0) {
+    # Limpa a copia antiga pelo robocopy (o Remove-Item falha em caminho longo) e recria a pasta vazia.
+    $clean = "`$d = Join-Path `$env:USERPROFILE '$RemoteDir'; `$e = `$d + '-vazio'; `$null = New-Item -ItemType Directory -Force `$d, `$e; `$null = & robocopy `$e `$d /MIR /NJH /NJS /NDL /NFL /NP /R:1 /W:1; Remove-Item `$e -Force; exit 0"
+    if ((Invoke-RemotePs $target $clean) -ne 0) {
         [pscustomobject]@{ Host = $target; Resultado = 'FALHA: sem conexao SSH' }; continue
     }
-    & scp @SshOptions -r -q $stage "${target}:$RemoteDir"
+    & scp @SshOptions -q $tarball "${target}:$RemoteDir.tar"
     if ($LASTEXITCODE -ne 0) { [pscustomobject]@{ Host = $target; Resultado = 'FALHA: scp' }; continue }
+    $extract = "`$d = Join-Path `$env:USERPROFILE '$RemoteDir'; `$t = `$d + '.tar'; & `"`$env:SystemRoot\System32\tar.exe`" -xf `$t -C `$d; `$code = `$LASTEXITCODE; Remove-Item `$t -Force; `$n = @(& cmd /c dir /s /b /a-d `"\\?\`$d`").Count; if (`$code -ne 0 -or `$n -ne $stageFiles) { Write-Host `"tar: codigo `$code, `$n de $stageFiles arquivos`"; exit 1 }; exit 0"
+    if ((Invoke-RemotePs $target $extract) -ne 0) { [pscustomobject]@{ Host = $target; Resultado = 'FALHA: tar no host' }; continue }
 
     $syncScript = if ($KeepNewerOn -contains $target) { 'sync-keep-newer.ps1' } else { 'sync-skills.ps1' }
     $body = if ($Apply) { "& (Join-Path `$env:USERPROFILE '$RemoteDir\$syncScript')" }
