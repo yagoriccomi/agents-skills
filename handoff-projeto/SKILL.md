@@ -1,5 +1,5 @@
 ---
-name: handoff-mp
+name: handoff-projeto
 description: Handoff — compacta a conversa atual num documento de passagem de bastão em handoff/ do projeto, para outro agente continuar. Acionar quando o usuário pedir handoff ou passar o bastão, e quando a executar-projeto parar por limite de uso.
 argument-hint: "Para que a próxima sessão será usada?"
 ---
