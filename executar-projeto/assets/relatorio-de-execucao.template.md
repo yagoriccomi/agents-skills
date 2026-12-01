@@ -1,79 +1,71 @@
 # ENTREGA — <ID>
 
-> Salvar como `docs/planos/ENTREGA-<ID>.md`. É o fechamento da etapa 8.
-> No 🔁 modo Loop, este arquivo é a **prestação de contas** do que foi feito sem confirmação.
+> Salvar onde o projeto guarda seus relatórios (padrão: `docs/planos/ENTREGA-<ID>.md`).
+> Tarefa simples ou média: o mesmo conteúdo vai na mensagem final, sem arquivo.
+
+**Tarefa concluída em <X tempo>, com <Y tarefas>.**
 
 | Campo | Valor |
 |---|---|
 | **Tarefa** | `<PROJ-123>` / `<slug>` |
-| **Plano** | [`PLANO-<ID>.md`](PLANO-<ID>.md) |
-| **Modo** | 💬 Interativo / 🔁 Loop |
+| **Plano** | <spec e tickets no tracker, com link ou caminho / "execução direta"> |
+| **Alcance combinado** | <só o plano / até o PR / até a entrega> |
 | **Data** | `<AAAA-MM-DD>` |
-| **Branch / Commits** | `feature/<ID>-<slug>` — `<hash1>`, `<hash2>` |
-| **Status** | ✅ Entregue / ⚠️ Entregue com pendências / ⛔ Bloqueado |
+| **Branch e PR** | `<branch>` — <url do PR> |
+| **Status** | Entregue / Entregue com pendências / Bloqueado |
+| **Conclusão** | <NN> % da tarefa original |
 
----
-
-## 1. O que foi feito
+## 1. Resumo da entrega
 
 <2 a 4 linhas em linguagem de negócio: o que mudou na prática para quem usa o sistema.>
 
-## 2. Arquivos alterados
+## 2. Tarefas
 
-| Arquivo | Mudança |
-|---|---|
-| `caminho/arquivo.ext` | <criado / alterado: o que mudou> |
+| # | Tarefa ou ticket | Quem fez (nível) | Commits | Estado |
+|---|---|---|---|---|
+| 1 | <título> | <coordenador / leve / medio / alto> | `<hash>` | <concluída / pendente> |
 
-## 3. Como validar
+## 3. Validações executadas (Modelo V)
 
-<Passo a passo que qualquer pessoa consegue seguir para conferir o resultado.>
+| Camada | O que foi provado | Comando | Resultado real |
+|---|---|---|---|
+| Unitário | <cenários do passo 3> | `<comando>` | <N passaram, M falharam; saida=0> |
+| Integração | <contratos do passo 2> | `<comando ou "validado à mão: como">` | <resultado> |
+| Sistema | <critérios de aceite do passo 1> | `<comando>` | <resultado> |
+| Linter, tipos e build | Ausência de regressão | `<comandos>` | <resultado> |
+
+> Registre o resultado **real**, com o código de saída. O que falhou ou foi pulado é dito aqui.
+
+## 4. Provado e não provado
+
+- **Provado por execução:** <lista>
+- **Não testado neste ambiente:** <o que ficou de fora e por quê; "nada" se for o caso>
+
+## 5. Pendências e limitações
+
+- <o que ficou de fora e por quê; cite a chave do card novo, se foi aberto>
+- <achado fora do escopo, visto de passagem>
+
+## 6. Decisões e premissas
+
+| # | Decisão ou premissa | Origem | Como mudar se estiver errada |
+|---|---|---|---|
+| 1 | <o que foi decidido> | <`answers/<arquivo>` linha N / premissa do coordenador> | <o que precisaria ser alterado> |
+
+> Premissa assumida sem resposta do usuário fica **sempre em destaque**: é aqui que ele descobre o que foi decidido sem ele.
+
+## 7. Como validar
 
 1. <abrir tal tela / rodar tal comando>
 2. <fazer tal ação>
 3. <o que deve acontecer>
 
-**Comandos:**
+## 8. Próximo passo
 
-```bash
-<comando de build>
-<comando de teste>
-<comando para subir a aplicação>
-```
-
-## 4. Verificações executadas
-
-- [ ] Build — <resultado real>
-- [ ] Testes — <quantos passaram / falharam>
-- [ ] Aplicação subiu e o comportamento foi conferido — <o que eu vi>
-- [ ] Critérios de aceite do card — <todos / quais faltaram>
-
-> Registre o resultado **real**. Se algo falhou ou foi pulado, diga aqui — não maquie.
-
-## 5. ⚠️ Premissas assumidas (revisar)
-
-> Copie da seção 3 do plano. **Sempre em destaque** — é aqui que o usuário descobre
-> o que eu decidi sozinho.
-
-| # | Premissa | Por quê | Como mudar se estiver errada |
-|---|---|---|---|
-| P1 | <o que assumi> | `` <justificativa> | <o que precisaria ser alterado> |
-
-## 6. Decisão visual
-
-- **Mockup:** sim / não — <porquê>
-- **`design-de-interface-projeto`:** acionada / não aplicável — <o que ela definiu>
-
-## 7. Pendências e fora de escopo
-
-- <o que ficou de fora e por quê — cite a chave do card novo, se foi aberto>
-- <dívida técnica que eu vi de passagem mas não era desta tarefa>
-
-## 8. Próximo passo natural
-
-<A próxima skill da suíte ou a próxima ação: `testes-projeto`, `revisar-projeto`,
-`rodar-projeto`, abrir PR, mover o card, etc.>
+Aprovar o merge do PR, ou testar no app antes (`rodar-projeto` sobe o ambiente).
 
 ## 9. Rastreabilidade
 
-- **Jira:** <comentário postado / transição feita / texto pronto para copiar>
+- **Tracker:** <comentário postado / transição feita / texto pronto para copiar>
+- **Dúvidas e respostas:** <arquivos de `questions/` e `answers/` desta tarefa>
 - **Arquivo de regras do projeto:** <atualizado com X / nada novo>
