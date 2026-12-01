@@ -1,4 +1,4 @@
 interface:
   display_name: "Orientar o trabalho do projeto"
-  short_description: "Orientar o trabalho do projeto — guia prático"
-  default_prompt: "Use $gerenciar-projeto para identificar a próxima etapa e a skill adequada para este projeto."
+  short_description: "Avaliar, planejar e encaminhar tarefas do projeto"
+  default_prompt: "Use $gerenciar-projeto para avaliar esta tarefa, planejar se preciso e encaminhar para a execução."
