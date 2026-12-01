@@ -46,6 +46,9 @@
 .PARAMETER SkipValidation
     Nao roda o validar-skills.ps1 antes do sync.
 
+.PARAMETER SkipMatt
+    Nao roda o atualizar-matt-skills.ps1 (plugin, copia e traducao das skills do Matt Pocock).
+
 .PARAMETER WhatIf
     Simula: nao copia e nao apaga; so mostra o que faria.
 #>
@@ -55,6 +58,7 @@ param(
     [switch]$ForceDesktopCopy,
     [switch]$ForceCodex,
     [switch]$SkipValidation,
+    [switch]$SkipMatt,
     [switch]$WhatIf
 )
 
@@ -253,6 +257,18 @@ try {
         $stamp = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss')
         $json = [pscustomobject]@{ updated = $stamp; skills = $masterSkills } | ConvertTo-Json
         [IO.File]::WriteAllText($ManifestPath, $json, (New-Object System.Text.UTF8Encoding($false)))
+    }
+
+    # Skills do Matt Pocock: nao moram na Master. Plugin (Claude Code, Codex), copia
+    # (Antigravity, OpenClaude) e traducao das descriptions ficam em atualizar-matt-skills.ps1.
+    $MattPath = Join-Path $Master 'atualizar-matt-skills.ps1'
+    if ($SkipMatt) { Write-Warn 'Skills do Matt Pocock puladas (-SkipMatt).' }
+    elseif (-not (Test-Path -LiteralPath $MattPath)) { Write-Warn 'atualizar-matt-skills.ps1 ausente: skills do Matt nao conferidas.' }
+    else {
+        $mattArgs = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $MattPath)
+        if ($WhatIf) { $mattArgs += '-WhatIf' }
+        & powershell @mattArgs
+        if ($LASTEXITCODE -ne 0) { Write-Warn 'atualizar-matt-skills.ps1 terminou com falha; veja as linhas acima.' }
     }
 
     # ------------------------- presence check --------------------------------
