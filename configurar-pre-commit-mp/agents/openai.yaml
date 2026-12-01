@@ -1,4 +1,0 @@
-interface:
-  display_name: "Configurar pre-commit"
-  short_description: "Configurar pre-commit — guia prático"
-  default_prompt: "Use $configurar-pre-commit-mp para configurar verificações antes dos commits."

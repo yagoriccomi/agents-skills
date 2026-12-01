@@ -1,4 +1,0 @@
-interface:
-  display_name: "Gerar exercícios"
-  short_description: "Gerar exercícios — guia prático"
-  default_prompt: "Use $gerar-exercicios-mp para criar a estrutura dos exercícios desta seção do curso."

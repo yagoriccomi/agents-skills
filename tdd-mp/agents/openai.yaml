@@ -1,4 +1,0 @@
-interface:
-  display_name: "Desenvolver com TDD"
-  short_description: "Desenvolver com TDD — guia prático"
-  default_prompt: "Use $tdd-mp para implementar o comportamento abaixo pelo ciclo teste, código e refatoração."

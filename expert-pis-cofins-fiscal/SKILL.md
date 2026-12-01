@@ -64,8 +64,8 @@ Se a pasta não existir nesta máquina, avise o usuário e peça o caminho antes
 
 1. **Hierarquia de teste em cascata** (concentrado → alíquota zero → tributação normal). Nunca pular do passo 1 direto pro 3 sem testar o 2.
 2. **Citação literal obrigatória** antes de fechar uma classificação como ALTA confiança.
-3. **Anti-padrão "pesquisa override"** — a pesquisa (`pesquisar-mp`) complementa, não substitui o conhecimento técnico. Se pesquisa contradiz conclusão técnica anterior baseada em lei conhecida, parar e investigar a divergência.
-4. **Calibração honesta de confiança** (ALTA/MEDIA/BAIXA) com gating de entrega — MEDIA exige pesquisa com `pesquisar-mp`, BAIXA exige validação humana antes de fechar.
+3. **Anti-padrão "pesquisa override"** — a pesquisa (`research` (plugin mattpocock-skills)) complementa, não substitui o conhecimento técnico. Se pesquisa contradiz conclusão técnica anterior baseada em lei conhecida, parar e investigar a divergência.
+4. **Calibração honesta de confiança** (ALTA/MEDIA/BAIXA) com gating de entrega — MEDIA exige pesquisa com `research` (plugin mattpocock-skills), BAIXA exige validação humana antes de fechar.
 5. **Auto-revisão por contra-exemplo** antes de comunicar — "qual é o ataque a essa conclusão?".
 
 Quando invocar `analista-pis-cofins-fiscal` internamente, garantir que ele também carregou este arquivo. Novos erros corrigidos pelo Diego devem ser ACRESCENTADOS a este arquivo, não substituídos.

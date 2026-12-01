@@ -1,4 +1,0 @@
-interface:
-  display_name: "Proteções do Git"
-  short_description: "Proteções do Git — guia prático"
-  default_prompt: "Use $guardrails-git-mp para configurar bloqueios de comandos Git neste projeto."

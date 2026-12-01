@@ -1,6 +1,0 @@
-interface:
-  display_name: "Mapear um trabalho grande"
-  short_description: "Mapear um trabalho grande — guia prático"
-  default_prompt: "Use $mapear-caminho-mp para mapear as decisões necessárias para alcançar o objetivo abaixo."
-policy:
-  allow_implicit_invocation: false

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Revisar código e especificação"
-  short_description: "Revisar código e especificação — guia prático"
-  default_prompt: "Use $revisar-codigo-mp para revisar estas mudanças contra os padrões e a especificação."

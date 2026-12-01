@@ -1,6 +1,0 @@
-interface:
-  display_name: "Organizar a sequência do texto"
-  short_description: "Organizar a sequência do texto — guia prático"
-  default_prompt: "Use $escrita-beats-mp para organizar estes fragmentos em uma sequência de ideias."
-policy:
-  allow_implicit_invocation: false

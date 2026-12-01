@@ -1,4 +1,0 @@
-interface:
-  display_name: "Resolver conflitos Git"
-  short_description: "Resolver conflitos Git — guia prático"
-  default_prompt: "Use $resolver-conflitos-merge-mp para resolver os conflitos do merge ou rebase em andamento."

@@ -54,7 +54,7 @@ Recebe uma planilha do MA Tecnologia (tabela dinâmica com NCM, Descrição, Val
 
 ### Disciplinas de qualidade (interno da skill)
 
-8. **REGRAS_QUALIDADE_INVIOLAVEIS.md** — 5 regras de método estabelecidas após erros materiais corrigidos pelo Diego em diagnósticos reais. Contém: (1) Hierarquia de teste em cascata (concentrado → alíquota zero → normal); (2) Citação literal obrigatória antes de fechar; (3) Anti-padrão "pesquisa override" — `pesquisar-mp` complementa, não substitui; (4) Calibração honesta de confiança (ALTA/MEDIA/BAIXA) com gating de entrega; (5) Auto-revisão por contra-exemplo antes de comunicar.
+8. **REGRAS_QUALIDADE_INVIOLAVEIS.md** — 5 regras de método estabelecidas após erros materiais corrigidos pelo Diego em diagnósticos reais. Contém: (1) Hierarquia de teste em cascata (concentrado → alíquota zero → normal); (2) Citação literal obrigatória antes de fechar; (3) Anti-padrão "pesquisa override" — `research` (plugin mattpocock-skills) complementa, não substitui; (4) Calibração honesta de confiança (ALTA/MEDIA/BAIXA) com gating de entrega; (5) Auto-revisão por contra-exemplo antes de comunicar.
    - Caminho: `references/REGRAS_QUALIDADE_INVIOLAVEIS.md` (nesta skill)
    - **OBRIGATÓRIO aplicar em TODA classificação.** Se for ignorar alguma regra em um item específico, declarar explicitamente o motivo na justificativa. Novos erros corrigidos pelo Diego devem ser ACRESCENTADOS a este arquivo, não substituídos — a memória cresce com a experiência.
 

@@ -1,6 +1,0 @@
-interface:
-  display_name: "Configurar a suíte MP"
-  short_description: "Configurar a suíte MP — guia prático"
-  default_prompt: "Use $configurar-skills-matt-pocock-mp para configurar o tracker e os documentos de domínio deste repositório."
-policy:
-  allow_implicit_invocation: false

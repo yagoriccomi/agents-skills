@@ -1,4 +1,0 @@
-interface:
-  display_name: "Sabatina de uma ideia"
-  short_description: "Sabatina de uma ideia — guia prático"
-  default_prompt: "Use $sabatina-mp para testar as premissas e as decisões da ideia abaixo."

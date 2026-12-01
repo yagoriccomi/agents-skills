@@ -1,4 +1,0 @@
-interface:
-  display_name: "Prototipar uma ideia"
-  short_description: "Prototipar uma ideia — guia prático"
-  default_prompt: "Use $prototipar-mp para criar um protótipo para responder à pergunta de design abaixo."

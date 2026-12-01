@@ -1,6 +1,0 @@
-interface:
-  display_name: "Aprender com exercícios"
-  short_description: "Aprender com exercícios — guia prático"
-  default_prompt: "Use $ensinar-mp para me ensinar o assunto abaixo com prática progressiva."
-policy:
-  allow_implicit_invocation: false

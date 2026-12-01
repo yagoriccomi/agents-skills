@@ -1,6 +1,0 @@
-interface:
-  display_name: "Implementar um ticket"
-  short_description: "Implementar um ticket — guia prático"
-  default_prompt: "Use $implementar-mp para implementar o ticket abaixo com verificação e revisão."
-policy:
-  allow_implicit_invocation: false
