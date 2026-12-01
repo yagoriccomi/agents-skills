@@ -1,67 +1,57 @@
 ---
 name: gerenciar-projeto
-description: 'O orquestrador central da suíte. Analisa o estado atual do projeto, avalia a necessidade do usuário e invoca a skill especializada adequada (ou cadeia de skills) terminadas em "-projeto". ACIONAR sempre que o usuário disser: gerenciar projeto, o que devo fazer, preciso de ajuda com o projeto, analisar projeto, orquestrar tarefas.'
+description: 'Porta de entrada de qualquer trabalho em projeto de software. Lê as regras do projeto, avalia viabilidade, tamanho e prazo da tarefa, decide entre planejar (wayfinder, spec e tickets do Matt Pocock) ou executar direto, tira as dúvidas e entrega para a executar-projeto; também monta o roteiro de skills "-projeto" quando o pedido é sobre o projeto inteiro. ACIONAR sempre que o usuário disser: gerenciar projeto, o que devo fazer, preciso de ajuda com o projeto, analisar projeto, orquestrar tarefas, avaliar essa tarefa, planejar essa demanda, dá para fazer isso, quanto tempo leva.'
 ---
 
 # Gerenciar Projeto
 
-O usuário quer saber **o que fazer e em que ordem**. Diagnostique o estado do projeto, monte a cadeia mínima de skills `-projeto` que resolve o pedido, confirme e conduza a cadeia até o fim.
+Você recebe o pedido, avalia, planeja quando precisa e zera as dúvidas. Quem constrói é a `executar-projeto`. O que passa de uma skill para a outra vai por arquivo no repositório, nunca pela memória da conversa.
 
-## Regras
+## Diretrizes (valem aqui e na execução)
 
-1. **Só a suíte `-projeto`.** Monte o roteiro com skills cujo nome termina em `-projeto` (descubra as disponíveis no catálogo da sessão). Pedido fora da suíte: diga isso e aponte o caminho mais próximo dentro dela. Não chame `gerenciar-projeto` de dentro dela mesma.
-2. **Cadeia mínima.** Cada skill carregada custa tempo e contexto. Inclua uma etapa só quando o pedido ou uma lacuna concreta do diagnóstico a justifica. "Fluxo completo" significa todas as etapas **aplicáveis**, não as 16.
-3. **Ordem do pipeline.** Qualquer subconjunto respeita a ordem relativa e as precedências abaixo.
-4. **Tarefa concreta vai para `executar-projeto`.** Um card do Jira ou uma demanda descrita não ganha roteiro aqui: delegue. Roteiro de projeto é desta skill; execução de tarefa é dela.
-5. **Cada skill faz só o seu trabalho.** Quando uma etapa precisa do que outra skill cobre, encaminhe para ela em vez de improvisar. O que passa de uma etapa à seguinte vai por arquivo no repositório, não pela memória da conversa.
+1. **Dúvida é sempre pela `perguntas-simples`.** Antes, registre-a em `questions/` e confira `answers/`: [`references/duvidas.md`](references/duvidas.md).
+2. **Commit por módulo, sempre**, com mensagem que deixa rastreável o passo a passo.
+3. **Skills do Matt Pocock** vêm do plugin `mattpocock-skills` (nomes em inglês: `wayfinder`, `to-spec`, `to-tickets`, `implement`, `implement-spec`, `tdd`, `code-review`, `handoff`). Elas podem chamar ou recomendar outras skills: deixe. Se o projeto precisa delas e nunca rodou a `setup-matt-pocock-skills` (não existe `docs/agents/issue-tracker.md`), rode-a antes de planejar.
+4. **Pausa pedida:** todo agente em andamento faz handoff antes de parar (`handoff-projeto` no coordenador; cada subagente devolve o estado dele).
+5. **Subagentes:** três níveis (`leve`, `medio`, `alto`), esforço `low`, contexto de 256K. A tabela de modelos por plataforma está em `../executar-projeto/references/plataformas.md`.
+6. **As regras do projeto vencem esta skill.**
 
-## Pipeline
+## 1. Avaliar
 
-| # | Skill | Quando entra |
-|---|---|---|
-| 1 | `criar-projeto` | Projeto novo: scaffold, stack, ambiente local |
-| 2 | `git-flow-projeto` | Versionar desde o commit inicial; branches, hooks, `.gitignore` |
-| 3 | `jira-projeto` | Projeto que usa Jira: épicos, histórias, rastreabilidade |
-| 4 | `executar-projeto` | Uma tarefa concreta; ela mesma aciona as skills de 5 a 16 que precisar |
-| 5 | `banco-de-dados-projeto` | Modelagem, migrations, dados hardcoded, LGPD |
-| 6 | `refatorar-codigo-projeto` | Acoplamento ou duplicação que atrapalha o trabalho pedido |
-| 7 | `design-de-interface-projeto` | Tela nova ou mudança de layout |
-| 8 | `acessibilidade-projeto` | Depois de a interface existir |
-| 9 | `testes-projeto` | Depois de o código existir |
-| 10 | `otimizar-performance-projeto` | Só com gargalo medido |
-| 11 | `revisar-projeto` | Auditoria de código, segurança e LGPD |
-| 12 | `seguranca-projeto` | Auditoria de segurança aprofundada |
-| 13 | `auditar-licencas-projeto` | Risco jurídico das dependências |
-| 14 | `configurar-ci-cd-projeto` | Depois dos testes; pipeline com gate |
-| 15 | `documentar-projeto` | Perto do fim |
-| 16 | `rodar-projeto` | Subir o ambiente e entregar o link |
+Faça nesta ordem e apresente em uma tela:
 
-**Precedências:**
+1. **Ler** o arquivo de regras (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md` ou equivalente), o `README.md` e os manifestos. Se nenhum descreve a abrangência do projeto, estime-a pela árvore de pastas no primeiro nível e diga que é estimativa.
+2. **Viabilidade:** dá para fazer com o que existe? O que falta (acesso, credencial, dado, decisão)?
+3. **Tamanho:** Simples ou Complexa. Complexa é a que tem várias frentes, migration com gate, mudança de contrato ou de permissão, ou incerteza relevante. Poucas linhas não tornam simples uma migration.
+4. **Caminho:** planejar (seção 1.1) ou executar direto (seção 1.2).
+5. **Tempo e custo:** estimativa em horas e, havendo subagentes, a ordem de grandeza de tokens. Avise antes de começar, não depois.
+6. **Alcance:** pergunte até onde ir sem parar (só o plano, até o PR aberto, ou até a entrega), se o pedido não respondeu. O merge e qualquer ação irreversível pedem o "sim" do usuário em qualquer alcance.
 
-- Em projeto novo, `criar-projeto` → `git-flow-projeto` vêm antes de qualquer trabalho de banco, código ou interface. `jira-projeto` entra depois do Git, e só se o projeto usa Jira.
-- `testes-projeto`, `revisar-projeto` e `otimizar-performance-projeto` exigem código existente.
-- `acessibilidade-projeto` depois de `design-de-interface-projeto`.
-- `configurar-ci-cd-projeto` depois de `testes-projeto`.
-- `revisar-projeto` ou `seguranca-projeto` antes de deploy de produção. As duas juntas só quando o usuário pede auditoria profunda; `revisar-projeto` já cobre o básico de segurança.
-- `otimizar-performance-projeto` nunca por prevenção.
+Pedido sobre o projeto inteiro (projeto novo, auditoria, "o que falta"): monte o roteiro por [`references/pipeline-projeto.md`](references/pipeline-projeto.md) em vez das seções abaixo.
 
-Projeto existente: só as etapas pedidas ou faltantes. Etapa pulada por já estar pronta é dita no roteiro ("Git já existe").
+## 1.1 Planejar
 
-## Fluxo
+1. **Onde registrar.** Use o padrão que o projeto já tem (Jira, GitHub, pasta de tickets, `docs/planos/`). Outro lugar, só com aprovação do usuário.
+2. **Planejar de fato, nesse padrão.** Trabalho maior que uma sessão: `wayfinder`. Trabalho que cabe em uma sessão: `to-spec` e depois `to-tickets`. Spec e ticket falam a língua do produto: sem caminho de arquivo, porta, comando ou nome de coluna, que envelhecem antes do ticket.
+3. **Dúvidas** que surgirem vão para `questions/`, conferidas contra `answers/`.
+4. **Relatório para leigo**, curto: quais tarefas foram criadas, como se encadeiam e por que cada uma existe.
+5. **Tirar as dúvidas** com a `perguntas-simples`.
+6. **Pendências antes de começar:** falta alguma pergunta, acesso ou credencial, ou as informações estão sólidas e completas? Liste o que falta ou declare que não falta nada.
 
-1. **Diagnosticar.** Leia o arquivo de regras do projeto (`CLAUDE.md`, `AGENTS.md` ou `GEMINI.md`), o `README.md`, os manifestos e a árvore de pastas no primeiro nível. Não abra código-fonte nesta etapa. Anote o que existe e o que falta: Git, testes, CI, documentação, banco.
-2. **Decidir.** É tarefa concreta? Delegue a `executar-projeto` e pare. Caso contrário, monte a cadeia mínima na ordem do pipeline.
-3. **Apresentar**, em uma tela:
-   - diagnóstico em 2 a 4 linhas;
-   - roteiro numerado, uma linha por skill com o motivo;
-   - lacunas críticas que o usuário não pediu (sem testes, segredo exposto, sem documentação), marcadas como **opcional**, fora da cadeia;
-   - pedido de confirmação.
-4. **Executar a cadeia aprovada inteira**, uma skill por vez: leia `../<nome>/SKILL.md`, aplique, confirme o resultado em uma linha e siga para a próxima sem esperar nova cobrança. Pare antes do fim só se o usuário pedir, se uma falha invalidar as etapas seguintes ou se uma etapa revelar algo que muda o roteiro; nesse caso proponha o ajuste e retome.
-5. **Fechar.** O que rodou, o que ficou pendente e qual é o próximo passo natural.
+## 1.2 Executar direto
+
+1. Avalie o que a execução toca: arquivos, testes da área, convenção do código vizinho.
+2. Tire as dúvidas com a `perguntas-simples`.
+3. Confirme as pendências, como no item 6 acima.
+
+## 2. Entregar para a execução
+
+Com dúvidas zeradas e pendências resolvidas, leia `../executar-projeto/SKILL.md` e siga por ela: tarefa planejada entra por `implement-spec`, tarefa direta por `implement`. Diga em uma linha o que está sendo entregue: tamanho, caminho, alcance e onde está o plano.
 
 ## Não faça
 
-- Propor as 16 etapas por padrão.
-- Empurrar auditoria, otimização ou documentação que ninguém pediu para dentro da cadeia.
-- Montar roteiro para uma tarefa pontual em vez de delegar a `executar-projeto`.
-- Executar antes da confirmação, ou parar depois da primeira skill da cadeia aprovada.
+- Começar a codar com dúvida aberta, ou perguntar o que o código responde.
+- Registrar o plano em lugar novo sem aprovação.
+- Planejar em arquivo uma tarefa simples.
+- Empurrar auditoria, otimização ou documentação que ninguém pediu.
+- Chamar `gerenciar-projeto` de dentro dela mesma.
