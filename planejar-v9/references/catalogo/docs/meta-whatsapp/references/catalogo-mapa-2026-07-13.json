@@ -1,0 +1,382 @@
+{
+  "success": true,
+  "data": {
+    "links": [
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/on-premises/sunset",
+        "title": "On-Premises API Sunset",
+        "description": "On-Premises API sunset announcement and timeline"
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/guides/commerce-guides/share-products-with-customers",
+        "title": "Share Products With Customers"
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/on-premises/payments-api/upi",
+        "title": "Payments API UPI - Documentation - Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/api/messages/message-templates/interactive-message-templates",
+        "title": "Interactive Message Templates"
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/api/messages/address-messages",
+        "title": "Address Messages",
+        "description": "How to send address messages to your customers"
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/guides/interactive-messages",
+        "title": "Interactive Messages"
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/changelog/archive",
+        "title": "On-Premises API Archive - WhatsApp Business Platform"
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/cloud-vs-onprem",
+        "title": "Cloud vs On-Prem - WhatsApp Business Platform",
+        "description": "Cloud API is the preferred solution, as it significantly simplifies the operational and infrastructure requirements to integrate with the WhatsApp Business ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/on-premises/sunset?locale=zh_CN",
+        "title": "本地API 弃用",
+        "description": "本地API 客户端的最终支持版本已于2025 年10 月23 日到期。本地API 不再用于向WhatsApp 用户发送消息。请改用WhatsApp Business 开放平台上的云端API。"
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/on-premises/sunset?locale=es_LA",
+        "title": "Fin de la API local",
+        "description": "La API local ya no se puede usar para enviar mensajes a usuarios de WhatsApp."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/on-premises/sunset?locale=zh_TW",
+        "title": "內部部署API 停用",
+        "description": "內部部署API 用戶端的最終支援版本已於2025 年10 月23 日過期。目前已無法再使用內部部署API 傳送訊息給WhatsApp 用戶，請改為在WhatsApp Business 平台使用雲端API。"
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/on-premises/sunset?locale=vi_VN",
+        "title": "Ngừng cung cấp API Tại chỗ - Meta for Developers - Facebook",
+        "description": "Phiên bản cuối cùng được hỗ trợ của ứng dụng API Tại chỗ đã hết hạn vào ngày 23/10/2025. Không thể dùng API Tại chỗ để gửi tin nhắn cho người dùng WhatsApp nữa."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/on-premises/sunset?locale=pt_BR",
+        "title": "Descontinuação da API Local - Meta for Developers - Facebook",
+        "description": "a API de Nuvem teve uma grande adoção e apresentou melhor desempenho que a API Local. Melhor custo-benefício: custos reduzidos de configuração, hospedagem e ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/on-premises/sunset?locale=es_ES",
+        "title": "Desaparición de la API local - Meta for Developers - Facebook",
+        "description": "Más fiable: la API de nube mantiene un tiempo de actividad del 99,9 % y una latencia p99 inferior a 5 segundos de forma constante. Consulta nuestra página de ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/on-premises/sunset?locale=zh_HK",
+        "title": "內部部署API 停用事宜",
+        "description": "為什麼選擇雲端API？ · 具成本效益：減少設定、代管及維護的成本。 · 擴充性更強：雲端API 是我們輸送量最快的平台，每秒可傳送多達1,000 個訊息，是內部部署API 的4 倍。"
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/on-premises/sunset?locale=id_ID",
+        "title": "Penghentian On-Premises API - Meta for Developers - Facebook",
+        "description": "Fitur khusus cloud: Cloud API menawarkan lebih banyak fungsionalitas dibandingkan On-Premises API, dengan fungsionalitas yang baru dirilis dan fungsionalitas ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/on-premises/sunset?locale=ja_JP",
+        "title": "オンプレミスAPIの廃止 - Meta for Developers - Facebook",
+        "description": "拡張性が高い: クラウドAPIは、プラットフォーム全体の中で最も高速で、最大で毎秒1,000件ものメッセージを処理できます(オンプレミスAPIの4倍のレベル)。"
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/solution-providers/app-review/sample-submission",
+        "title": "Sample Submission - WhatsApp Business Platform",
+        "description": "For the video walkthrough, upload a short video screencast recording that shows clear evidence of how your business application interface uses the ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/solution-providers/app-review/sample-submission?locale=es_ES",
+        "title": "Envío de ejemplo - Plataforma de WhatsApp Business",
+        "description": "Enviar y recibir mensajes. · Administrar cuentas empresariales, números de teléfono y plantillas de mensajes. · Asignar usuarios a la cuenta empresarial."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/solution-providers/app-review/sample-submission?locale=zh_CN",
+        "title": "提交示例- WhatsApp Business 开放平台 - Meta for Developers",
+        "description": "Sample Submission · Send and receive messages. · Manage business accounts, phone numbers, and message templates. · Assign users to the business account."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/flows/guides/versioning",
+        "title": "Versioning - Meta for Developers",
+        "description": "Build with Meta. AIMeta Horizon Social technologiesWearables ; News. Meta for DevelopersBlogSuccess stories ; Support. Developer ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/solution-providers/app-review/sample-submission?locale=zh_TW",
+        "title": "提交範例- WhatsApp Business 平台 - Meta for Developers",
+        "description": "Assign users to the business account. Give access to your credit line. To do that, your app needs ALL of the following permissions: whatsapp_business_messaging ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/solution-providers/app-review/sample-submission/?locale=pt_BR",
+        "title": "Exemplo de envio - Plataforma do WhatsApp Business",
+        "description": "Exemplo de envio · Enviar e receber mensagens · Gerenciar contas comerciais, números de telefone e modelos de mensagem · Atribuir usuários à conta comercial."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/business-management-api/guides/templates-stub/?locale=ar_AR",
+        "title": "‏WhatsApp Business Management API - Templates Stub - واجهة API ...",
+        "description": "‏بدء الاستخدام‏ · ‏‎Access tokens‎‏ · ‏‎Permissions‎‏ · ‏إعداد أحداث Webhooks‏ · ‏‎Guides‎‏ · ‏التحليلات‏ · ‏‎Templates‎‏ · ‏استرداد أرقام الهواتف‏ · ‏رموز QR‏ · ‏ ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/cloud-api/guides/migrating-from-cloud-to-onprem?locale=zh_TW",
+        "title": "從雲端移轉至內部部署- WhatsApp 雲端API",
+        "description": "本文件說明如何將商家電話號碼從雲端API 移轉至內部部署API。若要從內部部署API 移轉至雲端API，請參閱從內部部署API 移轉至雲端API。 請注意，將商家電話號碼從一個API ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/cloud-api/guides/migrating-from-cloud-to-onprem?locale=pt_BR",
+        "title": "Migrar da API de Nuvem para a API Local - Meta for Developers",
+        "description": "Como migrar da API de Nuvem para a API Local. On-Premises API was officially sunset on October 23, 2025 and is no longer available. Please use Cloud API instead ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/cloud-api/guides/migrating-from-cloud-to-onprem?locale=zh_HK",
+        "title": "從雲端轉移至內部部署- WhatsApp 雲端API",
+        "description": "從雲端API 轉移至內部部署API. On-Premises API was officially sunset on October 23, 2025 and is no longer available. Please use Cloud API instead."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/cloud-api/guides/migrating-from-cloud-to-onprem?locale=zh_CN",
+        "title": "从云端迁移到本地- WhatsApp 云端API - Meta for Developers",
+        "description": "本文档介绍了如何将WhatsApp Business 电话号码从云端API 迁移到本地API。如要从本地API 迁移到云端API，请参阅从本地API 迁移到云端API。"
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/cloud-api/guides/migrating-from-cloud-to-onprem?locale=es_LA",
+        "title": "Migrar de la API de la nube a la API de instalaciones locales",
+        "description": "Cómo migrar un número de teléfono de empresa de la API de la nube a la API de instalaciones locales."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/business-management-api/guides",
+        "title": "Guides - WhatsApp Business Management API",
+        "description": "Guides. Get Account Metrics. Learn to use the API to monitor your WhatsApp Business Account's metrics. Create, Retrieve, and Delete Message Templates."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/cloud-api/guides/migrating-from-cloud-to-onprem?locale=vi_VN",
+        "title": "Chuyển từ API Đám mây sang API Tại chỗ - Meta for Developers",
+        "description": "API Tại chỗ xác định tin nhắn nhấn để nói (PTT) trong webhook bằng cách đặt messages.type thành voice , nhưng API Đám mây xác định tin nhắn PTT bằng cách đặt ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/cloud-api/guides/migrating-from-cloud-to-onprem?locale=ru_RU",
+        "title": "Перенос с облачного API на локальный - WhatsApp Cloud API",
+        "description": "On-Premises API was officially sunset on October 23, 2025 and is no longer available. Please use Cloud API instead. В этом документе рассказывается, ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/cloud-api/guides/migrating-from-cloud-to-onprem?locale=es_ES",
+        "title": "Migrar de la API de nube a la API local - Meta for Developers",
+        "description": "Cómo migrar un número de teléfono de empresa de la API de nube a la API local."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/changelog/archive?locale=pt_BR",
+        "title": "Arquivo da API Local - Plataforma do WhatsApp Business",
+        "description": "WA_SSL_CA_PATH fornece o caminho que pode ser usado para verificar o certificado do Webapp usado pelas empresas. Isso é útil quando as empresas têm um ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/guides/interactive-messages?locale=ar_AR",
+        "title": "إرسال الرسائل التفاعلية - Meta for Developers",
+        "description": "إرسال الرسائل التفاعلية. يتناول هذا الدليل كيفية إرسال كل خيار من خيارات الرسائل التفاعلية. توفر الرسائل التفاعلية طريقة أسهل للمستخدمين للعثور على ما ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/guides/interactive-messages?locale=ko_KR",
+        "title": "인터랙티브 메시지 보내기 - Meta for Developers",
+        "description": "인터랙티브 메시지 보내기. 이 가이드에서는 각 인터랙티브 메시지 옵션을 보내는 방법을 설명합니다. 인터랙티브 메시지를 이용하면 사용자가 비즈니스에서 원하는 ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/guides/interactive-messages?locale=de_DE",
+        "title": "Interaktive Nachrichten senden - Meta for Developers",
+        "description": "Dank interaktiver Nachrichten können deine Benutzer*innen auf WhatsApp leichter finden, was sie von deinem Unternehmen benötigen. Bei Tests erreichten Chatbots, ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/changelog/archive/?locale=zh_CN",
+        "title": "On-Premises API 归档- WhatsApp Business 开放平台",
+        "description": "确保你的代码避免依赖 contacts 节点中返回的 status 和 wa_id 。此外，在 v2.39.1 或更高版本中，无需调用 contacts 节点，即可成功发送消息."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/guides/interactive-messages?locale=zh_HK",
+        "title": "傳送互動式訊息 - Meta for Developers",
+        "description": "傳送互動式訊息. 本指南會指導您如何傳送每一種互動式訊息選項。透過互動式訊息，用戶可在WhatsApp 上更輕鬆地從您的商家尋找和選擇所需內容。測試期間，與靠文字溝通的 ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/guides/interactive-messages?locale=ja_JP",
+        "title": "インタラクティブメッセージ - Meta for Developers - Facebook",
+        "description": "インタラクティブメッセージを使うと、ユーザーは、WhatsApp上でビジネスに対して要求したいことを簡単に見つけ、選択することができます。テストでは、インタラクティブ ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/guides/interactive-messages?locale=fr_FR",
+        "title": "Messages interactifs - Meta for Developers - Facebook",
+        "description": "Envoi de messages interactifs. Ce guide vous apprend à envoyer chaque type de message interactif. Les messages interactifs offrent aux utilisateur·ices un ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/multi-partner-solutions?locale=ru_RU",
+        "title": "Совместные партнерские решения - Meta for Developers",
+        "description": "Этот документ перемещен в новое место. На ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/guides/interactive-messages?locale=ru_RU",
+        "title": "Отправка интерактивных сообщений - Meta for Developers",
+        "description": "Это руководство содержит информацию об отправке интерактивных сообщений каждого типа. Интерактивные сообщения упрощают пользователям поиск и выбор необходимых ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/flows/guides/versioning?locale=ko_KR",
+        "title": "Versioning - Meta for Developers - Facebook",
+        "description": "First revision to publish."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/guides/interactive-messages?locale=zh_CN",
+        "title": "发送互动式消息 - Meta for Developers",
+        "description": "发送互动式消息. 本指南介绍如何发送每种类型的互动式消息。通过互动式消息，用户可以更轻松地在WhatsApp 上找到和选择他们想要从您的商家获得的内容。"
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/guides/interactive-messages?locale=zh_TW",
+        "title": "傳送互動式訊息 - Meta for Developers",
+        "description": "傳送互動式訊息. 本指南說明傳送每一種互動式訊息選項的方式。互動式訊息讓用戶在使用WhatsApp 時能以更簡便的方式尋找及選擇貴公司的產品和服務。"
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/guides/interactive-messages/?locale=es_ES",
+        "title": "Enviar mensajes interactivos - Meta for Developers - Facebook",
+        "description": "Este tipo de mensaje ofrece a los usuarios una forma más rápida de hacer una selección en un menú cuando interactúan con una empresa. Los botones de respuesta ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/guides/interactive-messages/?locale=vi_VN",
+        "title": "Gửi tin nhắn tương tác - Meta for Developers",
+        "description": "Gửi tin nhắn tương tác. Hướng dẫn này sẽ chỉ cho bạn cách gửi từng tùy chọn tin nhắn tương tác. Tin nhắn tương tác cung cấp cho người dùng một cách đơn giản hơn ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/business-management-api/guides?locale=ru_RU",
+        "title": "Guides - WhatsApp Business Management API",
+        "description": "Create and access QR codes and associated short links. Monitor Quality Signals. To help you keep a high quality experience for your customers, we recommend that ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/guides/interactive-messages/?locale=it_IT",
+        "title": "Messaggi interattivi",
+        "description": "Invio di messaggi interattivi. Questa guida insegna come inviare ogni opzione di messaggio interattivo. I messaggi interattivi offrono ai tuoi utenti un ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/business-management-api/guides?locale=zh_CN",
+        "title": "Guides - WhatsApp Business 业务管理API - Meta for Developers",
+        "description": "Guides. Get Account Metrics. Learn to use the API to monitor your WhatsApp Business Account's metrics. Create, Retrieve, and Delete Message Templates."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/business-management-api/guides?locale=zh_TW",
+        "title": "Guides - WhatsApp Business 管理API - Meta for Developers",
+        "description": "Guides. Get Account Metrics. Learn to use the API to monitor your WhatsApp Business Account's metrics. Create, Retrieve, and Delete Message Templates."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/business-management-api/guides?locale=ko_KR",
+        "title": "Guides - WhatsApp Business Management API",
+        "description": "Guides. Get Account Metrics. Learn to use the API to monitor your WhatsApp Business Account's metrics. Create, Retrieve, and Delete Message Templates."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/business-management-api/guides/templates-stub",
+        "title": "WhatsApp Business Management API - Templates Stub",
+        "description": "Analytics · Templates · Retrieve Phone Numbers · QR Codes · Monitor Quality Signals · Welcome Message Sequences · Reference · Error Codes. WhatsApp Business ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/guides/interactive-messages/?locale=id_ID",
+        "title": "Mengirim Pesan Interaktif - Meta for Developers",
+        "description": "Mengirim Pesan Interaktif. Panduan ini mengajarkan kepada Anda cara mengirim tiap-tiap opsi pesan interaktif. Pesan interaktif memberi pengguna Anda cara ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/guides/interactive-messages/?locale=es_LA",
+        "title": "Enviar mensajes interactivos - Meta for Developers - Facebook",
+        "description": "Enviar mensajes interactivos. En esta guía, se proporciona información sobre cómo enviar cada tipo de mensajes interactivos."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/business-management-api/guides?locale=ar_AR",
+        "title": "‏Guides - واجهة API إدارة حساب واتساب للأعمال‏ - Meta for Developers",
+        "description": "Guides. Get Account Metrics. Learn to use the API to monitor your WhatsApp Business Account's metrics. Create, Retrieve, and Delete Message Templates."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/guides/interactive-messages/?locale=pt_BR",
+        "title": "Mensagens interativas - Meta for Developers - Facebook",
+        "description": "Como enviar mensagens interativas. Este guia ensina a enviar cada um dos tipos de mensagem interativa. As mensagens interativas fornecem aos usuários uma ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/cloud-api/guides/migrating-from-cloud-to-onprem",
+        "title": "Migrating Business Phone Numbers from Cloud API to On ...",
+        "description": "Overview · Get Started · Messaging · Templates · Webhooks · Calling · Groups · Block Users · Phone Numbers · Sell Products & Services · Payments API - India ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/api/messages/message-templates/interactive-message-templates?locale=zh_CN",
+        "title": "发送互动式消息模板 - Meta for Developers",
+        "description": "这些按钮可以附加到文本消息或媒体消息中。在你创建互动式消息模板并且这些模板经过批准后，你可以将其用于通知消息以及客服消息。"
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/guides/commerce-guides/share-products-with-customers?locale=zh_CN",
+        "title": "与客户共享商品 - Meta for Developers",
+        "description": "使用WhatsApp Business 业务电话号码> 消息端点发送目录消息。 POST /<WHATSAPP_BUSINESS_PHONE_NUMBER_ID>/messages. POST 请求正文. { ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/api/messages/message-templates/interactive-message-templates?locale=zh_TW",
+        "title": "傳送互動式訊息範本 - Meta for Developers",
+        "description": "這些按鈕可以附加至文字訊息或媒體訊息。互動式訊息範本建立並通過核准後，即可用於通知訊息以及顧客服務／關懷訊息中。"
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/guides/commerce-guides/share-products-with-customers?locale=es_ES",
+        "title": "Compartir productos con los clientes - Meta for Developers",
+        "description": "Ejemplo de solicitud. { \"messaging_product\": \"whatsapp\", \"recipient_type\": \"individual\", \"to\": \"16505551234\", \"type\": \"interactive\", \"interactive\": { \"type\": \" ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/api/messages/message-templates/interactive-message-templates?locale=de_DE",
+        "title": "Interaktive Nachrichtenvorlagen - Meta for Developers",
+        "description": "Diese Buttons können an Textnachrichten oder Mediennachrichten angehängt werden. Sobald deine interaktiven Nachrichtenvorlagen erstellt und genehmigt wurden, ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/guides/commerce-guides/share-products-with-customers?locale=fr_FR",
+        "title": "Partager des produits avec la clientèle - Meta for Developers",
+        "description": "L'API On-Premises ne sera bientôt plus disponible. Consultez notre document Abandon progressif de l'API On-Premises pour de plus amples détails, ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/api/messages/message-templates/interactive-message-templates?locale=vi_VN",
+        "title": "Gửi mẫu tin nhắn tương tác - Meta for Developers",
+        "description": "Ví dụ. Các ví dụ này minh họa quy trình thiết lập mẫu tin nhắn tương tác, bắt đầu từ tạo mẫu trong Trình quản lý kinh doanh và gửi mẫu tin nhắn bằng lệnh gọi ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/api/messages/message-templates/interactive-message-templates?locale=es_ES",
+        "title": "Enviar plantillas de mensajes interactivas - Meta for Developers",
+        "description": "Las plantillas de mensajes interactivas amplían el contenido que puedes enviar a los destinatarios más allá de los tipos de plantillas de mensajes estándar y ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/api/messages/message-templates/interactive-message-templates?locale=ar_AR",
+        "title": "إرسال قوالب الرسائل التفاعلية - Meta for Developers",
+        "description": "تعمل قوالب الرسائل التفاعلية على توسيع المحتوى الذي يمكنك إرساله إلى المستلمين بخلاف الرسائل من نوع قالب الرسالة القياسية وقالب رسائل الوسائط لتضمين الأزرار ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/business-management-api/guides/templates-stub/?locale=zh_CN",
+        "title": "Templates Stub - WhatsApp Business 业务管理API",
+        "description": "分析 · Templates · 检索电话号码 · 二维码 · 监控质量信号 · Welcome Message Sequences · 参考文档 · Error Codes. WhatsApp Business Management API - Templates ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/guides/commerce-guides/share-products-with-customers?locale=pt_BR",
+        "title": "Compartilhar produtos com os clientes - Meta for Developers",
+        "description": "Mensagens de catálogo. As mensagens de catálogo têm formato livre e permitem mostrar todo o seu inventário de produtos no WhatsApp."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/api/messages/message-templates/interactive-message-templates?locale=id_ID",
+        "title": "Template Pesan Interaktif - Meta for Developers",
+        "description": "Mengirim Template Pesan Interaktif · Sebelum Memulai · Langkah 1: Buat Permintaan POST ke /messages · Langkah 2: Periksa Tanggapan API Anda · Langkah 3 Opsional ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/api/messages/message-templates/interactive-message-templates?locale=fr_FR",
+        "title": "Envoi de modèles de message interactif - Meta for Developers",
+        "description": "Envoi de modèles de message interactif. Les modèles de message interactif permettent d'envoyer davantage de types de contenus à vos destinataires, ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/api/messages/message-templates/interactive-message-templates?locale=es_LA",
+        "title": "Enviar plantillas de mensajes interactivos - Meta for Developers",
+        "description": "Las plantillas de mensajes interactivos amplían el contenido que puedes enviar a los destinatarios más allá de los tipos de plantilla de mensajes estándares y ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/api/messages/message-templates/interactive-message-templates?locale=ru_RU",
+        "title": "Шаблоны интерактивных сообщений - Meta for Developers",
+        "description": "Эти кнопки можно вложить в текстовые сообщения или в сообщения с медиафайлами. Как только ваши интерактивные шаблоны сообщений будут созданы и утверждены, вы ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/api/messages/message-templates/interactive-message-templates/?locale=pt_BR",
+        "title": "Modelos de mensagem interativa - Meta for Developers",
+        "description": "Como enviar modelos de mensagem interativa. Os modelos de mensagem interativa expandem o conteúdo que pode ser enviado ao irem além do modelo de mensagem padrão ..."
+      },
+      {
+        "url": "https://developers.facebook.com/docs/whatsapp/api/messages/message-templates/interactive-message-templates/?locale=zh_HK",
+        "title": "傳送互動式訊息範本 - Meta for Developers",
+        "description": "我們即將停用內部部署API。詳情請參閱內部部署API 停用文件，並從中了解如何轉用新一代雲端API。 傳送互動式訊息範本."
+      }
+    ]
+  }
+}

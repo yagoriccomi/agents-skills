@@ -1,0 +1,102 @@
+<!-- source: https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits -->
+WhatsApp Business Platform
+
+Was this helpful?
+
+# Messaging Limits
+
+Updated: May 21, 2026
+
+Copy for LLM
+
+[View as Markdown](https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits.md)
+
+The `messaging_limit_tier` field, which used to return a business phone number’s messaging limit, has been deprecated. [Request](https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits#via-api) the `whatsapp_business_manager_messaging_limit` field instead.
+
+This document describes messaging limits for the WhatsApp Business Platform.
+
+Messaging limits are the maximum number of unique WhatsApp user phone numbers your business can deliver messages to, outside of a [customer service window](https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages#customer-service-windows), within a moving 24-hour period.
+
+Messaging limits are calculated and set at the business portfolio level and are shared by all business phone numbers within a portfolio. This means that if a business portfolio has multiple business phone numbers, it’s possible for one number to consume all of the portfolio’s messaging capability within a given period.
+
+Newly created business portfolios have a messaging limit of 250, but this messaging limit can be increased to:
+
+- 2,000 (by completing a [scaling path](https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits#scaling-paths))
+- 10,000 (via [automatic scaling](https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits#automatic-scaling))
+- 100,000 (via automatic scaling)
+- Unlimited (via automatic scaling)
+
+## Increasing your limit
+
+You can increase your messaging limit to 2,000 by completing one of the [scaling paths](https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits#scaling-paths) below. After that, your limit increases automatically to the next higher limit if you meet the [automatic scaling criteria](https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits#automatic-scaling).
+
+### Scaling paths
+
+- [Verify your business⁠](https://www.facebook.com/business/help/2058515294227817)
+- Have your [partner verify your business](https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/partner-led-business-verification) (if you were onboarded by one)
+- Send 2,000 delivered messages outside of customer service windows to unique WhatsApp user phone numbers within a 30-day moving period, using templates with a high [quality rating](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-quality).
+
+Once you complete one of these paths, Meta analyzes your [message quality](https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages#message-quality). Based on this analysis, your business portfolio’s eligibility for automatic scaling will either be approved or denied.
+
+### Approvals
+
+If your request is approved, Meta immediately increases your business phone number’s messaging limit to 2,000 and notifies you by email and developer alert. In addition, a [business\_capability\_update](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/business_capability_update) webhook will be triggered with `max_daily_conversations_per_business` (for webhooks v24.0 and newer) and `max_daily_conversation_per_phone` (for v23.0 and older, until February 2026) set to the new limit.
+
+Additional messaging limit increases for your business portfolio can now happen automatically, via [automatic scaling](https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits#automatic-scaling).
+
+### Denials
+
+If your request is denied, Meta maintains your business phone number’s messaging limit at its current level and notifies you via email and developer alert. In addition, an [account\_alerts](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/account_alerts) webhook will be triggered, with the `alert_type` and `alert_description` properties indicating alternate methods you can pursue to increase your limit.
+
+| \`alert\_type\` Value | Action you can take |
+| --- | --- |
+| `INCREASED_CAPABILITIES_ELIGIBILITY_DEFERRED` | Send 2,000 delivered messages outside of customer service windows to unique WhatsApp user phone numbers in a 30-day moving period, using templates with a high [quality rating](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-quality). |
+| `INCREASED_CAPABILITIES_ELIGIBILITY_FAILED` | Send 2,000 delivered messages outside of customer service windows to unique WhatsApp user phone numbers within a 30-day moving period, using templates with a high [quality rating](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-quality). |
+| `INCREASED_CAPABILITIES_ELIGIBILITY_NEED_MORE_INFO` | [Verify your identity⁠](https://www.facebook.com/business/help/587323819101032), or send 2,000 delivered messages outside of customer service windows to unique WhatsApp user phone numbers within a 30-day moving period, using templates with a high [quality rating](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-quality). |
+
+## Automatic scaling
+
+Once your business portfolio’s messaging limit has been increased to 2,000, Meta determines whether it should be increased further according to the following criteria:
+
+- You are sending [high-quality messages](https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages#message-quality) across all of your business phone numbers and templates
+- In the last 7 days, your business has utilized at least half of your current messaging limit
+
+If these criteria are met, your portfolio’s limit increases by one level within 6 hours.
+
+## Checking your limit
+
+### Via Meta Business Suite
+
+Your business phone number’s current messaging limit is displayed in the [WhatsApp Manager⁠](https://business.facebook.com/wa/manage/home/) \> **Account tools** \> **Messaging limits** panel:
+
+![WhatsApp Manager Messaging Limits panel showing current portfolio limit and scaling status](https://scontent-lax3-2.xx.fbcdn.net/v/t39.2365-6/535132607_2167690997071606_2519788358245522587_n.png?_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=e280be&_nc_ohc=yqtSwyEQMM4Q7kNvwF4Etxk&_nc_oc=Adq-AbScZOYv4w2lTWbRWdZORQbHMxR6QEnhvUVyApHbmGvrfzgeDOGIx0fBHqAOSjQ&_nc_zt=14&_nc_ht=scontent-lax3-2.xx&_nc_gid=-GZEWdWbHz8cPkSnAjmuyw&_nc_ss=7b289&oh=00_AQRXS_Q9PWrV44kigjdc8cxt6XsRBz06zUqrjmNNDwOKtA&oe=6B194759)
+
+### Via API
+
+Use the [WhatsApp Business Phone Number API](https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/whatsapp-business-account-phone-number-api#get-version-phone-number-id) and request the `whatsapp_business_manager_messaging_limit` field.
+
+Note that the `messaging_limit_tier`, which used to return the phone number’s messaging limit, has been deprecated.
+
+### Example request
+
+```
+curl 'https://graph.facebook.com/v27.0/106540352242922?fields=whatsapp_business_manager_messaging_limit' \
+-H 'Authorization: Bearer EAAJB...'
+```
+
+#### Example response
+
+```
+{
+  "whatsapp_business_manager_messaging_limit": "TIER_250",
+  "id": "106540352242922"
+}
+```
+
+Did you find this page helpful?
+
+![Thumbs up icon](https://static.xx.fbcdn.net/rsrc.php/yR/r/OEXJ0_DJeZv.svg)
+
+![Thumbs down icon](https://static.xx.fbcdn.net/rsrc.php/yb/r/qKPgNVNeatU.svg)
+
+* * *

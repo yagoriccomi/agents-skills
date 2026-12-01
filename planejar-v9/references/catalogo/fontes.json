@@ -1,0 +1,97 @@
+[
+ {
+  "nome": "jakubkrehel",
+  "repositorio": "https://github.com/jakubkrehel/skills.git",
+  "caminho": "skills",
+  "skills": "todas"
+ },
+ {
+  "nome": "emilkowalski",
+  "repositorio": "https://github.com/emilkowalski/skills.git",
+  "caminho": "skills",
+  "skills": "todas"
+ },
+ {
+  "nome": "shadcn",
+  "repositorio": "https://github.com/shadcn/ui.git",
+  "caminho": "skills",
+  "skills": [
+   "shadcn"
+  ],
+  "esparso": true
+ },
+ {
+  "nome": "wshobson",
+  "repositorio": "https://github.com/wshobson/agents.git",
+  "caminho": "plugins/frontend-mobile-development/skills",
+  "skills": [
+   "tailwind-design-system"
+  ],
+  "esparso": true
+ },
+ {
+  "nome": "wshobson-ui",
+  "repositorio": "https://github.com/wshobson/agents.git",
+  "caminho": "plugins/ui-design/skills",
+  "skills": [
+   "responsive-design"
+  ],
+  "esparso": true
+ },
+ {
+  "nome": "better-auth",
+  "repositorio": "https://github.com/better-auth/skills.git",
+  "caminho": "better-auth",
+  "skills": [
+   "best-practices",
+   "create-auth",
+   "emailAndPassword",
+   "organization",
+   "twoFactor"
+  ]
+ },
+ {
+  "nome": "better-auth-security",
+  "repositorio": "https://github.com/better-auth/skills.git",
+  "caminho": ".",
+  "skills": [
+   "security"
+  ]
+ },
+ {
+  "nome": "owasp-guidance",
+  "repositorio": "https://github.com/eoftedal/owasp-agent-skills-project.git",
+  "caminho": "secure-coding-skills/skills",
+  "skills": [
+   "security-guidance"
+  ]
+ },
+ {
+  "nome": "owasp-playbook",
+  "repositorio": "https://github.com/OWASP/secure-agent-playbook.git",
+  "caminho": "plugins/code-security-skills/skills",
+  "esparso": true,
+  "skills": [
+   "web-security-review",
+   "api-security-review",
+   "sca-audit",
+   "secrets-scan"
+  ]
+ },
+ {
+  "nome": "owasp-asvs",
+  "repositorio": "https://github.com/eoftedal/owasp-agent-skills-project.git",
+  "caminho": ".",
+  "skills": [
+   "references"
+  ]
+ },
+ {
+  "nome": "cloudflare-security",
+  "repositorio": "https://github.com/cloudflare/security-audit-skill.git",
+  "caminho": "skills",
+  "skills": [
+   "security-audit"
+  ]
+ }
+]
