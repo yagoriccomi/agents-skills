@@ -1,0 +1,4 @@
+interface:
+  display_name: "Meta WhatsApp Cloud API"
+  short_description: "Integre a WhatsApp Cloud API oficial"
+  default_prompt: "Use $docs-meta para projetar, implementar ou revisar uma integração oficial da WhatsApp Business Platform."
