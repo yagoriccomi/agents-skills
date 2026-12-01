@@ -1,6 +1,6 @@
 # Protocolo Jira — Puxar, Interpretar e Fechar um Card
 
-Referência normativa da **etapa 1** (Captura da Tarefa) e do fechamento da **etapa 8** da skill
+Referência normativa da **entrada** da tarefa e da **entrega** da skill
 `executar-projeto`. Enquanto a skill `jira-projeto` **cria** o board (épicos, histórias, pipeline),
 esta skill **consome** um card já existente: lê, executa e devolve o resultado ao ticket.
 
@@ -68,7 +68,7 @@ Leia o card inteiro. Registre no Enunciado Canônico:
 - **Prioridade e prazo** (`duedate`, sprint) — alimenta a pergunta de prazo.
 - **Responsável e relator** — quem tira dúvida sobre o card.
 - **Status atual** — se já está `Concluído`, confirme com o usuário antes de trabalhar.
-- **Anexos** — prints, planilhas, mockups. **Um mockup anexado muda a etapa 5**: já existe
+- **Anexos** — prints, planilhas, mockups. **Um mockup anexado muda a decisão visual**: já existe
   referência visual, então o design parte dela em vez de propor do zero.
 - **Links e issues relacionadas** (`blocks`, `is blocked by`, `relates to`) — se o card está
   **bloqueado por outro**, avise antes de começar.
@@ -130,7 +130,7 @@ git commit -m "feat: adiciona filtro por período na lista de clientes PROJ-123"
 
 ---
 
-## 7. Fechamento do card (etapa 8)
+## 7. Fechamento do card (na entrega)
 
 Ao terminar a execução, **antes** de declarar entregue:
 
