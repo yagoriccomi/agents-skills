@@ -14,7 +14,8 @@ Você recebe o pedido, avalia, planeja quando precisa e zera as dúvidas. Quem c
 3. **Skills do Matt Pocock** vêm do plugin `mattpocock-skills` (nomes em inglês: `wayfinder`, `to-spec`, `to-tickets`, `implement`, `implement-spec`, `tdd`, `code-review`, `handoff`). Elas podem chamar ou recomendar outras skills: deixe. Se o projeto precisa delas e nunca rodou a `setup-matt-pocock-skills` (não existe `docs/agents/issue-tracker.md`), rode-a antes de planejar.
 4. **Pausa pedida:** todo agente em andamento faz handoff antes de parar (`handoff-projeto` no coordenador; cada subagente devolve o estado dele).
 5. **Subagentes:** três níveis (`leve`, `medio`, `alto`), esforço `low`, contexto de 256K. A tabela de modelos por plataforma está em `../executar-projeto/references/plataformas.md`.
-6. **As regras do projeto vencem esta skill.**
+6. **Branch entregue não fica no PC:** depois do merge e da produção aprovada, lembre o usuário de apagar a branch local, as worktrees e o Docker dela; no GitHub ela fica. Ao avaliar tarefa nova, avise se sobrou branch já mesclada.
+7. **As regras do projeto vencem esta skill.**
 
 ## 1. Avaliar
 
