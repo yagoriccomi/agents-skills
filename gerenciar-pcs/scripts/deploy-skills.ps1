@@ -21,7 +21,10 @@ param(
     # Hosts onde a skill local com arquivo mais novo que o da Master e preservada (sync-keep-newer.ps1).
     [string[]]$KeepNewerOn = @(),
     # Pastas da raiz da Master que nao viajam (ex.: skill com caminho longo demais para o scp).
-    [string[]]$Exclude = @()
+    [string[]]$Exclude = @(),
+    # host=pasta: o SSH entra por uma conta (administrador) e as skills vao para o perfil de outra,
+    # a que usa os apps. Ex.: -ProfileOn 'janaina=C:\Users\maquina4'
+    [string[]]$ProfileOn = @()
 )
 
 $RemoteDir  = 'skills-master'
@@ -82,8 +85,19 @@ $results = foreach ($target in $Hosts) {
     if ((Invoke-RemotePs $target $extract) -ne 0) { [pscustomobject]@{ Host = $target; Resultado = 'FALHA: tar no host' }; continue }
 
     $syncScript = if ($KeepNewerOn -contains $target) { 'sync-keep-newer.ps1' } else { 'sync-skills.ps1' }
-    $body = if ($Apply) { "& (Join-Path `$env:USERPROFILE '$RemoteDir\$syncScript')" }
-            else        { "& (Join-Path `$env:USERPROFILE '$RemoteDir\compare-skills.ps1') -Master (Join-Path `$env:USERPROFILE '$RemoteDir')" }
+    # A copia da Master fica no perfil de quem entrou por SSH; o destino pode ser o perfil de outra conta.
+    $prefix = "`$m = Join-Path `$env:USERPROFILE '$RemoteDir'; "
+    $other = $ProfileOn | ForEach-Object { $_ -split ',' } | Where-Object { $_ -like "$target=*" } | Select-Object -First 1
+    if ($other) {
+        $prof = ($other -split '=', 2)[1].Trim()
+        $prefix += "if (-not (Test-Path -LiteralPath '$prof')) { Write-Host 'perfil nao existe: $prof'; exit 1 }; " +
+                   "`$env:USERPROFILE = '$prof'; `$env:HOME = '$prof'; `$env:APPDATA = '$prof\AppData\Roaming'; `$env:LOCALAPPDATA = '$prof\AppData\Local'; " +
+                   "`$env:PATH = '$prof\.local\bin;$prof\AppData\Roaming\npm;' + `$env:PATH; "
+    }
+    $body = if ($Apply) {
+        if ($syncScript -eq 'sync-keep-newer.ps1') { $prefix + "& (Join-Path `$m '$syncScript') -MasterCopy `$m" }
+        else { $prefix + "& (Join-Path `$m '$syncScript')" }
+    } else { $prefix + "& (Join-Path `$m 'compare-skills.ps1') -Master `$m" }
     $exit = Invoke-RemotePs $target $body
     $label = if ($Apply) { 'sincronizado' } else { 'comparado (nada alterado)' }
     [pscustomobject]@{ Host = $target; Resultado = $(if ($exit -eq 0) { $label } else { "FALHA: saiu com $exit" }) }
