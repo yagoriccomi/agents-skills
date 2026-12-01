@@ -1,4 +1,4 @@
 interface:
-  display_name: "Planejar e executar tarefas"
+  display_name: "Executar tarefas pelo Modelo V"
   short_description: "Executar tarefas e coordenar agentes e PRs por setor"
-  default_prompt: "Use $executar-projeto para dimensionar e executar esta tarefa, planejando e coordenando agentes quando necessário."
+  default_prompt: "Use $executar-projeto para executar esta tarefa pelo Modelo V, coordenando agentes quando necessário."
