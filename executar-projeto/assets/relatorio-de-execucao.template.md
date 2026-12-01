@@ -64,6 +64,8 @@
 
 Aprovar o merge do PR, ou testar no app antes (`rodar-projeto` sobe o ambiente).
 
+Depois do merge e da produção aprovada: a branch `<branch>` pode ser apagada do PC e do Docker (worktrees, containers e imagens dela). No GitHub ela fica.
+
 ## 9. Rastreabilidade
 
 - **Tracker:** <comentário postado / transição feita / texto pronto para copiar>

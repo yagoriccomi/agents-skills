@@ -53,6 +53,7 @@ Quando tudo estiver concluído e a subida do Modelo V passou:
 1. **Relatório** por [`assets/relatorio-de-execucao.template.md`](assets/relatorio-de-execucao.template.md): "Tarefa concluída em X tempo, com Y tarefas", resumo da entrega, validações com o status de cada camada, pendências e percentual de conclusão. Separe o que foi provado por execução do que ficou de fora. Tarefa simples: o mesmo conteúdo, na mensagem final.
 2. **Push** da branch e PR aberto.
 3. **Confirmação:** pergunte se o usuário aprova o merge ou quer testar no app antes (`rodar-projeto` sobe o ambiente).
+4. **Limpeza depois do merge:** lembre o usuário, na mesma mensagem, de que a branch pode sair do PC e do Docker assim que o merge estiver feito **e** a produção aprovada; ela continua no GitHub. Só apague com o "sim" dele: [`references/agentes-em-segundo-plano.md`](references/agentes-em-segundo-plano.md), "Limpeza depois do merge".
 
 ## Skills de apoio
 
