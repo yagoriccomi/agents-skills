@@ -1,0 +1,12 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "planejar-v9",
+  "version": "0.33.0",
+  "description": "Cria um sistema web do zero, a partir do template tanstack-cloudflare, pelo pipeline Matt Pocock em cinco passos (setup, grilling, spec, tickets, implement-spec), com o agente implementador enxuto para os subagentes.",
+  "author": {
+    "name": "Thales Laray"
+  },
+  "skills": [
+    "./"
+  ]
+}

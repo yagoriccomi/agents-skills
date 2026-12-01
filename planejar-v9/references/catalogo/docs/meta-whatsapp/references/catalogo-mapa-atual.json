@@ -1,0 +1,3654 @@
+{
+  "success": true,
+  "data": {
+    "links": [
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/registration#register",
+        "title": "Register a business phone number | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-customers-as-a-solution-partner",
+        "title": "Onboarding business customers as a Solution Partner | Dev..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/flowjson",
+        "title": "Flow JSON | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-management-api/get-started.md",
+        "title": "Page Not Found - Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/whatsapp-business-account-phone-number-api.md",
+        "title": "WhatsApp Business Account Phone Number API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/application/solution-creation-api",
+        "title": "WhatsApp Business Multi-Partner Solutions - Solution Crea..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/text.md",
+        "title": "Text messages webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/business-initiated-calls.md",
+        "title": "Business-Initiated Calls"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-solution/solution-reject-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/message_echoes",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/introduction",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/media",
+        "title": "Media | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/support",
+        "title": "Solution providers support - WhatsApp | Developer Documen..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/errors",
+        "title": "Errors messages webhooks reference | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/coupon-templates",
+        "title": "Coupon code templates | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-review.md",
+        "title": "Template review"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/prepare-for-conversation-routing",
+        "title": "Prepare for Conversation Routing | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/?locale=pt_BR",
+        "title": "Preços na plataforma do WhatsApp Business | Documentação ..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/change-billing-currency?locale=en_US",
+        "title": "Change billing currency via API | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/groups/groups-invite-link-api/v23.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages",
+        "title": "messages webhook reference | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/whatsapp-business-account-activities-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-in/upi-intent/dynamic-vpa.md",
+        "title": "Receive UPI payments through WhatsApp (recommended)"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview.md",
+        "title": "Template fundamentals"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/groups/groups-invite-link-api/v23.0.md",
+        "title": "WhatsApp Business Cloud API - Groups Invite Link API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/thread-lifecycle.md",
+        "title": "Thread lifecycle"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/bypass-phone-addition",
+        "title": "Bypass the phone number addition screen | Developer Docum..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/business-encryption-api/v23.0.md",
+        "title": "WhatsApp Cloud API - Business Encryption API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/template-api.md",
+        "title": "WhatsApp Cloud API - Template API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/overview.md",
+        "title": "Partners"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/verify-code-api/v23.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/implementation",
+        "title": "Implementation | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/authentication-templates/authentication-templates",
+        "title": "Authentication templates | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/phone-number-management-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-solution/reject-deactivation-request-api/v25.0.md",
+        "title": "WhatsApp Business Multi-Partner Solutions - Reject Deacti..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-in/upi-intent",
+        "title": "Receive UPI Payments Through WhatsApp | Developer Documen..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/product-card-carousel-template-messages.md",
+        "title": "Product card carousel templates"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-in/overview.md",
+        "title": "Payments API — India"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/user/assigned-whatsapp-business-accounts-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/obo-model-deprecation.md",
+        "title": "On-Behalf-Of account ownership model deprecation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/direct-send",
+        "title": "Direct Send messages | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/support/migrating-phone-numbers-among-solution-partners-programmatically.md",
+        "title": "Migrate a phone number programmatically - WhatsApp"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/document",
+        "title": "Document messages webhook reference | Developer Documenta..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/llms.txt",
+        "title": "WhatsApp Business Cloud API Reference llms.txt"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/template-messages.md",
+        "title": "Template messages"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/create-an-alternate-routing-group",
+        "title": "Create an alternate routing group | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/settings-api/v23.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/sip/?locale=en_US",
+        "title": "SIP Configuration Guide - WhatsApp Business Calling | Dev..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-pre-verified-phone-number/request-verification-code-api/v25.0.md",
+        "title": "WhatsApp Business Pre-Verified Phone Number - Request Ver..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/thread-control",
+        "title": "Thread control | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/sip",
+        "title": "SIP Configuration Guide - WhatsApp Business Calling | Dev..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/groups/groups-participants-api/v23.0.md",
+        "title": "WhatsApp Business Cloud API - Groups Participants API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/whatsapp-business-pre-verified-phone-number-sharing-api",
+        "title": "WhatsApp Business Pre-Verified Phone Number Sharing API |..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/phone_number_name_update",
+        "title": "phone_number_name_update webhook reference | Developer Do..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/business-profiles",
+        "title": "Business profiles (business phone numbers) - WhatsApp | D..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/interactive-product-carousel-messages.md",
+        "title": "Interactive product carousel messages"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/account-model-evolution/.md",
+        "title": "Page Not Found - Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/whatsapp-business-profile-api/v23.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/account-model-evolution",
+        "title": "Updates to WhatsApp Business accounts | Developer Documen..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/gettingstarted.md",
+        "title": "Get started with WhatsApp Flows"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/onboarding.md",
+        "title": "Onboard"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/display-names",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/playground",
+        "title": "Playground | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/get-started-for-solution-partners",
+        "title": "Get started as a Technology Partner with the Reseller add..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-in/payment-links",
+        "title": "Accept Payments via Payment Links | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/?locale=es_LA",
+        "title": "Precios en la plataforma de WhatsApp Business | Documenta..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/partner-led-business-verification.md",
+        "title": "Partner-led Business Verification"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/subscribed-apps-api",
+        "title": "WhatsApp Business Account - Subscribed Apps API | Develop..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/ai-providers",
+        "title": "New pricing policy for AI Providers leveraging the WhatsA..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/errors",
+        "title": "Embedded Signup Flow Errors | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/reference",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/overview",
+        "title": "WhatsApp Business Platform | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/whatsapp-business-account-official-business-account-status-api/v23.0.md",
+        "title": "WhatsApp Business Account Official Business Account Statu..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-br/orderdetailstemplate",
+        "title": "Send order details template (Brazil) - WhatsApp | Develop..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits",
+        "title": "Messaging Limits | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-solution/solution-reject-api/v25.0.md",
+        "title": "WhatsApp Business Multi-Partner Solutions - Solution Reje..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/version-5-public-preview.md",
+        "title": "Version 5 Public Preview"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/whatsapp-business-pre-verified-phone-numbers-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/conversation-context.md",
+        "title": "Conversation context"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/deprecated.md",
+        "title": "Pricing (deprecated)"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/phone-number-registration/v23.0.md",
+        "title": "WhatsApp Business Cloud API - Phone Number Registration"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/groups-management-api/v23.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/subscribed-apps",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-in/pg",
+        "title": "Receive payments via payment gateways on WhatsApp | Devel..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/components",
+        "title": "Template components | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-pacing.md",
+        "title": "Template pacing"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview",
+        "title": "WhatsApp webhooks | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/flows-templates.md",
+        "title": "Flows Templates - WhatsApp Flows"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/audio-messages.md",
+        "title": "Audio messages"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/media_upload",
+        "title": "Media upload components | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/phone-numbers/phone-numbers.md",
+        "title": "Page Not Found - Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/no-storage",
+        "title": "No Storage | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/call-permission-request-message-template.md",
+        "title": "Call permission request message template"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/phone-numbers",
+        "title": "Business phone numbers | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/prepare-before-enabling-meta-business-agent",
+        "title": "Prepare before enabling Meta Business Agent | Developer D..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/authentication-templates/bulk-management",
+        "title": "Bulk management | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/support/business-customer-support.md",
+        "title": "Support for onboarded clients"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/account-model-evolution/onboarding",
+        "title": "Onboarding changes | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/support/migrating-wabas-among-solution-partners-via-embedded-signup",
+        "title": "Migrating a Messaging account from one Solution Partner t..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in",
+        "title": "Get opt-in for WhatsApp | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/text",
+        "title": "Text messages webhook reference | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/call-button-messages-deep-links",
+        "title": "Send WhatsApp Call Button Messages and Deep Links | Devel..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/multi-product-messages",
+        "title": "Multi-product messages | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/partner_solutions",
+        "title": "partner_solutions webhook reference | Developer Documenta..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/bypass-phone-addition.md",
+        "title": "Bypass the phone number addition screen"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/llms.txt",
+        "title": "WhatsApp Flows Guides & Documentation llms.txt"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/sticker",
+        "title": "Sticker messages webhook reference | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/calling-webhooks",
+        "title": "Calling webhooks | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/spm-template-messages.md",
+        "title": "Single-product message templates"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-customers-as-a-tech-provider.md",
+        "title": "Onboarding business customers as a Tech Provider or Tech ..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/business-initiated-calls",
+        "title": "Business-Initiated Calls | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/media-upload-api/v23.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/interactive",
+        "title": "Interactive messages webhook reference | Developer Docume..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/message-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/reconnect-offboarded-coexistence-clients",
+        "title": "Reconnect offboarded coexistence clients | Developer Docu..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/location-templates.md",
+        "title": "Location templates (marketing templates) - WhatsApp"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/order",
+        "title": "Order messages webhook reference | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/custom-flows",
+        "title": "Customizing the default flow | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/app-review-guidelines",
+        "title": "Calling API App Review Guidelines | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/message_template_components_update",
+        "title": "message_template_components_update webhook reference | De..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-pre-verified-phone-number/request-verification-code-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started",
+        "title": "Introdução à API de Nuvem do WhatsApp | Documentação do d..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/calling-api/v25.0.md",
+        "title": "WhatsApp Cloud API - Calling API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/troubleshooting.md",
+        "title": "Troubleshooting"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/access-tokens.md",
+        "title": "Access Tokens Guide"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/marketing-messages-api-for-whatsapp/v25.0.md",
+        "title": "WhatsApp Cloud API - Marketing Messages API for WhatsApp"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-in/enhanced-payment-links.md",
+        "title": "Enhanced Payment Links"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/policy-enforcement.md",
+        "title": "WhatsApp Business Platform policy and spam enforcement"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/entry-points-and-routing.md",
+        "title": "Entry points and routing"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-management.md",
+        "title": "Template management"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/measure-conversion.md",
+        "title": "Setting up conversion measurement"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/route-template-messages",
+        "title": "Route template messages by category | Developer Documenta..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/group.md",
+        "title": "Group messages webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/routing-roles.md",
+        "title": "Routing roles"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/application/application-solutions-api/v25.0.md",
+        "title": "WhatsApp Business Multi-Partner Solutions - Application S..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/prepare-before-assigning-a-partner.md",
+        "title": "Prepare before assigning another partner"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/authentication-templates/zero-tap-authentication-templates",
+        "title": "Zero-tap authentication templates | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-br/payment-links.md",
+        "title": "Payment links"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/user_preferences",
+        "title": "user_preferences webhook reference | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/support.md",
+        "title": "WhatsApp support"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/audio-messages",
+        "title": "Audio messages | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/owned-whatsapp-business-accounts/v25.0.md",
+        "title": "WhatsApp Business Management API - Owned WhatsApp Busines..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/reaction.md",
+        "title": "Reaction messages webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/timezone-ids",
+        "title": "Timezone IDs | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-in/upi-intent/pg-guide-billdesk",
+        "title": "BillDesk Payment Gateway Integration Guide | Developer Do..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-pre-verified-phone-number/verify-code-api/v25.0.md",
+        "title": "WhatsApp Business Pre-Verified Phone Number - Verify Code..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/reconnect-offboarded-coexistence-clients.md",
+        "title": "Reconnect offboarded coexistence clients"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/app-only-install.md",
+        "title": "App-Only Install"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/direct-send/supported-features-and-limits",
+        "title": "Supported features and limits | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/status.md",
+        "title": "Status messages webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/direct-send/supported-message-types.md",
+        "title": "Supported message types"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/utility-templates/location-templates",
+        "title": "Location templates (utility templates) - WhatsApp | Devel..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/faq",
+        "title": "WhatsApp FAQ | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/block-users",
+        "title": "Block users | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/two-step-verification.md",
+        "title": "Two-Step Verification"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/status",
+        "title": "Status messages webhook reference | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/share-products.md",
+        "title": "Share products with WhatsApp users"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/prepare-before-enabling-meta-business-agent.md",
+        "title": "Prepare before enabling Meta Business Agent"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#rate-cards-and-volume-tiers",
+        "title": "Pricing on the WhatsApp Business Platform | Developer Doc..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/groups.md",
+        "title": "Groups API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/manage-phone-numbers.md",
+        "title": "Client phone numbers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/extended-credits-api/v25.0.md",
+        "title": "WhatsApp Cloud API - Extended Credits API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/support/migrating-customers-off-solutions-via-meta-business-suite",
+        "title": "Migrating customers off a Multi-Partner Solution using Me..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/call-recording.md",
+        "title": "Call recording"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-pre-verified-phone-number/verify-code-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/partner-initiated-waba-creation.md",
+        "title": "Partner-initiated Messaging account creation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/account-model-evolution.md",
+        "title": "Updates to WhatsApp Business accounts"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/pre-verified-numbers.md",
+        "title": "Pre-verified phone numbers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-scoped-user-ids.md",
+        "title": "Business-scoped user IDs"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/overview",
+        "title": "Marketing Messages API for WhatsApp | Developer Documenta..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows.md",
+        "title": "WhatsApp Flows"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/catalog-messages",
+        "title": "Catalog messages | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/non-template-messages.md",
+        "title": "Upcoming pricing updates for Meta Business Agent, service..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-solution/reject-deactivation-request-api",
+        "title": "WhatsApp Business Multi-Partner Solutions - Reject Deacti..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/media-upload-api/v23.0.md",
+        "title": "WhatsApp Cloud API - Media Upload API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users",
+        "title": "Onboard WhatsApp Business app users | Developer Documenta..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/authentication-templates/authentication-best-practices.md",
+        "title": "Best practices for authenticating users via WhatsApp"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/direct-send/send-utility-and-authentication-messages",
+        "title": "Send utility and authentication messages | Developer Docu..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/upcoming-messaging-limits-changes",
+        "title": "Upcoming changes to messaging limits | Developer Document..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/account-model-evolution/onboarding.md",
+        "title": "Onboarding changes"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-in/upi-intent/pg-guide-cashfree.md",
+        "title": "Cashfree Payment Gateway Integration Guide"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/testingdebugging.md",
+        "title": "Testing and Debugging Flows"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-in/orderdetailstemplate",
+        "title": "Send order details template (India) - WhatsApp | Develope..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/official-business-accounts",
+        "title": "Official Business Accounts | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/sticker.md",
+        "title": "Sticker messages webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/about-the-platform",
+        "title": "About the WhatsApp Business Platform | Developer Document..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/audio",
+        "title": "Audio messages webhook reference | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/access-tokens",
+        "title": "Access Tokens Guide | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/pricing/duplicate-templates.md",
+        "title": "Duplicate a template with a new max price (BETA)"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/onboard-business-customers",
+        "title": "Onboard business customers | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/history.md",
+        "title": "history webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/support/health-status.md",
+        "title": "Messaging and Calling Health Status"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-solution/solution-accept-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-in/enhanced-payment-links",
+        "title": "Enhanced Payment Links | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/per-user-limits.md",
+        "title": "Per-user marketing template message limits"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/onboard-business-customers.md",
+        "title": "Onboard business customers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/pre-verified-numbers",
+        "title": "Números de telefone pré-verificados | Documentação do des..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/website-optional",
+        "title": "Website field optional | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows",
+        "title": "WhatsApp Flows | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/edit.md",
+        "title": "Edit messages webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/custom-marketing-templates",
+        "title": "Custom marketing templates | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-pre-verified-phone-number/verify-code-api",
+        "title": "WhatsApp Business Pre-Verified Phone Number - Verify Code..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/conversation-based-pricing",
+        "title": "Conversation-based pricing (Deprecated) | Developer Docum..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-review",
+        "title": "Template review | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-br/orderdetailstemplate.md",
+        "title": "Send order details template (Brazil) - WhatsApp"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/conversational-automation-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/marketing-messages-api-for-whatsapp",
+        "title": "WhatsApp Cloud API - Marketing Messages API for WhatsApp ..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/catalog-link-messages",
+        "title": "Catalog link messages | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-account-number/whatsapp-account-number-api",
+        "title": "WhatsApp Business API - WhatsApp Account Number API | Dev..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/whatsapp-business-account-phone-number-api/v23.0.md",
+        "title": "WhatsApp Business Account Phone Number API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/flowswebhooks",
+        "title": "Flows Webhooks | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/display-names",
+        "title": "Display names | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/phone-number-deregister-api/v23.0.md",
+        "title": "WhatsApp Cloud API - Phone Number Deregister API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/deprecated",
+        "title": "Pricing (deprecated) | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/settings-api",
+        "title": "WhatsApp Cloud API - Settings API | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/receive-responses.md",
+        "title": "Receive responses from customers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/phone_number_quality_update",
+        "title": "phone_number_quality_update webhook reference | Developer..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-media.md",
+        "title": "Template media"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/groups",
+        "title": "Groups API | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/text-messages.md",
+        "title": "Text messages"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/pricing/duplicate-templates",
+        "title": "Duplicate a template with a new max price (BETA) | Develo..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/send-marketing-messages.md",
+        "title": "Send Marketing Messages"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/location-messages.md",
+        "title": "Location messages"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/measure-conversion",
+        "title": "Setting up conversion measurement | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization.md",
+        "title": "Template categorization"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/components.md",
+        "title": "Template components"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/template_category_update.md",
+        "title": "template_category_update webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/overview.md",
+        "title": "Page Not Found - Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/sandbox",
+        "title": "Set Up a Sandbox Account for Calling | Developer Document..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/track-click-events.md",
+        "title": "Tracking click events"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/message-template-api/v25.0.md",
+        "title": "WhatsApp Cloud API - Message Template API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/pricing",
+        "title": "Set a max price for marketing messages (BETA) | Developer..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/troubleshooting.md",
+        "title": "Troubleshoot WhatsApp Calling Errors - Reference Guide"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/contextual-replies",
+        "title": "Contextual replies | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/troubleshooting",
+        "title": "Troubleshooting | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/standby.md",
+        "title": "Standby webhooks"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-pre-verified-phone-number/whatsapp-business-pre-verified-phone-number-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/pixel-tracking",
+        "title": "Tracking with the Meta Pixel | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/gettingstarted/pre-approved-loan",
+        "title": "Use Case Guide: Get leads for a pre-approved loan / credi..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/video-messages.md",
+        "title": "Video Messages"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/webhooks/whatsapp-incoming-webhook-payload",
+        "title": "WhatsApp Incoming Webhook Payload | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing",
+        "title": "Pricing on the WhatsApp Business Platform | Developer Doc..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/sip.md",
+        "title": "SIP Configuration Guide - WhatsApp Business Calling"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/message-api.md",
+        "title": "WhatsApp Cloud API - Message API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-messages",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/groups/)).",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/overview.md",
+        "title": "Conversation Routing"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-bot/bot-details-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/subscribed-apps-api/v25.0.md",
+        "title": "WhatsApp Business Account - Subscribed Apps API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/account_alerts.md",
+        "title": "account_alerts webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messaging-handovers",
+        "title": "messaging_handovers webhook reference | Developer Documen..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/authentication-templates/autofill-button-authentication-templates",
+        "title": "One-tap autofill authentication templates | Developer Doc..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/website-optional.md",
+        "title": "Website field optional"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/whatsapp-business-account-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-solution/accept-deactivation-request-api",
+        "title": "WhatsApp Business Multi-Partner Solutions - Accept Deacti..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-profile/whatsapp-business-profile-node-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-br/one-click-payments.md",
+        "title": "One-click payments"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/manage-system-users.md",
+        "title": "Manage System Users"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/limited-time-offer-templates.md",
+        "title": "Limited-time offer templates"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/integration-examples",
+        "title": "Integration Examples | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/changelog/rss"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/support/migrating-customers-off-solutions-via-embedded-signup.md",
+        "title": "Migrating customers off of a Multi-Partner Solution using..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/contacts.md",
+        "title": "Contacts messages webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-pre-verified-phone-number/whatsapp-business-pre-verified-phone-number-partners-api",
+        "title": "WhatsApp Business Pre-Verified Phone Number Partners API ..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/product-card-carousel-template-messages",
+        "title": "Product card carousel templates | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/upcoming-messaging-limits-changes.md",
+        "title": "Upcoming changes to messaging limits"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/media/media-api/v23.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-in/upi-intent/pg-guide-ccavenue",
+        "title": "Integrate the CCAvenue payment gateway | Developer Docume..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/llms.txt",
+        "title": "WhatsApp Business Cloud API Guides & Documentation llms.txt"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/time-to-live",
+        "title": "Configure message time-to-live | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/on-premises-to-cloud-api",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/measurement-partners.md",
+        "title": "Measurement Partners"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/upgrade-to-tech-partner.md",
+        "title": "Upgrade to a Technology Partner"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review.md",
+        "title": "WhatsApp app review"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/set-up-whatsapp-echo-bot",
+        "title": "Create a test webhook endpoint | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/location.md",
+        "title": "Location messages webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/groups/groups-join-requests-api",
+        "title": "WhatsApp Business Cloud API - Groups Join Requests API | ..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/assigned-users-management-api/v25.0.md",
+        "title": "WhatsApp Business Account - Assigned Users Management API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/groups/error-codes",
+        "title": "Groups API Error Codes and Troubleshooting | Developer Do..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/groups/reference",
+        "title": "Group management | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/sticker-messages.md",
+        "title": "Sticker messages"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/get-started-for-tech-providers.md",
+        "title": "Become a Tech Provider"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/overview",
+        "title": "Embedded Signup | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/block-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/media/media-api/v23.0.md",
+        "title": "WhatsApp Cloud API - Media API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-pre-verified-phone-number/request-verification-code-api",
+        "title": "WhatsApp Business Pre-Verified Phone Number - Request Ver..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-pausing",
+        "title": "Template pausing | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/flowsapi",
+        "title": "Flows API | Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/whatsapp-business-accounts-api/v23.0.md",
+        "title": "WhatsApp Business Accounts API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/business-encryption-api/v23.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/extended-credits-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/metrics_api",
+        "title": "Metrics API | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/media-api",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/whatsapp-business-account-api.md",
+        "title": "WhatsApp Business Account API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/whatsapp-business-account-activities-api",
+        "title": "WhatsApp Business Account Activities API | Developer Docu..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-in/checkout-button-templates",
+        "title": "Checkout button templates | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/whatsapp-business-account-official-business-account-status-api/v23.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-solution/send-deactivation-request-api/v25.0.md",
+        "title": "WhatsApp Business Multi-Partner Solutions - Send Deactiva..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/routing-roles",
+        "title": "Routing roles | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/security.md",
+        "title": "Security webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-solution/reject-deactivation-request-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-solution/solution-accept-api",
+        "title": "WhatsApp Business Multi-Partner Solutions - Solution Acce..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/pricing/enroll-max-price.md",
+        "title": "Enroll in the max price feature"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/multi-partner-solution-embedded-creation",
+        "title": "Multi-Partner Solution — Embedded creation | Developer Do..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/overview",
+        "title": "Partners | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/groups/groups-participants-api",
+        "title": "WhatsApp Business Cloud API - Groups Participants API | D..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/groups/group-messaging.md",
+        "title": "Page Not Found - Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/pricing/max-price-billing-sku",
+        "title": "Max price billing SKU: Invoice and analytics API updates ..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-library",
+        "title": "Template Library | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-quality",
+        "title": "Template quality rating | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/whatsapp-business-pre-verified-phone-numbers-api/v25.0.md",
+        "title": "WhatsApp Business Pre-Verified Phone Numbers API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/get-started",
+        "title": "Get started with Conversation Routing | Developer Documen..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-in/checkout-button-templates.md",
+        "title": "Checkout button templates"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-br/payment-request-cta.md",
+        "title": "Payment request CTA templates (Brazil)"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/message-template-api",
+        "title": "WhatsApp Cloud API - Message Template API | Developer Doc..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/support/migrating-existing-whatsapp-number-to-a-business-account.md",
+        "title": "Page Not Found - Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/account_review_update",
+        "title": "account_review_update webhook reference | Developer Docum..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/groups/groups-query-api",
+        "title": "WhatsApp Business Cloud API - Groups Query API | Develope..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/phone_number_name_update.md",
+        "title": "phone_number_name_update webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/phone-numbers/overview.md",
+        "title": "Page Not Found - Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/user_preferences.md",
+        "title": "user_preferences webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/updates-to-pricing",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-in/payment-links.md",
+        "title": "Accept Payments via Payment Links"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/whatsapp-business-app-login",
+        "title": "WhatsApp Business app login | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users/?locale=fr_FR",
+        "title": "Intégrer les personnes utilisant l’application WhatsApp B..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/whatsapp-business-partner-onboarding-to-mm-lite-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/webhooks-override",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/message_template_status_update",
+        "title": "message_template_status_update webhook reference | Develo..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/share-and-revoke-credit-lines.md",
+        "title": "Managing credit lines"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/multi-solution-conversations.md",
+        "title": "How to use Multi-Solution Conversations (MSC)"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/whatsapp-business-account-solutions-list-api",
+        "title": "WhatsApp Business Account Solutions List API | Developer ..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/gettingstarted/health-insurance.md",
+        "title": "Use Case Guide: Insurance Quote"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/localized-business-verification",
+        "title": "Localized business verification | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/default-flow",
+        "title": "Embedded Signup default flow | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/override",
+        "title": "Webhook overrides | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/reaction-messages",
+        "title": "Reaction messages | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/groups-management-api",
+        "title": "WhatsApp Business Cloud API - Groups Management API | Dev..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/automatic_events",
+        "title": "automatic_events webhook reference | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/interactive-cta-url-messages",
+        "title": "Interactive Call-to-Action URL Button Messages | Develope..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-in/orderstatustemplate.md",
+        "title": "Send order status template message"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/whatsapp-business-phone-number-api.md",
+        "title": "Page Not Found - Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/assigned-users-management-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/phone-number-verification-request-code-api/v23.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/direct-send/view-generated-templates.md",
+        "title": "View templates generated by Direct Send"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/support/migrating-customers-off-solutions-via-embedded-signup",
+        "title": "Migrating customers off of a Multi-Partner Solution using..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/assigned-users-management-api",
+        "title": "WhatsApp Business Account - Assigned Users Management API..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/account-model-evolution/messaging.md",
+        "title": "Managing messaging accounts"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/reference.md",
+        "title": "API and Webhook Reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/pre-filled-data.md",
+        "title": "Pre-filling screens"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/commerce-settings-api",
+        "title": "WhatsApp Cloud API - Commerce Settings API | Developer Do..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-mx/overview",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/ai-providers.md",
+        "title": "New pricing policy for AI Providers leveraging the WhatsA..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/block-api/v25.0.md",
+        "title": "WhatsApp Cloud API - Block API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/automatic-events-api.md",
+        "title": "Automatic Events API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/pricing/max-price-billing-sku.md",
+        "title": "Max price billing SKU: Invoice and analytics API updates"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/call-permission-request-message-template",
+        "title": "Call permission request message template | Developer Docu..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/register-api/v23.0.md",
+        "title": "WhatsApp Cloud API - Register API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/direct-send/faq.md",
+        "title": "Direct Send FAQ"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/business-account-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-in/orderdetailstemplate.md",
+        "title": "Send order details template (India) - WhatsApp"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/set-up-whatsapp-echo-bot.md",
+        "title": "Create a test webhook endpoint"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/automatic_events.md",
+        "title": "automatic_events webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/set-commerce-settings.md",
+        "title": "Set commerce settings"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/policy-enforcement-violations.md",
+        "title": "WhatsApp Business Platform Policy Violations"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/phone-numbers.md",
+        "title": "Business phone numbers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-solution/solution-details-api/v25.0.md",
+        "title": "WhatsApp Business Multi-Partner Solutions - Solution Deta..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/support/error-codes.md",
+        "title": "WhatsApp error codes"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/whatsapp-business-partner-onboarding-to-mm-lite-api",
+        "title": "WhatsApp Business Partner Onboarding to MM Lite API | Dev..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/version-5-public-preview",
+        "title": "Version 5 Public Preview | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/manage-webhooks",
+        "title": "Managing webhooks | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/whatsapp-business-account-phone-number-api",
+        "title": "WhatsApp Business Account Phone Number API | Developer Do..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/support/adding-waba-to-mps.md",
+        "title": "Adding an account to a Multi-Partner Solution"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/healthmonitoring.md",
+        "title": "Flow Health and Monitoring"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/video.md",
+        "title": "Video messages webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/location-request-messages",
+        "title": "Location request messages | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/entry-points-and-routing",
+        "title": "Entry points and routing | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/pricing/enroll-max-price",
+        "title": "Enroll in the max price feature | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/owned-whatsapp-business-accounts/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/image.md",
+        "title": "Image messages webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/subscribed-apps-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/application/application-solutions-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/whatsapp-business-account-phone-number-api.md",
+        "title": "Page Not Found - Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-pacing",
+        "title": "Template pacing | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-customers-as-a-solution-partner.md",
+        "title": "Onboarding business customers as a Solution Partner"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/commerce-settings-api/v23.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/gettingstarted/health-insurance",
+        "title": "Use Case Guide: Insurance Quote | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/verify-code-api",
+        "title": "WhatsApp Business Account Phone Number Verification - Ver..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/authentication-templates/keyboard-suggestions",
+        "title": "Keyboard suggestions | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/phone-number-management-api/v25.0.md",
+        "title": "WhatsApp Business API - Phone Number Management API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-br/payment-request-cta",
+        "title": "Payment request CTA templates (Brazil) | Developer Docume..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/direct-send-utility",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/media_upload.md",
+        "title": "Media upload components"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/interactive-list-messages.md",
+        "title": "Interactive list messages"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/manage-accounts",
+        "title": "Manage Messaging accounts | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/register-api/v23.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/mpm-template-messages.md",
+        "title": "Multi-product message templates"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/webhooks/whatsapp-incoming-webhook-payload/v25.0.md",
+        "title": "WhatsApp Incoming Webhook Payload"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/conversational-automation-api/v25.0.md",
+        "title": "WhatsApp Business Account - Conversational Automation API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/support/load-testing",
+        "title": "Load Testing on Cloud API | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/call-settings",
+        "title": "Configure Call Settings | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/whatsapp-business-profile-api/v23.0.md",
+        "title": "WhatsApp Cloud API - WhatsApp Business Profile API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/catalog-template-messages",
+        "title": "Catalog templates | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/share-products",
+        "title": "Share products with WhatsApp users | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/address-messages",
+        "title": "Address Messages | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/app-review-guidelines.md",
+        "title": "Calling API App Review Guidelines"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/pricing/whatsapp-manager-visibility",
+        "title": "Control max price visibility in WhatsApp Manager (BETA) |..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/whatsapp-business-accounts",
+        "title": "WhatsApp accounts and Messaging accounts | Developer Docu..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review",
+        "title": "WhatsApp app review | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/pricing/whatsapp-manager-experience.md",
+        "title": "WhatsApp Manager experience"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits.md",
+        "title": "Messaging Limits"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/changelog?filter=October%2016%2C%202025",
+        "title": "WhatsApp changelog | Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/direct-send/supported-message-types",
+        "title": "Supported message types | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/per-user-limits",
+        "title": "Per-user marketing template message limits | Developer Do..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/support/business-customer-support",
+        "title": "Suporte para clientes integrados | Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/media/media-download-api/v25.0.md",
+        "title": "WhatsApp Cloud API - Media Download API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/healthmonitoring",
+        "title": "Flow Health and Monitoring | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/changelog",
+        "title": "WhatsApp changelog | Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/reaction-messages.md",
+        "title": "Reaction messages"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/groups-management-api/v23.0.md",
+        "title": "WhatsApp Business Cloud API - Groups Management API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/media/media-download-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-in/overview",
+        "title": "Payments API — India | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/authentication-templates/template-preview",
+        "title": "Template previews | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates",
+        "title": "Marketing templates | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/support/adding-waba-to-mps",
+        "title": "Adding an account to a Multi-Partner Solution | Developer..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/local-storage",
+        "title": "Local storage | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/media/media-download-api",
+        "title": "WhatsApp Cloud API - Media Download API | Developer Docum..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/account_review_update.md",
+        "title": "account_review_update webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/image-messages.md",
+        "title": "Image messages"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-mx/cash-voucher",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/flowjson.md",
+        "title": "Flow JSON"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/business_capability_update.md",
+        "title": "business_capability_update webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/get-started.md",
+        "title": "Get started with the Marketing Messages API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/upgrade-to-tech-partner",
+        "title": "Upgrade to a Technology Partner | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/measurement-partners",
+        "title": "Measurement Partners | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-customers-as-a-tech-provider",
+        "title": "Onboarding business customers as a Tech Provider or Tech ..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/interactive-reply-buttons-messages",
+        "title": "Interactive reply buttons messages | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/message-template-api.md",
+        "title": "WhatsApp Cloud API - Message Template API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/whatsapp-business-pre-verified-phone-number-sharing-api/v25.0.md",
+        "title": "WhatsApp Business Pre-Verified Phone Number Sharing API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/template_category_update",
+        "title": "template_category_update webhook reference | Developer Do..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-media",
+        "title": "Template media | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/permissions.md",
+        "title": "WhatsApp permissions"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/document.md",
+        "title": "Document messages webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/smb_message_echoes.md",
+        "title": "smb_message_echoes webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in.md",
+        "title": "Get opt-in for WhatsApp"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/document-messages.md",
+        "title": "Document messages"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-scoped-user-ids",
+        "title": "Business-scoped user IDs | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/utility-templates/utility-templates",
+        "title": "Utility templates | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/media-upload-api",
+        "title": "WhatsApp Cloud API - Media Upload API | Developer Documen..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/access-verification.md",
+        "title": "Page Not Found - Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/unsupported",
+        "title": "Unsupported messages webhook reference | Developer Docume..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/phone-numbers?locale=pt_BR",
+        "title": "Números de telefone comerciais | Documentação do desenvol..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-mx/payment-links",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/authentication-templates/authentication-templates.md",
+        "title": "Authentication templates"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-pausing.md",
+        "title": "Template pausing"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/utility-templates/location-templates.md",
+        "title": "Location templates (utility templates) - WhatsApp"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/pricing.md",
+        "title": "Calling API Pricing"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/groups/get-started",
+        "title": "Get started with Groups API | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/errors.md",
+        "title": "Embedded Signup Flow Errors"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/prepaid-billing.md",
+        "title": "Prepaid billing"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/flows-templates",
+        "title": "Flows Templates - WhatsApp Flows | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/direct-send/configure-message-ttl.md",
+        "title": "Configure message time-to-live (TTL)"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/change-billing-currency",
+        "title": "Change billing currency via API | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-in/onboarding-apis.md",
+        "title": "Onboarding APIs"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/implementation.md",
+        "title": "Implementation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/user/assigned-whatsapp-business-accounts-api",
+        "title": "WhatsApp Business - Assigned WhatsApp Business Accounts A..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/direct-send/send-utility-and-authentication-messages.md",
+        "title": "Send utility and authentication messages"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/authentication-templates/error-signals.md",
+        "title": "Error Signals"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/conversational-components.md",
+        "title": "Conversational Components"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview",
+        "title": "Template fundamentals | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account.md",
+        "title": "Page Not Found - Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/message-history/whatsapp-business-message-history-events-api",
+        "title": "WhatsApp Business Message History Events API | Developer ..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/pricing/whatsapp-manager-experience",
+        "title": "WhatsApp Manager experience | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users.md",
+        "title": "Onboard WhatsApp Business app users"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/changelog/?filter=October%201%2C%202026",
+        "title": "WhatsApp changelog | Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/changelog",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/interactive-media-carousel-messages",
+        "title": "Interactive media carousel messages | Developer Documenta..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/add-phone-numbers-api/v25.0.md",
+        "title": "WhatsApp Business Management - Add Phone Numbers API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/call-settings.md",
+        "title": "Configure Call Settings"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/location-request-messages.md",
+        "title": "Location request messages"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/change-billing-currency.md",
+        "title": "Change billing currency via API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/groups/reference.md",
+        "title": "Group management"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/changelogs",
+        "title": "WhatsApp Flows changelog | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/commerce-settings-api/v23.0.md",
+        "title": "WhatsApp Cloud API - Commerce Settings API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/create-webhook-endpoint",
+        "title": "Create a webhook endpoint | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/user-initiated-calls.md",
+        "title": "User-initiated calls"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/application/solution-creation-api/v25.0.md",
+        "title": "WhatsApp Business Multi-Partner Solutions - Solution Crea..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/phone-number-verification-request-code-api/v23.0.md",
+        "title": "WhatsApp Cloud API - Phone Number Verification Request Co..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/catalog-template-messages.md",
+        "title": "Catalog templates"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/multi-solution-conversations",
+        "title": "How to use Multi-Solution Conversations (MSC) | Developer..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/block-users.md",
+        "title": "Block users"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/groups/groups-messaging",
+        "title": "Group messaging | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/support/migrating-customers-off-solutions-via-meta-business-suite.md",
+        "title": "Migrating customers off a Multi-Partner Solution using Me..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/address-messages.md",
+        "title": "Address Messages"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/contacts-messages.md",
+        "title": "Contacts messages"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/phone-numbers/quality-rating.md",
+        "title": "Page Not Found - Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/revoke.md",
+        "title": "Revoke messages webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/authentication-international-rates",
+        "title": "Authentication-international rates | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/document-messages",
+        "title": "Document messages | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-br/overview",
+        "title": "Payments API - Brazil | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/support/migrating-phone-numbers-among-solution-partners-via-embedded-signup",
+        "title": "Migrate a phone number via Embedded Signup - WhatsApp | D..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-solution/accept-deactivation-request-api/v25.0.md",
+        "title": "WhatsApp Business Multi-Partner Solutions - Accept Deacti..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-bot/bot-details-api",
+        "title": "WhatsApp Business Bot - Bot Details API | Developer Docum..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/edit",
+        "title": "Edit messages webhook reference | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-profiles",
+        "title": "Business profiles - WhatsApp | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/messages/media-messages.md",
+        "title": "Page Not Found - Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/button.md",
+        "title": "Button messages webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-in/upi-intent/pg-guide-ccavenue.md",
+        "title": "Integrate the CCAvenue payment gateway"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing?locale=en_US",
+        "title": "Pricing on the WhatsApp Business Platform | Developer Doc..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/get-started-for-solution-partners.md",
+        "title": "Get started as a Technology Partner with the Reseller add-on"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/groups/groups-participants-api/v23.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/qr-codes",
+        "title": "QR Codes and Short Links | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/support/health-status",
+        "title": "Messaging and Calling Health Status | Developer Documenta..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/support/migrating-wabas-among-solution-partners-via-embedded-signup.md",
+        "title": "Migrating a Messaging account from one Solution Partner t..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-comparison.md",
+        "title": "Template Comparison"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/direct-send/view-insights-and-analytics.md",
+        "title": "View insights and analytics"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/template-messages",
+        "title": "Template messages | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/versioning.md",
+        "title": "WhatsApp Flows versioning"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages.md",
+        "title": "Service messages"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/contacts-messages",
+        "title": "Contacts messages | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-library.md",
+        "title": "Template Library"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/overview.md",
+        "title": "Page Not Found - Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/thread-lifecycle",
+        "title": "Thread lifecycle | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-in/upi-intent.md",
+        "title": "Receive UPI Payments Through WhatsApp"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/support/migrating-wabas-among-solutions-via-meta-business-suite",
+        "title": "Migrate customers via Meta Business Suite - WhatsApp | De..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/register-api",
+        "title": "WhatsApp Cloud API - Register API | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/create-an-alternate-routing-group.md",
+        "title": "Create an alternate routing group"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/bestpractices",
+        "title": "WhatsApp Flows best practices | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/identity-change.md",
+        "title": "Identity Change"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/authentication-templates/autofill-button-authentication-templates.md",
+        "title": "One-tap autofill authentication templates"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-quality.md",
+        "title": "Template quality rating"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/components",
+        "title": "Components | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/schedules-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/conversation-context",
+        "title": "Conversation context | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/gettingstarted/purchase-intent",
+        "title": "Use Case Guide: Collect Purchase Interest | Developer Doc..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/message-api/v25.0.md",
+        "title": "WhatsApp Cloud API - Message API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/typing-indicators.md",
+        "title": "Typing indicators"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/manage-phone-numbers",
+        "title": "Client phone numbers | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/?locale=en_US",
+        "title": "Pricing on the WhatsApp Business Platform | Developer Doc..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-account-number/whatsapp-account-number-api/v25.0.md",
+        "title": "WhatsApp Business API - WhatsApp Account Number API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/authentication-templates/copy-code-button-authentication-templates.md",
+        "title": "Copy code authentication templates"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/groups/groups-query-api/v23.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/send-marketing-messages",
+        "title": "Send Marketing Messages | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/media/media-api",
+        "title": "WhatsApp Cloud API - Media API | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/conversation-based-pricing.md",
+        "title": "Conversation-based pricing (Deprecated)"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/multi-partner-solutions",
+        "title": "Multi-Partner Solutions | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/changelog/rss"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/authentication-templates/authentication-best-practices",
+        "title": "Best practices for authenticating users via WhatsApp | De..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/whatsapp-business-accounts.md",
+        "title": "WhatsApp accounts and Messaging accounts"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/utility-templates/utility-call-permission-request-templates",
+        "title": "Call permission request templates | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/gettingstarted/personalised-offer",
+        "title": "Use Case Guide: Capture interest for a personalised Offer..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/get-started.md",
+        "title": "Get started with Conversation Routing"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing.md",
+        "title": "Pricing on the WhatsApp Business Platform"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-archival",
+        "title": "Template archival | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/phone-number-deregister-api/v23.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/mpm-template-messages",
+        "title": "Multi-product message templates | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/add-phone-numbers-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-profiles.md",
+        "title": "Business profiles - WhatsApp"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/video-messages",
+        "title": "Video Messages | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/settings-api/v23.0.md",
+        "title": "WhatsApp Cloud API - Settings API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/groups/pricing.md",
+        "title": "Groups API Pricing"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/throughput.md",
+        "title": "Throughput"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/implementingyourflowendpoint.md",
+        "title": "Implement endpoints for Flows"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/support.md",
+        "title": "Solution providers support - WhatsApp"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-br/overview.md",
+        "title": "Payments API - Brazil"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/whatsapp-business-qr-code-management-api",
+        "title": "WhatsApp Cloud API - WhatsApp Business QR Code Management..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/message-history/whatsapp-business-message-history-events-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/whatsapp-business-account-phone-number-api/v23.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/groups/faq",
+        "title": "Groups API FAQ | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/direct-send/view-insights-and-analytics",
+        "title": "View insights and analytics | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/support/load-testing.md",
+        "title": "Load Testing on Cloud API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/business-compliance-information-api",
+        "title": "WhatsApp Business Cloud API - Business Compliance Informa..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/overview.md",
+        "title": "Marketing Messages API for WhatsApp"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/standby-partners.md",
+        "title": "Standby partners"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/utility-templates/utility-templates.md",
+        "title": "Utility templates"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/migrate-existing-whatsapp-number-to-a-business-account.md",
+        "title": "Migrate an existing WhatsApp number to a business account"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-groups.md",
+        "title": "Template groups"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-pre-verified-phone-number/whatsapp-business-pre-verified-phone-number-partners-api/v25.0.md",
+        "title": "WhatsApp Business Pre-Verified Phone Number Partners API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/whatsapp-business-accounts-api",
+        "title": "WhatsApp Business Accounts API | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/subscribed-apps-api.md",
+        "title": "WhatsApp Business Account - Subscribed Apps API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/default-flow.md",
+        "title": "Embedded Signup default flow"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/version-4",
+        "title": "Version 4 | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/smb_message_echoes",
+        "title": "smb_message_echoes webhook reference | Developer Document..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/direct-send/api-reference",
+        "title": "Direct Send API reference | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-template-messages",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/version-4-public-preview.md",
+        "title": "Version 4 Public Preview"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/version-4.md",
+        "title": "Version 4"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/message-history/whatsapp-business-message-history-events-api/v25.0.md",
+        "title": "WhatsApp Business Message History Events API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/conversational-components",
+        "title": "Conversational Components | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/message_template_status_update.md",
+        "title": "message_template_status_update webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/coupon-templates.md",
+        "title": "Coupon code templates"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/whatsapp-business-account-solutions-list-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/payload-examples",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/video",
+        "title": "Video messages webhook reference | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/lifecycle.md",
+        "title": "Lifecycle of a Flow"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/message-templates",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/prepaid-billing",
+        "title": "Prepaid billing | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/gettingstarted/personalised-offer.md",
+        "title": "Use Case Guide: Capture interest for a personalised Offer"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messaging-handovers.md",
+        "title": "messaging_handovers webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling",
+        "title": "Cloud API Calling | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/changelog.md",
+        "title": "WhatsApp changelog"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/phone-number-api.md",
+        "title": "Page Not Found - Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/get-started-for-tech-providers",
+        "title": "Become a Tech Provider | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/version-5",
+        "title": "Version 5 | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/business-account-api/v25.0.md",
+        "title": "WhatsApp Cloud API - Business Account API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/template-api/v23.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/migrate-existing-whatsapp-number-to-a-business-account",
+        "title": "Migrate an existing WhatsApp number to a business account..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-solution/send-deactivation-request-api",
+        "title": "WhatsApp Business Multi-Partner Solutions - Send Deactiva..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/audio.md",
+        "title": "Audio messages webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-solution/access-token-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/system.md",
+        "title": "System messages webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling.md",
+        "title": "Cloud API Calling"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/image",
+        "title": "Image messages webhook reference | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/groups/groups-invite-link-api",
+        "title": "WhatsApp Business Cloud API - Groups Invite Link API | De..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/whatsapp-business-qr-code-api/v24.0.md",
+        "title": "WhatsApp Cloud API - WhatsApp Business QR Code API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/support/migrating-phone-numbers-among-solution-partners-programmatically",
+        "title": "Migrate a phone number programmatically - WhatsApp | Deve..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-migration.md",
+        "title": "Template migration"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/gettingstarted/pre-approved-loan.md",
+        "title": "Use Case Guide: Get leads for a pre-approved loan / credi..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/business-compliance-information-api/v23.0.md",
+        "title": "WhatsApp Business Cloud API - Business Compliance Informa..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/groups-management-api.md",
+        "title": "WhatsApp Business Cloud API - Groups Management API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/application/application-connected-client-businesses",
+        "title": "Meta Graph API - Application Connected Client Businesses ..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/account_update.md",
+        "title": "account_update webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/changelog/?filter=October%205%2C%202026",
+        "title": "WhatsApp changelog | Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/partner-led-business-verification",
+        "title": "Partner-led Business Verification | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/block-api",
+        "title": "WhatsApp Cloud API - Block API | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/changelog",
+        "title": "Marketing Messages API changelog | Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-bot/bot-details-api/v25.0.md",
+        "title": "WhatsApp Business Bot - Bot Details API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/gettingstarted",
+        "title": "Get started with WhatsApp Flows | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/ctwa/welcome-message-sequences.md",
+        "title": "Welcome Message Sequences - API Guide"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/examples.md",
+        "title": "WhatsApp Flows examples"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/multi-partner-solution-embedded-creation.md",
+        "title": "Multi-Partner Solution — Embedded creation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/groups/get-started.md",
+        "title": "Get started with Groups API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/pre-filled-data",
+        "title": "Pre-filling screens | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/multi-partner-solutions.md",
+        "title": "Multi-Partner Solutions"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/catalog-link-messages.md",
+        "title": "Catalog link messages"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-in/upi-intent/dynamic-vpa",
+        "title": "Receive UPI payments through WhatsApp (recommended) | Dev..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-in/pg.md",
+        "title": "Receive payments via payment gateways on WhatsApp"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/phone-number-api/v23.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/application/application-connected-client-businesses/v25.0.md",
+        "title": "Meta Graph API - Application Connected Client Businesses"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-comparison",
+        "title": "Template Comparison | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides",
+        "title": "WhatsApp Flows overview | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/media-card-carousel-templates.md",
+        "title": "Media card carousel templates"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/ctwa/welcome-message-sequences",
+        "title": "Welcome Message Sequences - API Guide | Developer Documen..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/contacts",
+        "title": "Contacts messages webhook reference | Developer Documenta..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/user-call-permissions.md",
+        "title": "Obtain user call permissions"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-pre-verified-phone-number/whatsapp-business-pre-verified-phone-number-api/v25.0.md",
+        "title": "WhatsApp Business Pre-Verified Phone Number API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/smb_app_state_sync.md",
+        "title": "smb_app_state_sync webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/supported-languages.md",
+        "title": "Supported Languages"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/client-whatsapp-business-accounts-api",
+        "title": "WhatsApp Business Platform - Client WhatsApp Business Acc..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/pricing/whatsapp-manager-visibility.md",
+        "title": "Control max price visibility in WhatsApp Manager (BETA)"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/media-card-carousel-templates",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-solution/solution-details-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-pre-verified-phone-number/whatsapp-business-pre-verified-phone-number-partners-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/register-api.md",
+        "title": "WhatsApp Cloud API - Register API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/phone-number-registration",
+        "title": "WhatsApp Business Cloud API - Phone Number Registration |..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/obo-model-deprecation",
+        "title": "On-Behalf-Of account ownership model deprecation | Develo..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/errors.md",
+        "title": "Errors messages webhooks reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/whatsapp-business-qr-code-api/v24.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/message-api",
+        "title": "WhatsApp Cloud API - Message API | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/reference/flowsapi.md",
+        "title": "Page Not Found - Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/template-api",
+        "title": "WhatsApp Cloud API - Template API | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/gettingstarted/purchase-intent.md",
+        "title": "Use Case Guide: Collect Purchase Interest"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/phone-numbers-api",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/migration-intent-api/v23.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/sandbox.md",
+        "title": "Set Up a Sandbox Account for Calling"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/permissions",
+        "title": "WhatsApp permissions | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews",
+        "title": "Link Previews | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/owned-whatsapp-business-accounts",
+        "title": "WhatsApp Business Management API - Owned WhatsApp Busines..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-pre-verified-phone-number/whatsapp-business-pre-verified-phone-number-api",
+        "title": "WhatsApp Business Pre-Verified Phone Number API | Develop..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/whatsapp-official-business-accounts",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/media.md",
+        "title": "Media"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/tap-target-url-title-override",
+        "title": "Tap target title URL override | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/app-only-install",
+        "title": "App-Only Install | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/support/migrating-wabas-among-solutions-via-embedded-signup",
+        "title": "Migrate customers via Embedded Signup - WhatsApp | Develo..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/direct-send/business-named-templates",
+        "title": "Business-named templates | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/components",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/message_template_quality_update.md",
+        "title": "message_template_quality_update webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/whatsapp-business-account-phone-number-api/v25.0.md",
+        "title": "Page Not Found - Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-groups",
+        "title": "Template groups | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/whatsapp-business-pre-verified-phone-number-sharing-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/calling-api",
+        "title": "WhatsApp Cloud API - Calling API | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/utility-templates.md",
+        "title": "Page Not Found - Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/testingdebugging",
+        "title": "Testing and Debugging Flows | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/overview.md",
+        "title": "Embedded Signup"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/authentication-templates/zero-tap-authentication-templates.md",
+        "title": "Zero-tap authentication templates"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/whatsapp-business-qr-code-api",
+        "title": "WhatsApp Cloud API - WhatsApp Business QR Code API | Deve..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/business-encryption-api",
+        "title": "WhatsApp Cloud API - Business Encryption API | Developer ..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/smb_app_state_sync",
+        "title": "smb_app_state_sync webhook reference | Developer Document..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/direct-send/faq",
+        "title": "Direct Send FAQ | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/analytics.md",
+        "title": "Analytics"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/catalog-messages.md",
+        "title": "Catalog messages"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/business-account-api",
+        "title": "WhatsApp Cloud API - Business Account API | Developer Doc..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/template-api/v23.0.md",
+        "title": "WhatsApp Cloud API - Template API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-br/boleto.md",
+        "title": "Boleto"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/limited-time-offer-templates",
+        "title": "Limited-time offer templates | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/call-button-messages-deep-links.md",
+        "title": "Send WhatsApp Call Button Messages and Deep Links"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/support/api-status-page.md",
+        "title": "WhatsApp for Business Platform Status"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/support/migrating-wabas-among-solutions-via-embedded-signup.md",
+        "title": "Migrate customers via Embedded Signup - WhatsApp"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/identity-change",
+        "title": "Identity Change | Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/catalogs-overview",
+        "title": "Catalogs overview | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-in/upi-intent/pg-guide-cashfree",
+        "title": "Cashfree Payment Gateway Integration Guide | Developer Do..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-mx/orderdetailstemplate",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/authentication-templates/keyboard-suggestions.md",
+        "title": "Keyboard suggestions"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/phone-number-api/v23.0.md",
+        "title": "WhatsApp Cloud API - Phone Number API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/non-template-messages",
+        "title": "Upcoming pricing updates for Meta Business Agent, service..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/call-recording",
+        "title": "Call recording | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/metrics_api.md",
+        "title": "Metrics API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-solution/access-token-api",
+        "title": "WhatsApp Business Multi-Partner Solutions - Access Token ..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/support/coexistence",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages.md",
+        "title": "messages webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/interactive-cta-url-messages.md",
+        "title": "Interactive Call-to-Action URL Button Messages"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/sticker-messages",
+        "title": "Sticker messages | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/custom-flows.md",
+        "title": "Customizing the default flow"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/direct-send/supported-features-and-limits.md",
+        "title": "Supported features and limits"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/message-api/v24.0.md",
+        "title": "WhatsApp Cloud API - Message API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/direct-send/view-generated-templates",
+        "title": "View templates generated by Direct Send | Developer Docum..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/implementingyourflowendpoint",
+        "title": "Implement endpoints for Flows | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/marketing-messages",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-account-number/whatsapp-account-number-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/migration-intent-api",
+        "title": "WhatsApp Business Account - Migration Intent API | Develo..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/whatsapp-business-encryption.md",
+        "title": "Flows Encryption"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/message_template_components_update.md",
+        "title": "message_template_components_update webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews.md",
+        "title": "Link Previews"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/partner-initiated-waba-creation",
+        "title": "Partner-initiated Messaging account creation | Developer ..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/flowswebhooks.md",
+        "title": "Flows Webhooks"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/spm-template-messages",
+        "title": "Single-product message templates | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/authentication-templates/error-signals",
+        "title": "Error Signals | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account-migration-intent/migration-intent-details-api",
+        "title": "WhatsApp Business Account - Migration Intent Details API ..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/override.md",
+        "title": "Webhook overrides"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/location-templates",
+        "title": "Location templates (marketing templates) - WhatsApp | Dev..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/location",
+        "title": "Location messages webhook reference | Developer Documenta..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/application/solution-creation-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/payment_configuration_update.md",
+        "title": "payment_configuration_update webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-solution/access-token-api/v25.0.md",
+        "title": "WhatsApp Business Multi-Partner Solutions - Access Token API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/application/application-connected-client-businesses/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-customers",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/two-step-verification",
+        "title": "Two-Step Verification | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/partner_solutions.md",
+        "title": "partner_solutions webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/troubleshooting",
+        "title": "Troubleshoot WhatsApp Calling Errors - Reference Guide | ..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/whatsapp-business-profile-api",
+        "title": "WhatsApp Cloud API - WhatsApp Business Profile API | Deve..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/whatsapp-business-partner-onboarding-to-mm-lite-api/v25.0.md",
+        "title": "WhatsApp Business Partner Onboarding to MM Lite API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/image-messages",
+        "title": "Image messages | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/track-landing-page-views",
+        "title": "Tracking landing page view events | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/support/experiments",
+        "title": "Experiments | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/whatsapp-business-account-api",
+        "title": "WhatsApp Business Account API | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/standby-partners",
+        "title": "Standby partners | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/get-started",
+        "title": "Get started with the Marketing Messages API | Developer D..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/track-landing-page-views.md",
+        "title": "Tracking landing page view events"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/group",
+        "title": "Group messages webhook reference | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/message_template_quality_update",
+        "title": "message_template_quality_update webhook reference | Devel..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-br/offsite-pix",
+        "title": "Offsite Pix payments | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/single-product-messages.md",
+        "title": "Single-product messages"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/deep-links",
+        "title": "Deep links | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-profile/whatsapp-business-profile-node-api/v25.0.md",
+        "title": "WhatsApp Business Profile Node API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/mark-message-as-read",
+        "title": "Mark messages as read | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/in-app-signup",
+        "title": "In-App Signup | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/overview",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/reference/api-for-whatsapp-flows/llms.txt",
+        "title": "WhatsApp Flows API Reference llms.txt"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/portfolio-pacing",
+        "title": "Business portfolio pacing | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-br/orders.md",
+        "title": "WhatsApp orders"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/call-transcription.md",
+        "title": "Call transcription"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/data-privacy-and-security.md",
+        "title": "Data Privacy & Security"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/lifecycle",
+        "title": "Lifecycle of a Flow | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/no-storage.md",
+        "title": "No Storage"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/thread-control.md",
+        "title": "Thread control"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/direct-send/api-reference.md",
+        "title": "Direct Send API reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/media/media-upload-api",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/verify-code-api/v23.0.md",
+        "title": "WhatsApp Business Account Phone Number Verification - Ver..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/calling-webhooks.md",
+        "title": "Calling webhooks"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/conversational-automation-api",
+        "title": "WhatsApp Business Account - Conversational Automation API..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/schedules-api/v25.0.md",
+        "title": "WhatsApp Business Account - Schedules API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/policy-enforcement",
+        "title": "WhatsApp Business Platform policy and spam enforcement | ..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/direct-send/media-headers.md",
+        "title": "Media message headers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/direct-send/integrity-and-content-guidelines.md",
+        "title": "Integrity and content guidelines"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/prepare-for-conversation-routing.md",
+        "title": "Prepare for Conversation Routing"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/migration-intent-api/v23.0.md",
+        "title": "WhatsApp Business Account - Migration Intent API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/support/experiments.md",
+        "title": "Experiments"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/phone-number-registration/v23.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/account-model-evolution/managing-messaging-accounts",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/registering-phone-numbers.md",
+        "title": "Registering business phone numbers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-solution/solution-accept-api/v25.0.md",
+        "title": "WhatsApp Business Multi-Partner Solutions - Solution Acce..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/create-webhook-endpoint.md",
+        "title": "Create a webhook endpoint"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/phone-number-management-api",
+        "title": "WhatsApp Business API - Phone Number Management API | Dev..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/direct-send/integrity-and-content-guidelines",
+        "title": "Integrity and content guidelines | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/error-codes?locale=pt_BR",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/multi-product-messages.md",
+        "title": "Multi-product messages"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/overview",
+        "title": "Conversation Routing | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates.md",
+        "title": "Marketing templates"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/playground.md",
+        "title": "Playground"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/phone-number-verification-request-code-api",
+        "title": "WhatsApp Cloud API - Phone Number Verification Request Co..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/whatsapp-business-pre-verified-phone-numbers-api",
+        "title": "WhatsApp Business Pre-Verified Phone Numbers API | Develo..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/versions",
+        "title": "WhatsApp versioning | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-solution/solution-details-api",
+        "title": "WhatsApp Business Multi-Partner Solutions - Solution Deta..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/mark-message-as-read.md",
+        "title": "Mark messages as read"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/account-model-evolution/messaging",
+        "title": "Managing messaging accounts | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/manage-accounts.md",
+        "title": "Manage Messaging accounts"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/share-and-revoke-credit-lines",
+        "title": "Managing credit lines | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-profile/whatsapp-business-profile-node-api",
+        "title": "WhatsApp Business Profile Node API | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/changelog/rss"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/in-app-signup.md",
+        "title": "In-App Signup"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/schedules-api",
+        "title": "WhatsApp Business Account - Schedules API | Developer Doc..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/manage-system-users",
+        "title": "Manage System Users | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/custom-marketing-templates.md",
+        "title": "Custom marketing templates"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview.md",
+        "title": "WhatsApp webhooks"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/support.md",
+        "title": "Looking for Help?"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/client-whatsapp-business-accounts-api/v25.0.md",
+        "title": "WhatsApp Business Platform - Client WhatsApp Business Acc..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/hosted-es.md",
+        "title": "Hosted Embedded Signup"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/contextual-replies.md",
+        "title": "Contextual replies"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/upload-inventory.md",
+        "title": "Upload inventory to Meta"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/standby",
+        "title": "Standby webhooks | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/support/error-codes",
+        "title": "WhatsApp error codes | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/whatsapp-business-account-solutions-list-api/v25.0.md",
+        "title": "WhatsApp Business Account Solutions List API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/authentication-templates/template-preview.md",
+        "title": "Template previews"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/location-messages",
+        "title": "Location messages | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-migration",
+        "title": "Template migration | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/catalogs-overview.md",
+        "title": "Catalogs overview"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/changelog/?filter=November%2010%2C%202026",
+        "title": "WhatsApp changelog | Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/pixel-tracking.md",
+        "title": "Tracking with the Meta Pixel"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/track-click-events",
+        "title": "Tracking click events | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/payment_configuration_update",
+        "title": "payment_configuration_update webhook reference | Develope..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/support/migrating-wabas-among-solutions-via-meta-business-suite.md",
+        "title": "Migrate customers via Meta Business Suite - WhatsApp"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/time-to-live.md",
+        "title": "Configure message time-to-live"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/groups/groups-join-requests-api/v23.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-in/upi-intent/pg-guide-billdesk.md",
+        "title": "BillDesk Payment Gateway Integration Guide"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/application/application-solutions-api",
+        "title": "WhatsApp Business Multi-Partner Solutions - Application S..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/add-phone-numbers-api",
+        "title": "WhatsApp Business Management - Add Phone Numbers API | De..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/throughput",
+        "title": "Throughput | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides.md",
+        "title": "WhatsApp Flows overview"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/sendingaflow",
+        "title": "Send a Flow message - WhatsApp Flows | Developer Document..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users?locale=pt_BR",
+        "title": "Como integrar usuários do app WhatsApp Business | Documen..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/create-webhook-endpoint/.md",
+        "title": "Page Not Found - Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization",
+        "title": "Template categorization | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-mx/payment-account",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/support/migrating-from-onprem-to-cloud",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/extended-credits-api",
+        "title": "WhatsApp Cloud API - Extended Credits API | Developer Doc..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/groups/webhooks",
+        "title": "Webhooks for Groups API | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/deep-links.md",
+        "title": "Deep links"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/direct-send/business-named-templates.md",
+        "title": "Business-named templates"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/history",
+        "title": "history webhook reference | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/pricing",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in?absolute_url_processed=1",
+        "title": "Get opt-in for WhatsApp | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/integration-patterns.md",
+        "title": "Integration Patterns"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/groups/groups-join-requests-api/v23.0.md",
+        "title": "WhatsApp Business Cloud API - Groups Join Requests API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/utility-templates/utility-call-permission-request-templates.md",
+        "title": "Call permission request templates"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/reference",
+        "title": "API and Webhook Reference | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/direct-send/media-headers",
+        "title": "Media message headers | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/phone-number-deregister-api",
+        "title": "WhatsApp Cloud API - Phone Number Deregister API | Develo..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/media-card-carousel-templates",
+        "title": "Media card carousel templates | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/examples",
+        "title": "WhatsApp Flows examples | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/business-compliance-information-api/v23.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/marketing-messages-api-for-whatsapp/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/account_update",
+        "title": "account_update webhook reference | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/localized-business-verification.md",
+        "title": "Localized business verification"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/view-metrics",
+        "title": "Viewing metrics | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/local-storage.md",
+        "title": "Local storage"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/phone_number_quality_update.md",
+        "title": "phone_number_quality_update webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/whatsapp-business-app-login.md",
+        "title": "WhatsApp Business app login"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/automatic-events-api",
+        "title": "Automatic Events API | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/versioning",
+        "title": "WhatsApp Flows versioning | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/support",
+        "title": "Looking for Help? | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/overview/getting-opt-in",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/hosted-es",
+        "title": "Hosted Embedded Signup | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/message-template-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages",
+        "title": "Service messages | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/utility-templates",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/business-profiles.md",
+        "title": "Business profiles (business phone numbers) - WhatsApp"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/manage-webhooks.md",
+        "title": "Managing webhooks"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/about-the-platform.md",
+        "title": "About the WhatsApp Business Platform"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/whatsapp-business-accounts-api/v23.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/button",
+        "title": "Button messages webhook reference | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-br/offsite-pix.md",
+        "title": "Offsite Pix payments"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/groups/error-codes.md",
+        "title": "Groups API Error Codes and Troubleshooting"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/system",
+        "title": "System messages webhook reference | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/user/assigned-whatsapp-business-accounts-api/v25.0.md",
+        "title": "WhatsApp Business - Assigned WhatsApp Business Accounts API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/support",
+        "title": "WhatsApp support | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-solution/solution-reject-api",
+        "title": "WhatsApp Business Multi-Partner Solutions - Solution Reje..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/test-business-phone-number.md",
+        "title": "Page Not Found - Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/direct-send/configure-message-ttl",
+        "title": "Configure message time-to-live (TTL) | Developer Document..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/versions.md",
+        "title": "WhatsApp versioning"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/interactive-media-carousel-messages.md",
+        "title": "Interactive media carousel messages"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/authentication-international-rates.md",
+        "title": "Authentication-international rates"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/integration-examples.md",
+        "title": "Integration Examples"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/pricing.md",
+        "title": "Set a max price for marketing messages (BETA)"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/support/api-status-page",
+        "title": "WhatsApp for Business Platform Status | Developer Documen..."
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/whatsapp-business-account-activities-api/v25.0.md",
+        "title": "WhatsApp Business Account Activities API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/data-privacy-and-security",
+        "title": "Data Privacy & Security | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/pricing",
+        "title": "Calling API Pricing | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/version-5.md",
+        "title": "Version 5"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/order.md",
+        "title": "Order messages webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messaging_handovers.md",
+        "title": "Page Not Found - Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/direct-send.md",
+        "title": "Direct Send messages"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-solution/send-deactivation-request-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/groups/pricing",
+        "title": "Groups API Pricing | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/webhooks/whatsapp-incoming-webhook-payload/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/reference/error-codes.md",
+        "title": "WhatsApp Flows error codes"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/groups/faq.md",
+        "title": "Groups API FAQ"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/unsupported.md",
+        "title": "Unsupported messages webhook reference"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/overview/business-verification",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/authentication-templates/copy-code-button-authentication-templates",
+        "title": "Copy code authentication templates | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/authentication-templates/bulk-management.md",
+        "title": "Bulk management"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/flowsapi.md",
+        "title": "Flows API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-in/orderstatustemplate",
+        "title": "Send order status template message | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/timezone-ids.md",
+        "title": "Timezone IDs"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/revoke",
+        "title": "Revoke messages webhook reference | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/display-names.md",
+        "title": "Display names"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview/#fields",
+        "title": "WhatsApp webhooks | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/faq.md",
+        "title": "WhatsApp FAQ"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-in/onboarding-apis",
+        "title": "Onboarding APIs | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/client-whatsapp-business-accounts-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/qr-codes.md",
+        "title": "QR Codes and Short Links"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/security",
+        "title": "Security webhook reference | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/message-limits",
+        "title": "Meta for Developers"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-archival.md",
+        "title": "Template archival"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/groups/webhooks.md",
+        "title": "Webhooks for Groups API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/groups/groups-query-api/v23.0.md",
+        "title": "WhatsApp Business Cloud API - Groups Query API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-solution/accept-deactivation-request-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/whatsapp-business-account-api/v25.0.md",
+        "title": "WhatsApp Business Account API"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/integration-patterns",
+        "title": "Integration Patterns | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/tap-target-url-title-override.md",
+        "title": "Tap target title URL override"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/calling-api/v25.0.openapi.yaml"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/set-commerce-settings",
+        "title": "Set commerce settings | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/user-initiated-calls",
+        "title": "User-initiated calls | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/features",
+        "title": "Features | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/registration",
+        "title": "Register a business phone number | Developer Documentation"
+      },
+      {
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/typing-indicators",
+        "title": "Typing indicators | Developer Documentation"
+      }
+    ]
+  }
+}
