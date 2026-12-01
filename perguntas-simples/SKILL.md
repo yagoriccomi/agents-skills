@@ -21,7 +21,7 @@ Leia `references/protocolo-de-perguntas.md` quando a tarefa for de um tipo que v
 
 ## 1. Levantar as incógnitas
 
-Releia a conversa, os arquivos citados e o foco pedido. Para cada ponto em aberto, classifique:
+Comece por `questions/` na raiz do projeto, quando existir: é onde o chat e os subagentes gravam as dúvidas antes de procurar a resposta. Toda linha com `Resposta` em `pendente` entra na lista desta rodada; ler `questions/` e gravar `answers/` é trabalho desta skill, gravar `questions/` é de quem tem a dúvida. Depois releia a conversa, os arquivos citados e o foco pedido. Para cada ponto em aberto, classifique:
 
 - **Fato**: algo que existe no ambiente (código, configuração, documento, saída de um comando). Descobrir fatos é trabalho seu, nunca do usuário. Consulte, ou despache um subagente, e não pergunte nada que você mesmo consiga responder lendo.
 - **Decisão**: algo que depende da vontade, da prioridade ou do conhecimento de negócio do usuário. Isto vira pergunta.
