@@ -44,6 +44,10 @@ Exemplo: `C:\repos\snake-server\answers\2026_10_07 RT-626 002.md`.
 **Ainda em aberto** (dependiam de algo fora desta sessão): <lista ou "nenhuma">
 ```
 
+## Fechar as dúvidas de `questions/`
+
+Quando a rodada respondeu a linhas de `questions/`, troque em cada uma o `pendente` da coluna `Resposta` pelo caminho do arquivo de `answers/` e o número da linha (`answers/2026_10_07 RT-626 002.md #3`). Dúvida igual em mais de um arquivo de `questions/` recebe a mesma referência em todos, e a repetição é dita ao usuário em uma linha: é sinal de que a decisão merece ir para o arquivo de regras do projeto. Não apague arquivos de `questions/`: o histórico do que os agentes perguntam é o motivo de a pasta existir.
+
 ## Ao terminar
 
 Termine informando o caminho do arquivo. Se outra skill ou tarefa chamou esta, devolva o caminho, a tabela e o controle a ela; se o usuário chamou esta skill sozinho, pare aí e espere o próximo pedido. Agir sobre as decisões é trabalho de quem pediu as perguntas, não desta skill.
