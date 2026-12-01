@@ -1,4 +1,0 @@
-interface:
-  display_name: "Diagnosticar bugs"
-  short_description: "Diagnosticar bugs — guia prático"
-  default_prompt: "Use $diagnosticar-bugs-mp para reproduzir e diagnosticar o erro descrito abaixo."

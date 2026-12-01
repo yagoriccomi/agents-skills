@@ -1,6 +1,6 @@
 interface:
   display_name: "Gerar documento de handoff"
   short_description: "Gerar documento de handoff — guia prático"
-  default_prompt: "Use $handoff-mp para preparar um documento para continuar este trabalho em outra sessão."
+  default_prompt: "Use $handoff-projeto para preparar um documento para continuar este trabalho em outra sessão."
 policy:
   allow_implicit_invocation: false

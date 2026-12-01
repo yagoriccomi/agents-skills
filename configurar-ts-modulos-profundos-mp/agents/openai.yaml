@@ -1,6 +1,0 @@
-interface:
-  display_name: "Módulos profundos em TypeScript"
-  short_description: "Módulos profundos em TypeScript — guia prático"
-  default_prompt: "Use $configurar-ts-modulos-profundos-mp para validar as fronteiras entre os pacotes TypeScript."
-policy:
-  allow_implicit_invocation: false

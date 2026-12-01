@@ -1,6 +1,0 @@
-interface:
-  display_name: "Melhorar a arquitetura"
-  short_description: "Melhorar a arquitetura — guia prático"
-  default_prompt: "Use $melhorar-arquitetura-mp para identificar oportunidades de simplificação e mostrá-las visualmente."
-policy:
-  allow_implicit_invocation: false

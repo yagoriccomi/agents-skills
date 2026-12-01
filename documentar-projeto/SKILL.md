@@ -30,7 +30,7 @@ Use a estrutura que o projeto já tem. Sem estrutura prévia, esta é a padrão:
 | `openapi.yaml` (ou o gerador que o projeto usa) | Rotas, verbos, parâmetros, schemas, códigos de status, autenticação, versão | Projeto expõe API HTTP e o pedido ou a mudança envolve rotas |
 | Manual do usuário | Passo a passo por tarefa, na linguagem de quem usa, sem termo de código | Só sob pedido |
 
-- **Decisão de arquitetura isolada:** se o projeto usa ADR, registre lá, conforme a skill `modelagem-de-dominio-mp`.
+- **Decisão de arquitetura isolada:** se o projeto usa ADR, registre lá, conforme a skill `domain-modeling` (plugin mattpocock-skills).
 - **OpenAPI:** se o framework gera a especificação a partir do código (anotações, decorators), corrija a anotação, não escreva YAML à mão. A especificação precisa bater com as rotas reais: confira cada rota documentada contra o código.
 - **Diagrama:** use Mermaid no próprio Markdown quando um fluxo com mais de três passos fica mais claro desenhado.
 - **Comentário no código:** só onde o motivo não é óbvio; diga o porquê, não o quê.

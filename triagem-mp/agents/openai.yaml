@@ -1,6 +1,0 @@
-interface:
-  display_name: "Triar issues e PRs"
-  short_description: "Triar issues e PRs — guia prático"
-  default_prompt: "Use $triagem-mp para classificar os itens pendentes e preparar os próximos passos."
-policy:
-  allow_implicit_invocation: false
