@@ -103,3 +103,13 @@ Antes de tudo, confira que nenhum agente de outra sessão ainda trabalha nas wor
 Um PR por spec, na branch de integração; em tarefa direta com fatias, um PR por módulo. Com tudo `done`, rode a `code-review` do Matt na branch do PR e corrija os achados em um agente só. O PR sai do rascunho com a bateria completa verde; com pendência, segue rascunho com a lista no corpo. O merge é do usuário.
 
 Ticket mesclado: `git worktree remove` da worktree dele; a branch fica até o merge do PR.
+
+## Limpeza depois do merge
+
+Vale com duas condições juntas: o PR foi mesclado **e** o usuário aprovou a produção. Antes disso a branch local é o caminho mais curto para corrigir. Com o "sim" do usuário, apague só o que é local; no GitHub a branch fica como histórico.
+
+1. Confira que nada ficou só no PC: `git status` limpo e `git log origin/<branch>..<branch>` vazio. Commit sem push: faça o push antes.
+2. Worktrees da tarefa: `git worktree remove <pasta>` e `git worktree prune`.
+3. Branch local: volte para a branch principal, `git pull`, depois `git branch -d <branch>`. Se o `-d` recusar, pare e avise; não use `-D`. Não rode `git push origin --delete`.
+4. Docker da branch: `docker compose -p <projeto da branch> down` e as imagens criadas para ela. Volume com dados (`down -v`) só com um "sim" à parte, dizendo o que se perde.
+5. Diga em uma linha o que saiu e o que ficou.
