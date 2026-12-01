@@ -19,7 +19,9 @@ param(
     [string]$Master = '\\truenas.local\Tools\Skills do Claude',
     [switch]$Apply,
     # Hosts onde a skill local com arquivo mais novo que o da Master e preservada (sync-keep-newer.ps1).
-    [string[]]$KeepNewerOn = @()
+    [string[]]$KeepNewerOn = @(),
+    # Pastas da raiz da Master que nao viajam (ex.: skill com caminho longo demais para o scp).
+    [string[]]$Exclude = @()
 )
 
 $RemoteDir  = 'skills-master'
@@ -30,8 +32,18 @@ if (-not (Test-Path -LiteralPath $Master)) { throw "Master inacessivel: $Master"
 
 # Copia local sem a pasta backup: e o que vai por scp.
 $stage = Join-Path $env:TEMP $RemoteDir
-if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
-$null = & robocopy $Master $stage /E /XD backup __pycache__ .git _docs /XF *.bak *.pdf /NJH /NJS /NDL /NFL /NP /R:1 /W:1
+if (Test-Path $stage) {
+    # Remove-Item falha em caminho com mais de 260 caracteres; o robocopy /MIR de uma pasta vazia nao.
+    $empty = Join-Path $env:TEMP 'skills-master-vazio'
+    $null = New-Item -ItemType Directory -Force $empty
+    $null = & robocopy $empty $stage /MIR /NJH /NJS /NDL /NFL /NP /R:1 /W:1
+    Remove-Item $stage, $empty -Recurse -Force
+}
+# Pastas da raiz que nao sao skill (registros e backups) e as pedidas em -Exclude ficam de fora.
+$Exclude = $Exclude | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ }
+$skipRoot = @('answers', 'questions', 'handoff') + $Exclude | ForEach-Object { Join-Path $Master $_ }
+$skipRoot += Get-ChildItem -LiteralPath $Master -Directory -Filter 'BAK_*' | ForEach-Object { $_.FullName }
+$null = & robocopy $Master $stage /E /XD backup __pycache__ .git _docs @skipRoot /XF *.bak *.pdf /NJH /NJS /NDL /NFL /NP /R:1 /W:1
 if ($LASTEXITCODE -ge 8) { throw "robocopy falhou ($LASTEXITCODE)." }
 Copy-Item (Join-Path $PSScriptRoot 'compare-skills.ps1'), (Join-Path $PSScriptRoot 'sync-keep-newer.ps1') $stage
 
