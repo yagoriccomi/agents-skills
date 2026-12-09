@@ -101,7 +101,9 @@ def evidencia_da_base(a, base_achado):
         formulas[f'{rotulo}4'] = 'Já escriturado, pago, pedido ou compensado (memória de cálculo)'
         formulas[f'{valor}4'] = f'={round(aprov, 2)!r}'          # fórmula em sintaxe inglesa (independe da localidade)
         formulas[f'{valor}3'] = formula.replace('=ROUND(', '=ROUND((', 1).rsplit(',2)', 1)[0] + f')-{valor}4,2)'
-    formulas.update(_quadro_mensal(cab, dados, calc, faixa, len(cab) + 2))
+    formulas.update(_quadro_mensal(cab, dados, calc, faixa, len(cab) + 2)
+                    or {f'{rotulo}6': 'Período', f'{valor}6': str((a.get('apresentacao') or {}).get('periodo') or ''),
+                        f'{rotulo}7': 'Valor no período', f'{valor}7': formula})  # ticket 06: base sem competência
     return {'aba_origem': aba, 'faixa_origem': f'A1:{letra(len(cab))}{n + 1}', 'celula_valor': f'{valor}3',
             'formulas': formulas}
 
@@ -124,7 +126,8 @@ def _competencia(v):
 
 def _quadro_mensal(cab, dados, calc, faixa, col0):
     """Padrão WGM (09/12/2026): achado sem dinâmica ganha tabela mensal em colunas (competências no cabeçalho, linha 6;
-    valor do mês, linha 7, por fórmula sobre a base copiada). Sem coluna de competência na base: {} (o conferidor acusa).
+    valor do mês, linha 7, por fórmula sobre a base copiada). Sem coluna de competência na base: {} (evidencia_da_base
+    grava a coluna única "Período").
     ponytail: só o valor bruto do mês; o aproveitamento da memória fica fora do quadro (o total do achado segue em E3)."""
     from openpyxl.utils import get_column_letter as letra
     for i, h in enumerate(cab):
