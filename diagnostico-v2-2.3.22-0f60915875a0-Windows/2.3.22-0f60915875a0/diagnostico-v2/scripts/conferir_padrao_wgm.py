@@ -45,8 +45,9 @@ def _dinamicas(z, parte):
     return z.read(rel).decode('utf-8').count('pivotTable') if rel in z.namelist() else 0
 
 
-def _mensal(xml):
-    """Cabeçalho com competências em colunas: 2 ou mais datas (número de série de 2000 a 2100) numa das 8 primeiras linhas."""
+def _mensal(xml, periodo=None):
+    """Cabeçalho com competências em colunas: 2 ou mais datas (número de série de 2000 a 2100) numa das 8 primeiras linhas.
+    Ou coluna única: texto "Período" (índice `periodo` em sharedStrings, ou inline) numa das 8 primeiras linhas (base sem mês)."""
     for n, corpo in re.findall(r'<row\b[^>]*\br="(\d+)"[^>]*>(.*?)</row>', xml, flags=re.S):
         if int(n) > 8:
             break
@@ -54,7 +55,8 @@ def _mensal(xml):
         for col, attrs, v in re.findall(r'<c\b[^>]*\br="([A-Z]+)\d+"([^>]*)>(?:<f[^>]*/>|<f[^>]*>[^<]*</f>)?<v>([^<]+)</v>', corpo):
             if col != 'A' and 't="' not in attrs and re.fullmatch(r'\d{5}(\.0+)?', v) and 36526 <= float(v) <= 73050:
                 datas += 1
-        if datas >= 2:
+        if datas >= 2 or '<t>Período</t>' in unescape(corpo) or (  # inlineStr (openpyxl) ou sharedStrings (Excel)
+                periodo is not None and re.search(r'<c\b[^>]*t="s"[^>]*><v>' + str(periodo) + '</v>', corpo)):
             return True
     return False
 
@@ -71,6 +73,9 @@ def conferir(arquivo):
         evid = [(n, p) for n, vis, p in abas if vis and n.casefold() not in APOIO and not n.startswith(('Mem ', 'Base '))]
         apoio = unescape(''.join(z.read(p).decode('utf-8', 'replace') for n, vis, p in abas if n.casefold() in APOIO))
         res, seq = [], {'': 0, 'R': 0}
+        ss = z.read('xl/sharedStrings.xml').decode('utf-8') if 'xl/sharedStrings.xml' in z.namelist() else ''
+        textos = [unescape(re.sub(r'<[^>]+>', '', t)) for t in re.findall(r'<si>(.*?)</si>', ss, flags=re.S)]
+        periodo = textos.index('Período') if 'Período' in textos else None
         for nome, parte in evid:
             xml = z.read(parte).decode('utf-8', 'replace')
             motivos = []
@@ -86,7 +91,7 @@ def conferir(arquivo):
             if mescladas:
                 motivos.append(f'{mescladas} célula(s) mesclada(s)')
             dinamica = _dinamicas(z, parte)
-            if not dinamica and not _mensal(xml):
+            if not dinamica and not _mensal(xml, periodo):
                 motivos.append('sem tabela dinâmica e sem tabela mensal em colunas')
             ref = "'" + nome.replace("'", "''") + "'!"
             alvos = [v.split('!')[-1].replace('$', '') for v in nomes.values() if v.startswith((ref, nome + '!'))]

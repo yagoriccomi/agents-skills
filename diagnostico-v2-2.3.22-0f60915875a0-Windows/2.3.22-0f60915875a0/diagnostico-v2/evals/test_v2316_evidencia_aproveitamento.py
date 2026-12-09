@@ -34,7 +34,7 @@ class TestEvidenciaComAproveitamento(unittest.TestCase):
 
     def test_sem_aproveitamento_igual(self):
         ev = MS.evidencia_da_base({'id': 'X', 'calculo': {'valor_coluna': 'vl_sn'}}, self.d / 'b.xlsx')
-        self.assertEqual(ev['formulas'], {'D3': 'Valor do achado', 'E3': '=ROUND(SUM(B4:B4),2)'})
+        self.assertEqual((ev['formulas']['D3'], ev['formulas']['E3']), ('Valor do achado', '=ROUND(SUM(B4:B4),2)'))
 
     def test_quadro_mensal_padrao_wgm(self):
         import openpyxl
@@ -50,6 +50,25 @@ class TestEvidenciaComAproveitamento(unittest.TestCase):
         self.assertIn('A4:A6', f['E7'])
         self.assertNotIn('G6', f)
 
+
+    def test_sem_competencia_coluna_unica_periodo(self):
+        a = {'id': 'S', 'calculo': {'valor_coluna': 'vl_sn'}, 'apresentacao': {'periodo': '2021 a 2025'}}
+        f = MS.evidencia_da_base(a, self.d / 'b.xlsx')['formulas']
+        self.assertEqual((f['D6'], f['E6'], f['D7'], f['E7']),
+                         ('Período', '2021 a 2025', 'Valor no período', '=ROUND(SUM(B4:B4),2)'))
+        self.assertNotIn('F6', f)
+
+    def test_conferidor_aceita_coluna_unica(self):
+        import openpyxl
+        import conferir_padrao_wgm as C
+        wb = openpyxl.Workbook()
+        g = wb.active
+        g.title = 'Oportunidades e Riscos'
+        g['A1'] = "='01. Tema'!E3"
+        ws = wb.create_sheet('01. Tema')
+        ws['D6'], ws['E6'], ws['E3'] = 'Período', '2021 a 2025', '=1'
+        wb.save(self.d / 'c.xlsx')
+        self.assertEqual(C.conferir(self.d / 'c.xlsx'), [('01. Tema', [])])
 
 if __name__ == '__main__':
     unittest.main()
