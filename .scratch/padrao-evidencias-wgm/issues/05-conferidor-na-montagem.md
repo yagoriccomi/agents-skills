@@ -8,3 +8,7 @@
 
 - [x] Script de montagem sem erro de sintaxe
 - [x] Campo `padrao_wgm` no relatório
+
+## Comments
+
+- 2026-12-09 (review): a grade da linha agrupada passou a apontar para o Total da aba do grupo (D6+n). Falta o conferidor aceitar essa aba (hoje sai laranja: sem dinâmica nem quadro mensal). Proposta: aba cujo valor soma links a outras abas de evidência no padrão conta como no padrão. Sem eval de Excel com linha agrupada ainda.
