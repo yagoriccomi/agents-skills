@@ -85,6 +85,15 @@ def conferir(arquivo):
         grade = next((p for n, _, p in abas if n.casefold() == 'oportunidades e riscos'), None)
         grade = grade or next((p for n, _, p in abas if n.casefold() == 'resumo'), None)
         formulas = [unescape(f) for f in re.findall(r'<f\b[^>]*>([^<]*)</f>', z.read(grade).decode('utf-8'))] if grade else []
+        # O WGM usa +referência; o montador usa ROUND(referência,2).
+        # Valide o operando inteiro, nunca um endereço encontrado dentro de texto.
+        operandos = []
+        for formula in formulas:
+            f = formula.strip().removeprefix('+').strip()
+            arred = re.fullmatch(r'ROUND\(\s*(.*?)\s*,\s*2\s*\)', f, re.I | re.S)
+            operandos.append(arred[1] if arred else f)
+        definidos = {k.casefold(): v for k, v in nomes.items()}
+        vinculos = [definidos.get(op.casefold(), op) for op in operandos]
         res, seq = [], {'': 0, 'R': 0}
         ss = z.read('xl/sharedStrings.xml').decode('utf-8') if 'xl/sharedStrings.xml' in z.namelist() else ''
         textos = [unescape(re.sub(r'<[^>]+>', '', t)) for t in re.findall(r'<si>(.*?)</si>', ss, flags=re.S)]
@@ -108,9 +117,9 @@ def conferir(arquivo):
             if not dinamica and mensal is None:
                 motivos.append('sem tabela dinâmica e sem tabela mensal em colunas')
             ref = "'" + nome.replace("'", "''") + "'!"
-            usadas = [v for k, v in nomes.items() if any(re.search(r'(?<![\w.])' + re.escape(k) + r'(?![\w.])', f, re.I) for f in formulas)]
-            alvos = [a + b for f in formulas + usadas for a, b in re.findall(re.escape(ref) + r'\$?([A-Z]+)\$?(\d+)', f)]
-            calculo = [c for c in alvos if re.fullmatch(r'[A-Z]+\d+', c) and c != 'A1']
+            endereco = re.compile(re.escape(ref) + r'\$?([A-Z]+)\$?(\d+)', re.I)
+            calculo = [c for v in vinculos if (m := endereco.fullmatch(v))
+                       if (c := (m[1] + m[2]).upper()) != 'A1']
             if not calculo:
                 motivos.append('a grade não aponta para a célula de cálculo desta aba')
             # na tabela mensal o achado pode ser o saldo do último mês, lido da escrituração (WGM `09. Saldo Credor de ICMS`!BI20)
