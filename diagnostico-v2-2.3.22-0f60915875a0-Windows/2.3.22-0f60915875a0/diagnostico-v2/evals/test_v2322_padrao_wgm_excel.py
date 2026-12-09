@@ -77,6 +77,14 @@ class TestPadraoWgmNoExcel(unittest.TestCase):
     def test_json_da_conferencia_traz_padrao_wgm(self):
         self.assertTrue(_padrao_wgm(self.xlsx).startswith('PADRÃO WGM:'))
 
+    def test_falha_de_marcacao_nao_interrompe_entrega(self):
+        xlsx = _montar('-FalhaMarcacao')
+        try:
+            self.assertTrue(xlsx.is_file())
+            self.assertIn('FALHA', _padrao_wgm(xlsx))
+        finally:
+            shutil.rmtree(xlsx.parent, ignore_errors=True)
+
     def test_mescla_reprova(self):
         ruim = self.xlsx.with_name('mescla.xlsx')
         parte = CP._abas(zipfile.ZipFile(self.xlsx))[0]

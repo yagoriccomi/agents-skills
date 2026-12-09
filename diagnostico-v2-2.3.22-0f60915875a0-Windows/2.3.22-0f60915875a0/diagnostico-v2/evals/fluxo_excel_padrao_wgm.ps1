@@ -1,6 +1,6 @@
 ﻿# Padrão WGM no Excel (ticket 07; -SemDinamica: ticket 08, dois achados sem dinâmica, mensal e coluna única): monta pelo montar.ps1 uma planilha pequena com um achado com dinâmica e devolve o caminho
 # do resultado. Quem confere é o teste (evals/test_v2322_padrao_wgm_excel.py). Só dados artificiais, em pasta temporária.
-param([string]$Python=(Join-Path $env:LOCALAPPDATA 'Python\pythoncore-3.14-64\python.exe'),[string]$Scripts=(Join-Path (Split-Path $PSScriptRoot) 'scripts'),[switch]$SemDinamica,[switch]$CompetenciaTexto)
+param([string]$Python=(Join-Path $env:LOCALAPPDATA 'Python\pythoncore-3.14-64\python.exe'),[string]$Scripts=(Join-Path (Split-Path $PSScriptRoot) 'scripts'),[switch]$SemDinamica,[switch]$CompetenciaTexto,[switch]$FalhaMarcacao)
 $ErrorActionPreference='Stop'
 $scripts=$Scripts
 $temp=Join-Path $env:TEMP ('skill_wgm_'+[guid]::NewGuid().ToString('N'))
@@ -94,5 +94,16 @@ destino.write_text(json.dumps(dados, ensure_ascii=False, indent=2), encoding="ut
 '@ | Set-Content -LiteralPath (Join-Path $temp 'iss.py') -Encoding utf8
 & $Python -I (Join-Path $temp 'iss.py') $scripts $temp
 if($LASTEXITCODE){throw 'Fixture do ISS falhou'}
-& (Join-Path $scripts 'montar.ps1') -Especificacao $arqSpec -Python $Python -Publicar
+if($FalhaMarcacao){
+ if([IO.Path]::GetFullPath($scripts) -notlike "$env:TEMP\wgm07_*\scripts"){throw 'Somente na cópia temporária'}
+ @'
+print('PADRÃO WGM: 0 de 1 aba(s) de evidência no padrão', flush=True)
+raise SystemExit(17)
+'@ | Set-Content -LiteralPath (Join-Path $scripts 'conferir_padrao_wgm.py') -Encoding utf8
+}
+& (Join-Path $scripts 'montar.ps1') -Especificacao $arqSpec -Python $Python
+$rel=Get-ChildItem $temp -Recurse -Filter '*.json' | Where-Object {(Get-Content $_.FullName -Raw) -match '"padrao_wgm"'} | Select-Object -First 1
+$r=Get-Content $rel.FullName -Raw | ConvertFrom-Json
+if($FalhaMarcacao -and $r.padrao_wgm -notmatch 'FALHA'){throw "Marcação falhou mas relatório diz: $($r.padrao_wgm)"}
+Copy-Item -LiteralPath $r.candidato -Destination (Join-Path $temp 'resultado.xlsx')
 "RESULTADO=$(Join-Path $temp 'resultado.xlsx')"
