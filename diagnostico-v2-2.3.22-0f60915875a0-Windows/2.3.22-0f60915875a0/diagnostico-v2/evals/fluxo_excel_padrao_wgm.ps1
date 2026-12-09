@@ -1,6 +1,6 @@
-# Padrão WGM no Excel (ticket 07; -SemDinamica: ticket 08, dois achados sem dinâmica, mensal e coluna única): monta pelo montar.ps1 uma planilha pequena com um achado com dinâmica e devolve o caminho
+﻿# Padrão WGM no Excel (ticket 07; -SemDinamica: ticket 08, dois achados sem dinâmica, mensal e coluna única): monta pelo montar.ps1 uma planilha pequena com um achado com dinâmica e devolve o caminho
 # do resultado. Quem confere é o teste (evals/test_v2322_padrao_wgm_excel.py). Só dados artificiais, em pasta temporária.
-param([string]$Python=(Join-Path $env:LOCALAPPDATA 'Python\pythoncore-3.14-64\python.exe'),[string]$Scripts=(Join-Path (Split-Path $PSScriptRoot) 'scripts'),[switch]$SemDinamica)
+param([string]$Python=(Join-Path $env:LOCALAPPDATA 'Python\pythoncore-3.14-64\python.exe'),[string]$Scripts=(Join-Path (Split-Path $PSScriptRoot) 'scripts'),[switch]$SemDinamica,[switch]$CompetenciaTexto)
 $ErrorActionPreference='Stop'
 $scripts=$Scripts
 $temp=Join-Path $env:TEMP ('skill_wgm_'+[guid]::NewGuid().ToString('N'))
@@ -14,6 +14,7 @@ try{
  $base.Range('A1:C1').Value2=[object[]]@('Periodo','Base','Grupo')
  $base.Range('A2:C2').Value2=[object[]]@('2025-01-01',100,'A')
  $base.Range('A3:C3').Value2=[object[]]@('2025-02-01',300,'A')
+ if($CompetenciaTexto){$base.Range('A2').Value2="'01/2025";$base.Range('A3').Value2="'2025-02"}   # competência gravada como TEXTO
  if($SemDinamica){
   $wb.SaveAs((Join-Path $temp 'consulta.xlsx'),51)
   $base.Range('A1:C1').Value2=[object[]]@('Ref','Base','Grupo');$base.Range('A2').Value2='2025-03-01';$base.Range('B2').Value2=700
