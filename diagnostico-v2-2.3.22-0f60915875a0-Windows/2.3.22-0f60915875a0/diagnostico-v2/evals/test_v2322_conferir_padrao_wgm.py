@@ -36,9 +36,11 @@ class TestConferidor(unittest.TestCase):
                               _conferir(quadro, formula=formula))
 
     def test_resultado_no_alvo_sem_cache(self):
-        quadro = {'B6': 'Período', 'C6': '2025', 'C7': '=1+1'}
+        quadro = {'A1': 'texto', 'A2': '=D12', 'B6': 'Período', 'C6': '2025', 'C7': '=1+1'}
         for formula, valido in [('=CELL("address",C7)', False), ('="C7"', False),
-                                ('=1+1', True), ('=$C$7', True)]:
+                                ('=A1', False), ('=1/0', False), ('=A2', False), ('=1E309', False),
+                                ('=' + '(' * 300 + '1' + ')' * 300, False),
+                                ('=1+1', True), ('=$C$7', True), ('=(1+1)*2', True)]:
             with self.subTest(formula=formula):
                 motivos = _conferir(dict(quadro, D12=formula), alvo='D12')
                 self.assertEqual(motivos, [] if valido else ['resultado não numérico ou não verificável em D12'])

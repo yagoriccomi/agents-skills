@@ -9,6 +9,7 @@ com --marcar, ganha cor laranja e uma linha na aba `Fora do padrão` (pelo Excel
 
 Uso: python conferir_padrao_wgm.py "<planilha.xlsx>" [--marcar]
 """
+import operator
 import math
 import posixpath
 from xml.etree import ElementTree as ET
@@ -79,19 +80,76 @@ def _tem_formula(xml, celula):
     return bool(m and '<f' in m.group(1))
 
 
-def _resultado_numerico(cell):
-    if cell is None or cell.get('t', 'n') != 'n':
+_TOKEN = re.compile(r'\s*(\$?[A-Z]{1,3}\$?[1-9][0-9]*|(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:E[+-]?[0-9]+)?|[-+*/^()])', re.I | re.ASCII)
+_OP = {'+': operator.add, '-': operator.sub, '*': operator.mul, '/': operator.truediv, '^': math.pow}
+_PRECEDENCIA = {'+': 1, '-': 1, '*': 2, '/': 2, '^': 3}
+
+
+def _resultado_numerico(cell, celulas):
+    passos = 0
+
+    def finito(n):
+        if not math.isfinite(n):
+            raise ValueError
+        return n
+
+    def valor(c, caminho):
+        if c is None or c.get('t', 'n') != 'n' or c.get('r') in caminho or len(caminho) >= 16:
+            raise ValueError
+        cache = c.findtext('{*}v')
+        if cache:
+            return finito(float(cache))
+        formula = (c.findtext('{*}f') or '').strip()
+        if len(formula) > 512:
+            raise ValueError
+        caminho = caminho | {c.get('r')}
+        pos = 0
+
+        def proximo():
+            nonlocal pos, passos
+            if pos == len(formula):
+                return ''
+            m = _TOKEN.match(formula, pos)
+            passos += 1
+            if not m or passos > 128:
+                raise ValueError
+            pos = m.end()
+            return m[1].upper()
+
+        token = proximo()
+
+        def expressao(minimo):
+            nonlocal token
+            atual, token = token, proximo()
+            if atual in ('+', '-'):
+                n = expressao(4) * (-1 if atual == '-' else 1)
+            elif atual == '(':
+                n = expressao(1)
+                if token != ')':
+                    raise ValueError
+                token = proximo()
+            elif atual.startswith('$') or atual[:1].isalpha():
+                n = valor(celulas.get(atual.replace('$', '')), caminho)
+            else:
+                n = finito(float(atual))
+            while _PRECEDENCIA.get(token, 0) >= minimo:
+                op, token = token, proximo()
+                direita = expressao(_PRECEDENCIA[op] + 1)
+                if op == '^' and n == direita == 0:
+                    raise ValueError
+                n = finito(_OP[op](n, direita))
+            return n
+
+        resultado = expressao(1)
+        if token:
+            raise ValueError
+        return resultado
+
+    try:
+        valor(cell, set())
+        return True
+    except (ArithmeticError, ValueError):
         return False
-    valor = cell.findtext('{*}v')
-    if valor:
-        try:
-            return math.isfinite(float(valor))
-        except ValueError:
-            return False
-    # Sem cache, reconheça somente operandos numéricos/referências e aritmética simples.
-    operando = r'(?:\$?[A-Z]{1,3}\$?[1-9]\d*|(?:\d+(?:\.\d*)?|\.\d+)(?:E[+-]?\d+)?)'
-    formula = (cell.findtext('{*}f') or '').strip()
-    return bool(re.fullmatch(rf'[+-]?\s*{operando}(?:\s*[+*/^-]\s*[+-]?\s*{operando})*', formula, re.I))
 
 
 def conferir(arquivo):
@@ -141,12 +199,13 @@ def conferir(arquivo):
                 motivos.append('a grade não aponta para a célula de cálculo desta aba')
             # na tabela mensal o achado pode ser o saldo do último mês, lido da escrituração (WGM `09. Saldo Credor de ICMS`!BI20)
             else:
-                alvos = {c.get('r'): c for c in ET.fromstring(xml).iterfind('.//{*}sheetData/{*}row/{*}c') if c.get('r') in calculo}
-                candidatos = [cell for addr, cell in alvos.items() if cell.find('{*}f') is not None
+                celulas = {c.get('r'): c for c in ET.fromstring(xml).iterfind('.//{*}sheetData/{*}row/{*}c')}
+                candidatos = [cell for addr in calculo if (cell := celulas.get(addr)) is not None
+                              if cell.find('{*}f') is not None
                               or re.match(r'[A-Z]+', addr).group() in (mensal or ())]
                 if not candidatos:
                     motivos.append(f'valor do achado digitado em {calculo[0]} (sem fórmula)')
-                elif not any(_resultado_numerico(cell) for cell in candidatos):
+                elif not any(_resultado_numerico(cell, celulas) for cell in candidatos):
                     motivos.append(f'resultado não numérico ou não verificável em {calculo[0]}')
             res.append((nome, motivos))
         return res
