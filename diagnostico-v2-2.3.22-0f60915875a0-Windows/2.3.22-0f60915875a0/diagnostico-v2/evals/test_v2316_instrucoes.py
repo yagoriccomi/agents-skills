@@ -112,6 +112,9 @@ class TestBonella112(unittest.TestCase):
             prompt = S.prompt_de(self.tr, ['14'], 'executor', **kw)
             for trecho in ('rodada 2', 'RC-R14_CAFE', 'ADR0016', 'tratamento.json'):
                 self.assertIn(trecho, prompt, f'{nome}: falta "{trecho}"')
+            self.assertIn('python tickets.py registrar-tratamento CLIENTE NN respostas.json', prompt)
+            self.assertIn('Não edite tratamento.json diretamente', prompt)
+            self.assertNotIn('registre as instruções vigentes em tratamento.json', prompt)
             if kw.get('orientacao'):
                 self.assertIn('O que falta', prompt, f'{nome}: a orientação do momento sumiu')
         hist = json.loads((self.tr.saida('14') / '_instrucoes_entregues.json').read_text(encoding='utf-8'))

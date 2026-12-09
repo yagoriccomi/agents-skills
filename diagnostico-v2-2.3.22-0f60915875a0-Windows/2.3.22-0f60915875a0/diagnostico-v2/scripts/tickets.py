@@ -3190,7 +3190,7 @@ def main(argv=None):
     ap.add_argument('comando', choices=('iniciar', 'universo', 'listar', 'fronteira', 'status', 'aceite', 'juntar',
                                         'pendentes', 'apresentacao', 'testar', 'normalizar', 'apoio', 'retomar',
                                         'situacao', 'dependentes', 'distribuir', 'frente-nova', 'assinar-96', 'recompor-96',
-                                        'reprovar-entrega', 'instrucoes'))
+                                        'reprovar-entrega', 'instrucoes', 'registrar-tratamento'))
     ap.add_argument('cliente')
     ap.add_argument('args', nargs='*')
     ap.add_argument('--substituir', action='store_true')
@@ -3240,6 +3240,12 @@ def main(argv=None):
             item = RT.reprovar(Tracker(a.cliente), Path(a.args[0]), ' '.join(a.args[1:]), por=a.agente or 'coordenador')
             print(f'reprovado {item["pacote"]}: {len(item["achados"])} achado(s) exigem justificativa de manutenção ou alteração')
             return 0
+        elif a.comando == 'registrar-tratamento':
+            import instrucoes as INS
+            if len(a.args) != 2:
+                raise ErroTicket('registrar-tratamento exige NN e arquivo JSON de respostas')
+            respostas = json.loads(Path(a.args[1]).read_text(encoding='utf-8'))
+            INS.registrar_tratamento(Tracker(a.cliente), a.args[0], respostas)
         elif a.comando == 'instrucoes':
             # instruções vigentes de um ticket, com rastro de entrega manual (sessão interativa, sem supervisor)
             import instrucoes as INS

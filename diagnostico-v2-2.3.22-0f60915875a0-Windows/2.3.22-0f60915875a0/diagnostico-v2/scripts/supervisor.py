@@ -677,7 +677,7 @@ def pedido(tr: T.Tracker, nns: list, papel: str = 'executor', orientacao: str = 
                           'inaplicabilidade comprovada, documento faltante e lacuna. Se houver valor, cite fonte e '
                           'recorte por competência, fórmula, premissa e aproveitamentos anteriores. Use cálculos '
                           'persistidos e rotinas do motor; mantenha valores condicionais quando a prova for parcial. '
-                          'Respeite as saídas autorizadas e registre as instruções vigentes em tratamento.json.')
+                          'Respeite as saídas autorizadas.')
     if papel == 'executor':
         blocos.append(secs.get('Parte comum', ''))
         if any(T.FRENTE_MIN <= int(n) <= T.FRENTE_MAX or n in ('80', '81') for n in nns):
@@ -758,6 +758,10 @@ def prompt_de(tr: T.Tracker, nns: list, papel: str, retomar_sessao=None, orienta
     if any(10 <= int(nn) <= 79 for nn in nns):
         prompt += ('\nAntes de concluir, leia references/conciliacao-evidencias.md da skill. '
                    'Registre conciliacao em cada item da carteira das famílias indicadas.')
+    if papel == 'executor':
+        prompt += ('\nPara registrar respostas a pontos vigentes, prepare respostas.json. '
+                   'Após finalizar as saídas, execute `python tickets.py registrar-tratamento CLIENTE NN respostas.json` '
+                   'antes do aceite. Não edite tratamento.json diretamente.')
     if recibo is None:
         INS.registrar_entrega(tr, nns, f'{modalidade}:{papel}', manifesto, prompt)
     else:

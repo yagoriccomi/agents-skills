@@ -206,7 +206,8 @@ def pontos(tr, nn) -> list:
     return [p for x in vigentes(tr, nn) if not x['substituida_por'] for p in x['pontos']]
 
 
-FORMATO = ('Responda a CADA ponto em `saidas\\NN\\tratamento.json`, copiando a assinatura do ponto: {"<ponto>": '
+FORMATO = ('Prepare respostas.json e registre com `python tickets.py registrar-tratamento CLIENTE NN respostas.json` '
+           'após finalizar as saídas. O comando grava `saidas\\NN\\tratamento.json`. Copie a assinatura de cada ponto: {"<ponto>": '
            '{"assinatura": "<assinatura do ponto>", "estado": "acatado|divergente|nao_aplicavel", "resposta": "<o que '
            'você fez ou por que diverge, com o dado concreto da fonte: valor, registro, dispositivo, arquivo>", '
            '"evidencia": ["<arquivo da sua saída ou do acervo que prova a resposta>"]}}. Achado que você excluiu ou '
@@ -360,6 +361,34 @@ def _menciona(tr, nn, arq: str, termos) -> bool:
     return any(t and _cita(txt, t) for t in termos)
 
 
+def _prova_adr(tr, nn, x):
+    arquivo = tr.raiz.parent.parent / x['origem']
+    return {'ticket': nn, 'adr': x['id'], 'origem': x['origem'],
+            'sha256': hashlib.sha256(arquivo.read_bytes()).hexdigest()}
+
+
+def registrar_tratamento(tr, nn, respostas):
+    """Grava respostas e provas de saída juntas, sem importar provas do rascunho."""
+    nn = str(nn).zfill(2)
+    if not re.fullmatch(r'[0-9]{2}', nn):
+        raise ValueError('ticket inválido')
+    registro = {p: dict(r) for p, r in respostas.items()}
+    for r in registro.values():
+        r.pop('prova_adr', None)
+    for x in vigentes(tr, nn):
+        if x['tipo'] == 'adr':
+            for p in x['pontos']:
+                r = registro.get(p['id'], {})
+                if x['origem'] in (r.get('evidencia') or []):
+                    r['prova_adr'] = _prova_adr(tr, nn, x)
+    destino = tr.saida(nn) / 'tratamento.json'
+    if destino.exists():
+        anterior = json.loads(destino.read_text(encoding='utf-8'))
+        anterior.update(registro)
+        registro = anterior
+    destino.write_text(json.dumps(registro, ensure_ascii=False, indent=2), encoding='utf-8')
+
+
 def conferir(tr, nn) -> list:
     """Falhas de cumprimento por ponto material: sem resposta, sem vínculo com a instrução recebida, resposta genérica ou
     repetida, evidência inexistente ou circular, divergência sem fundamento, descarte sem justificativa, conflito sem
@@ -374,7 +403,8 @@ def conferir(tr, nn) -> list:
         trat = json.loads(arq.read_text(encoding='utf-8')) if arq.is_file() else {}
     except ValueError as erro:
         return [f'DEVOLUCAO_SEM_TRATAMENTO: tratamento.json ilegível ({erro})']
-    entregues = {s[:12] for v in _historico(tr, nn).values() for s in v if s}
+    historico = _historico(tr, nn)
+    entregues = {s[:12] for v in historico.values() for s in v if s}
     ids_atuais = _ids_do_ticket(tr, nn)
     norm = {}
     for x, p in pts:
@@ -394,11 +424,17 @@ def conferir(tr, nn) -> list:
         ass = str(r.get('assinatura') or '')[:12]
         if not ass:
             falhas.append(f'DEVOLUCAO_SEM_VINCULO: {rot}: a resposta não diz a assinatura da instrução que responde')
-        elif ass != _assinatura(x) and not (x['tipo'] == 'adr' and ass in entregues
-                                            and x['origem'] in map(str, r.get('evidencia') or [])):
-            # ADR reescrito pelo próprio ticket (citado como evidência da resposta) muda o hash; não é instrução nova.
-            falhas.append(f'DEVOLUCAO_RESPOSTA_DESATUALIZADA: {rot}: a resposta é da assinatura {ass}, e a instrução vigente '
-                          f'é {_assinatura(x)} (mudou depois da resposta); responda à versão vigente')
+        elif ass != _assinatura(x):
+            provada = False
+            if (x['tipo'] == 'adr' and x['origem'] in (r.get('evidencia') or [])
+                    and any(s and s[:12] == ass for s in historico.get(x['id'], [])) and r.get('prova_adr')):
+                try:
+                    provada = r['prova_adr'] == _prova_adr(tr, nn, x)
+                except OSError:
+                    pass
+            if not provada:
+                falhas.append(f'DEVOLUCAO_RESPOSTA_DESATUALIZADA: {rot}: assinatura {ass}, vigente {_assinatura(x)}; '
+                              'necessário novo registro da resposta e das evidências')
         elif entregues and ass not in entregues:
             falhas.append(f'DEVOLUCAO_NAO_ENTREGUE: {rot}: a assinatura {ass} não consta do que foi entregue ao worker '
                           '(_instrucoes_entregues.json)')
