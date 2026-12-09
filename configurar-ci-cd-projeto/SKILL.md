@@ -27,7 +27,7 @@ Leia só o necessário: manifesto e lockfile (stack, gerenciador, scripts), `Doc
 | GitLab CI | `.gitlab-ci.yml` |
 | Bitbucket Pipelines | `bitbucket-pipelines.yml` (regras adicionais na skill `jira-projeto`) |
 
-Pergunte, em um lote único, só o que o repositório não responde: provedor de deploy, e quais branches publicam em quais ambientes.
+Pergunte, em um lote único, só o que o repositório não responde: provedor de deploy, e quais branches publicam em quais ambientes. Faça as perguntas pela skill `perguntas-simples`.
 
 ## Desenho da esteira
 

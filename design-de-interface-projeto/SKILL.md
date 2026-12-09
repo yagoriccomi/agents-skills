@@ -23,7 +23,7 @@ Entregue tela clara, coerente com o resto do produto, legível nos temas claro e
 
 ## Mockup
 
-Faça mockup ou protótipo antes de codificar só em dois casos: há mais de um caminho visual razoável e a escolha é do usuário, ou o usuário pediu. Mostre 2 ou 3 opções no máximo, com a recomendada marcada, e pergunte uma vez. Quando o padrão do projeto já decide o caminho, vá direto ao código.
+Faça mockup ou protótipo antes de codificar só em dois casos: há mais de um caminho visual razoável e a escolha é do usuário, ou o usuário pediu. Mostre 2 ou 3 opções no máximo, com a recomendada marcada, e pergunte uma vez, pela skill `perguntas-simples`. Quando o padrão do projeto já decide o caminho, vá direto ao código.
 
 ## Tema claro e escuro
 
