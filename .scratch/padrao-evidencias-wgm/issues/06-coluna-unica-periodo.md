@@ -4,8 +4,8 @@
 
 **Blocked by:** 04
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Base sem competência gera o quadro de coluna única com o total certo
-- [ ] O conferidor aceita esse quadro como tabela do padrão
-- [ ] Teste unitário cobrindo o caso
+- [x] Base sem competência gera o quadro de coluna única com o total certo
+- [x] O conferidor aceita esse quadro como tabela do padrão
+- [x] Teste unitário cobrindo o caso
