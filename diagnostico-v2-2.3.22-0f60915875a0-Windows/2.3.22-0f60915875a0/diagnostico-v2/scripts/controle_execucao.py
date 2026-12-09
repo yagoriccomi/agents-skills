@@ -102,7 +102,11 @@ def registrar_worker(ident, processo=None, remover=False):
     elif processo is None:
         dados[ident] = {}
     else:
-        dados[ident] = {'pid': processo.pid, 'criado': psutil.Process(processo.pid).create_time()}
+        try:
+            dados[ident] = {'pid': processo.pid, 'criado': psutil.Process(processo.pid).create_time()}
+        except psutil.NoSuchProcess:
+            # Worker morreu antes do registro: nada a vigiar; o aceite trata a saída.
+            dados.pop(ident, None)
     gravar(path, dados)
 
 

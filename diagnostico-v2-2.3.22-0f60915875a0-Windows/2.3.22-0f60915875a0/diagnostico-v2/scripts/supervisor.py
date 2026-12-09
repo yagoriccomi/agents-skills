@@ -817,8 +817,13 @@ class Processo:
                                       cwd=str(acesso.cwd if acesso else tr.cli), env=env, text=True, encoding='utf-8')
             if reserva:
                 CTRL.registrar_worker(reserva, self.p)
-            with self.p.stdin:
-                self.p.stdin.write(prompt.replace('<ident>', self.ident))
+            try:
+                with self.p.stdin:
+                    self.p.stdin.write(prompt.replace('<ident>', self.ident))
+            except OSError:
+                # Worker morto ao iniciar (Errno 22/EPIPE no Windows): o log e o aceite registram a falha.
+                if self.p.poll() is None:
+                    raise
         except BaseException:
             if hasattr(self, 'p') and self.p.poll() is None:
                 self.matar()
