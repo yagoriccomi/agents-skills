@@ -39,7 +39,8 @@ def _abas(z):
         nome = unescape(re.search(r'\bname="([^"]*)"', s).group(1))
         rid = re.search(r'\br:id="([^"]+)"', s).group(1)
         abas.append((nome, 'state="' not in s or 'state="visible"' in s, alvo[rid]))
-    nomes = {unescape(n): unescape(v) for n, v in re.findall(r'<definedName\b[^>]*\bname="([^"]+)"[^>]*>([^<]*)<', wb)}
+    nomes = {(n.get('localSheetId'), n.attrib['name'].casefold()): n.text or ''
+             for n in ET.fromstring(wb).findall('{*}definedNames/{*}definedName')}
     return abas, nomes
 
 
@@ -178,8 +179,8 @@ def conferir(arquivo):
             f = formula.strip().removeprefix('+').strip()
             arred = re.fullmatch(r'ROUND\(\s*(.*?)\s*,\s*2\s*\)', f, re.I | re.S)
             operandos.append(arred[1] if arred else f)
-        definidos = {k.casefold(): v for k, v in nomes.items()}
-        vinculos = [definidos.get(op.casefold(), op) for op in operandos]
+        escopo = next((str(i) for i, (_, _, p) in enumerate(abas) if p == grade), None)
+        vinculos = [nomes.get((escopo, op.casefold()), nomes.get((None, op.casefold()), op)) for op in operandos]
         res, seq = [], {'': 0, 'R': 0}
         ss = z.read('xl/sharedStrings.xml').decode('utf-8') if 'xl/sharedStrings.xml' in z.namelist() else ''
         textos = [unescape(re.sub(r'<[^>]+>', '', t)) for t in re.findall(r'<si>(.*?)</si>', ss, flags=re.S)]

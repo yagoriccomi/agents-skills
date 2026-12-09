@@ -8,13 +8,17 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
 import conferir_padrao_wgm as CP  # noqa: E402
 
-def _conferir(celulas, notas=False, alvo='E3', formula=None, aba='01. Tema'):
+def _conferir(celulas, notas=False, alvo='E3', formula=None, aba='01. Tema', nomes=()):
     import openpyxl
     wb = openpyxl.Workbook()
     wb.active.title = 'Oportunidades e Riscos'
     grade = wb.create_sheet('Notas das evidências') if notas else wb.active
     grade['E4'] = formula or f"='01. Tema'!{alvo}"
     ws = wb.create_sheet(aba)
+    for escopo, alvo_nome in nomes:
+        dono = wb if escopo is None else wb.worksheets[escopo]
+        dono.defined_names.add(openpyxl.workbook.defined_name.DefinedName(
+            'TotalAchado', attr_text=f"'{aba}'!${alvo_nome}$12"))
     for k, v in celulas.items():
         ws[k] = v
     arq = Path(tempfile.mkdtemp()) / 'p.xlsx'
@@ -34,6 +38,16 @@ class TestConferidor(unittest.TestCase):
             with self.subTest(formula=formula):
                 self.assertIn('a grade não aponta para a célula de cálculo desta aba',
                               _conferir(quadro, formula=formula))
+
+    def test_nome_no_escopo_da_grade(self):
+        quadro = {'D12': '=1+1', 'B6': 'Período', 'C6': '2025', 'C7': '=1+1'}
+        sem_vinculo = ['a grade não aponta para a célula de cálculo desta aba']
+        for nomes, esperado in [([(1, 'D')], sem_vinculo), ([(None, 'D')], []),
+                                ([(None, 'A'), (0, 'D')], []),
+                                ([(None, 'D'), (0, 'A')], ['valor do achado digitado em A12 (sem fórmula)']),
+                                ([(None, 'D'), (1, 'A')], [])]:
+            with self.subTest(nomes=nomes):
+                self.assertEqual(_conferir(quadro, formula='=TotalAchado', nomes=nomes), esperado)
 
     def test_resultado_no_alvo_sem_cache(self):
         quadro = {'A1': 'texto', 'A2': '=D12', 'A3': 17, 'B6': 'Período', 'C6': '2025', 'C7': '=1+1'}
