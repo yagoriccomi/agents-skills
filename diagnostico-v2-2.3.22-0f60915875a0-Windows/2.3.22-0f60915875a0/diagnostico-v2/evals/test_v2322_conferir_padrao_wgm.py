@@ -8,20 +8,33 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
 import conferir_padrao_wgm as CP  # noqa: E402
 
-def _conferir(celulas, notas=False, alvo='E3'):
+def _conferir(celulas, notas=False, alvo='E3', formula=None, aba='01. Tema'):
     import openpyxl
     wb = openpyxl.Workbook()
     wb.active.title = 'Oportunidades e Riscos'
     grade = wb.create_sheet('Notas das evidências') if notas else wb.active
-    grade['E4'] = f"='01. Tema'!{alvo}"
-    ws = wb.create_sheet('01. Tema')
+    grade['E4'] = formula or f"='01. Tema'!{alvo}"
+    ws = wb.create_sheet(aba)
     for k, v in celulas.items():
         ws[k] = v
     arq = Path(tempfile.mkdtemp()) / 'p.xlsx'
     wb.save(arq)
-    return dict(CP.conferir(str(arq)))['01. Tema']
+    return dict(CP.conferir(str(arq)))[aba]
 
 class TestConferidor(unittest.TestCase):
+    def test_grade_le_valor_nao_endereco(self):
+        quadro = {'D12': '=1+1', 'B6': 'Período', 'C6': '2025', 'B7': 'Valor', 'C7': '=1+1'}
+        aba = "01. D'água"
+        ref = "'01. D''água'!$D$12"
+        for formula in (f'=+{ref}', f'=ROUND({ref},2)'):
+            with self.subTest(formula=formula):
+                self.assertEqual(_conferir(quadro, formula=formula, aba=aba), [])
+        for formula in ('="\'01. Tema\'!D12"', '="valor ""\'01. Tema\'!D12"""',
+                        '=CELL("address",\'01. Tema\'!D12)'):
+            with self.subTest(formula=formula):
+                self.assertIn('a grade não aponta para a célula de cálculo desta aba',
+                              _conferir(quadro, formula=formula))
+
     def test_periodo_na_linha_6_passa(self):
         quadro = {'D12': '=1+1', 'B6': 'Período', 'C6': '2025'}
         self.assertIn('sem tabela dinâmica e sem tabela mensal em colunas', _conferir(quadro, alvo='D12'))
