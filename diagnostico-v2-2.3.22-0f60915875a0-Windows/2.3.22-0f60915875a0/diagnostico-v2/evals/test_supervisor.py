@@ -8,6 +8,7 @@ import tempfile
 import types
 import unittest
 from pathlib import Path
+from unittest.mock import MagicMock, patch
 
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parent / 'scripts'))
@@ -33,6 +34,29 @@ def opts(**kw):
                 comando_worker=f'{sys.executable} {AQUI / "fake_worker.py"}', relancamentos=0, apenas=set())
     base.update(kw)
     return types.SimpleNamespace(**base)
+
+
+class EscritaPrompt(unittest.TestCase):
+    def test_worker_termina_entre_registro_e_escrita(self):
+        worker = MagicMock()
+        worker.poll.return_value = None
+
+        def registrar(reserva, processo):
+            self.assertIs(processo, worker)
+            processo.poll.return_value = 7
+
+        def escrever(prompt):
+            self.assertEqual(worker.poll(), 7)
+            raise BrokenPipeError()
+
+        worker.stdin.write.side_effect = escrever
+        with tempfile.TemporaryDirectory() as pasta, patch.object(S.subprocess, 'Popen', return_value=worker), \
+                patch.object(S.CTRL, 'registrar_worker', side_effect=registrar):
+            tr = types.SimpleNamespace(cli=Path(pasta), raiz=Path(pasta))
+            processo = S.Processo(tr, opts(), ['01'], 'teste', 'investigacao', 'prompt local', reserva='teste')
+            with processo.out:
+                worker.stdin.write.assert_called_once_with('prompt local')
+                self.assertEqual(processo.p.poll(), 7)
 
 
 def aceite_falso(cliente, nn):
