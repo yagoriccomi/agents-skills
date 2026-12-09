@@ -330,6 +330,8 @@ try{
       $l=$linhas[$i];$linha=$lo.DataBodyRange.Rows.Item($i+1)
       $linha.Cells.Item(1,[int]$cfg.colunas.item).Value2=[string]$l.item
       $linha.Cells.Item(1,[int]$cfg.colunas.valor).Value2=[double]$l.valor
+      # Padrão WGM (09/12/2026): a grade aponta para a célula de cálculo da evidência (linha de um componente).
+      if(@($l.componentes).Count -eq 1){$linha.Cells.Item(1,[int]$cfg.colunas.valor).Formula='=ROUND('+(EnderecoAba $l.aba)+'!'+[string]@($l.componentes)[0].evidencia.celula_valor+',2)'}
       # 18/11/2026: ao cliente vai a classificação da carteira (Pacificado / Não pacificado) quando ela existe; senão, o grau do layout, como antes.
       $linha.Cells.Item(1,[int]$cfg.colunas.grau).Value2=[string]$(if($l.classificacao){$l.classificacao}else{$l.grau})
       $cel=$linha.Cells.Item(1,[int]$cfg.colunas.situacao);$fonte=$cel.Font.Name;$tamanho=$cel.Font.Size
@@ -481,7 +483,7 @@ try{
       for($i=0;$i -lt $linhas.Count;$i++){
         $l=$linhas[$i];$r=$cab+$i+1
         # Nenhuma linha nasce autorizada: 'Não' é o padrão provisório (sem decisão expressa registrada; não é rejeição).
-        $termo.Range(($cfg.coluna_autorizacao+$r)).Value2=(DecisaoTermo $l)
+        $termo.Range(($cfg.coluna_autorizacao+$r)).Value2=[string](DecisaoTermo $l)
         $termo.Rows.Item($r).AutoFit()
       }
     }
@@ -531,7 +533,7 @@ try{
     foreach($af in $alvosFaixa){
       $wsF=$af[0];$linhaF=[int]$af[1];$rg=$wsF.Range("B${linhaF}:I${linhaF}")
       if($wsF.Application.WorksheetFunction.CountA($rg) -ne 0 -or [bool]$rg.MergeCells -or $rg.MergeCells -eq $null){throw "Linha $linhaF de $($wsF.Name) reservada à faixa de cobertura não está livre"}
-      $rg.Merge();$rg.Value2=$faixa
+      $rg.Merge();$rg.Value2=[string]$faixa
       $rg.Interior.Color=192;$rg.Font.Color=16777215;$rg.Font.Bold=$true;$rg.Font.Size=11
       $rg.WrapText=$true;$rg.HorizontalAlignment=-4108;$rg.VerticalAlignment=-4108
       $wsF.Rows.Item($linhaF).RowHeight=36
