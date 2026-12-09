@@ -330,8 +330,10 @@ try{
       $l=$linhas[$i];$linha=$lo.DataBodyRange.Rows.Item($i+1)
       $linha.Cells.Item(1,[int]$cfg.colunas.item).Value2=[string]$l.item
       $linha.Cells.Item(1,[int]$cfg.colunas.valor).Value2=[double]$l.valor
+      # Ticket 08: fórmula numa coluna de tabela vira coluna calculada e o Excel a propaga; com 2+ linhas a última
+      # sobrescrevia as anteriores. O autopreenchimento fica desligado só nesta escrita.
       # Padrão WGM (09/12/2026): a grade aponta para a célula de cálculo da evidência (linha de um componente).
-      if(@($l.componentes).Count -eq 1){$linha.Cells.Item(1,[int]$cfg.colunas.valor).Formula='=ROUND('+(EnderecoAba $l.aba)+'!'+[string]@($l.componentes)[0].evidencia.celula_valor+',2)'}
+      if(@($l.componentes).Count -eq 1){$auto=$xl.AutoCorrect.AutoFillFormulasInLists;$xl.AutoCorrect.AutoFillFormulasInLists=$false;try{$linha.Cells.Item(1,[int]$cfg.colunas.valor).Formula='=ROUND('+(EnderecoAba $l.aba)+'!'+[string]@($l.componentes)[0].evidencia.celula_valor+',2)'}finally{$xl.AutoCorrect.AutoFillFormulasInLists=$auto}}
       # 18/11/2026: ao cliente vai a classificação da carteira (Pacificado / Não pacificado) quando ela existe; senão, o grau do layout, como antes.
       $linha.Cells.Item(1,[int]$cfg.colunas.grau).Value2=[string]$(if($l.classificacao){$l.classificacao}else{$l.grau})
       $cel=$linha.Cells.Item(1,[int]$cfg.colunas.situacao);$fonte=$cel.Font.Name;$tamanho=$cel.Font.Size
