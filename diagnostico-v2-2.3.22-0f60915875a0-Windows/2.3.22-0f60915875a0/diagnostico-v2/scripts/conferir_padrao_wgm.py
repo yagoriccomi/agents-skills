@@ -9,7 +9,9 @@ com --marcar, ganha cor laranja e uma linha na aba `Fora do padrão` (pelo Excel
 
 Uso: python conferir_padrao_wgm.py "<planilha.xlsx>" [--marcar]
 """
+import math
 import posixpath
+from xml.etree import ElementTree as ET
 import re
 import sys
 import zipfile
@@ -77,6 +79,21 @@ def _tem_formula(xml, celula):
     return bool(m and '<f' in m.group(1))
 
 
+def _resultado_numerico(cell):
+    if cell is None or cell.get('t', 'n') != 'n':
+        return False
+    valor = cell.findtext('{*}v')
+    if valor:
+        try:
+            return math.isfinite(float(valor))
+        except ValueError:
+            return False
+    # Sem cache, reconheça somente operandos numéricos/referências e aritmética simples.
+    operando = r'(?:\$?[A-Z]{1,3}\$?[1-9]\d*|(?:\d+(?:\.\d*)?|\.\d+)(?:E[+-]?\d+)?)'
+    formula = (cell.findtext('{*}f') or '').strip()
+    return bool(re.fullmatch(rf'[+-]?\s*{operando}(?:\s*[+*/^-]\s*[+-]?\s*{operando})*', formula, re.I))
+
+
 def conferir(arquivo):
     """Devolve [(aba, [motivos])] das abas de evidência visíveis; lista de motivos vazia = no padrão."""
     with zipfile.ZipFile(arquivo) as z:
@@ -123,8 +140,14 @@ def conferir(arquivo):
             if not calculo:
                 motivos.append('a grade não aponta para a célula de cálculo desta aba')
             # na tabela mensal o achado pode ser o saldo do último mês, lido da escrituração (WGM `09. Saldo Credor de ICMS`!BI20)
-            elif not any(_tem_formula(xml, c) or re.match(r'[A-Z]+', c).group() in (mensal or ()) for c in calculo):
-                motivos.append(f'valor do achado digitado em {calculo[0]} (sem fórmula)')
+            else:
+                alvos = {c.get('r'): c for c in ET.fromstring(xml).iterfind('.//{*}sheetData/{*}row/{*}c') if c.get('r') in calculo}
+                candidatos = [cell for addr, cell in alvos.items() if cell.find('{*}f') is not None
+                              or re.match(r'[A-Z]+', addr).group() in (mensal or ())]
+                if not candidatos:
+                    motivos.append(f'valor do achado digitado em {calculo[0]} (sem fórmula)')
+                elif not any(_resultado_numerico(cell) for cell in candidatos):
+                    motivos.append(f'resultado não numérico ou não verificável em {calculo[0]}')
             res.append((nome, motivos))
         return res
 
