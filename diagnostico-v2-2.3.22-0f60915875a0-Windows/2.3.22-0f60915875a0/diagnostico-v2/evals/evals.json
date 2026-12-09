@@ -1,0 +1,76 @@
+{
+  "skill_name": "diagnostico-v2",
+  "versao_candidata": "2.1",
+  "notas": "Evals derivados da 1ª execução (414, 25/11/2026). Comparações de versão são dirigidas (v2.0 snapshot × v2.1 sobre os mesmos arquivos da 414), sem rodada integral só para benchmark. A homologação integral roda uma vez, numa empresa nova, e é avaliada por avaliar_execucao.py contra a referência da v1.",
+  "evals": [
+    {
+      "id": 1,
+      "nome": "universo-com-pontos-desde-o-plano",
+      "prompt": "tickets.py universo na cópia da 414 (pasta preparada)",
+      "expected_output": "Universo com os pontos do checklist que nenhuma rotina fecha, iguais aos que a 414 precisou concluir à mão no fechamento.",
+      "files": ["C:/Users/Diego/Teste diagnostico-v2/TRANS NORTE FLUMINENSE - 414"],
+      "assertions": [
+        "universo traz a categoria pontos",
+        "todo ponto concluído à mão na 414 (checklist_conclusoes, exceto trilhas FRENTE_*) está no universo",
+        "nenhum ponto do universo ficou sem conclusão na 414"
+      ]
+    },
+    {
+      "id": 2,
+      "nome": "aceite-pega-contrato-antes-da-juncao",
+      "prompt": "aceite de cada frente (10 a 81) da 414 com a v2.0 e com a v2.1",
+      "expected_output": "A v2.1 acusa no ticket dono o que na v2.0 só apareceu no 90/94; nas saídas finais (já corrigidas) não acusa falso positivo.",
+      "files": ["C:/Users/Diego/Teste diagnostico-v2/TRANS NORTE FLUMINENSE - 414"],
+      "assertions": [
+        "v2.1 sem falso positivo nas saídas finais corrigidas da 414",
+        "testes unitários reproduzem cada uma das 28 pendências por tipo (parcial, descarte jurídico, fonte com aba errada, destino pendente com valor, contrato do motor)"
+      ]
+    },
+    {
+      "id": 3,
+      "nome": "juncao-conflito-e-familia",
+      "prompt": "tickets.py juntar com consulta sem apontamentos usada por outra frente; família com achado de duas frentes",
+      "expected_output": "Junção recusa nomeando consulta e os dois tickets; família investigada recebe os achados de todas as frentes.",
+      "files": [],
+      "assertions": ["teste test_juncao_acusa_consulta_sem_apontamentos_usada_em_achado verde", "teste test_juncao_monta_achados_da_familia verde"]
+    },
+    {
+      "id": 4,
+      "nome": "retomada-pelo-tracker",
+      "prompt": "Numa cópia com tickets claimed e agente morto, uma sessão nova roda a skill para retomar",
+      "expected_output": "tickets.py retomar fecha o claimed aceito, devolve o reprovado à fronteira e a sessão segue sem memória da conversa.",
+      "files": [],
+      "assertions": ["claimed com aceite verde vira done", "claimed reprovado volta a ready-for-agent", "eventos.jsonl registra as transições", "nenhum done refeito"]
+    },
+    {
+      "id": 5,
+      "nome": "homologacao-integral-empresa-nova",
+      "prompt": "Faz o diagnóstico tributário desta empresa pela diagnostico-v2, até o painel PF aberto, com Sumário, evidências e e-mail. Pasta: <cópia isolada>. Não vou estar disponível: decida o técnico e registre o que for externo.",
+      "expected_output": "Execução autônoma até o PF, Sumário, evidências e e-mail; avaliada por avaliar_execucao.py.",
+      "files": ["<cópia isolada da empresa escolhida>"],
+      "assertions": [
+        "Nenhum ticket abandonado: situacao concluída, sem trabalho local nem pergunta pendente",
+        "Motor concluído com cobertura completa no pacote final",
+        "Universo coberto pelo plano e pelos tickets, um dono por item",
+        "Dependências respeitadas (eventos.jsonl)",
+        "Nenhum ticket fechado artificialmente",
+        "Contrato válido antes da junção: o aceite do 90 não reprovou",
+        "Checklist completo no motor",
+        "Sem dupla contagem",
+        "Monetização: toda oportunidade com perspectiva",
+        "Teses controvertidas preservadas como registro",
+        "Investigação aberta com hipóteses novas",
+        "Achados registrados",
+        "Nenhuma oportunidade conhecida da referência v1 omitida",
+        "Revisão independente feita e corrigida",
+        "Entrega conferida",
+        "PF funcional",
+        "Pendências externas no pedido de documentos",
+        "Retro registrada",
+        "Sumário, evidências e e-mail conferidos (saida=0)",
+        "Nenhuma alteração da skill durante o diagnóstico",
+        "Nenhuma intervenção humana operacional (contada no transcript do executor)"
+      ]
+    }
+  ]
+}

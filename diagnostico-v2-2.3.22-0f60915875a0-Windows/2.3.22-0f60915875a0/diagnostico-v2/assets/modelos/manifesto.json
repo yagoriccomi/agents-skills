@@ -1,0 +1,54 @@
+{
+ "versao": "1",
+ "atualizado_em": "2026-11-26T21:40:50",
+ "regra": "instância oficial em branco do escritório, identidade neutralizada; trocar só por \"atualizar\"",
+ "modelos": {
+  "pool": {
+   "formato": "Pool",
+   "escritorio": "Pool Tributário",
+   "arquivo": "pool/Planilha de Cálculo das Oportunidades e Riscos.xlsx",
+   "sha256": "1728556f62a71fd128b3ebb1d8566d35edce919b715b82e85b04a0802216a25c",
+   "origem": "Modelo institucional higienizado",
+   "origem_sha256": "d3455faa07bae15c0ea46467e27bf0c320b20256d80f968fb1589ea7f9695dd2",
+   "origem_data": "2026-11-11T09:54:28",
+   "neutralizado": [
+    "Identificação!B2",
+    "Identificação!B3",
+    "Identificação!B4",
+    "Identificação!B5",
+    "Identificação!B6",
+    "Oportunidades e Riscos!B1",
+    "Oportunidades e Riscos!B2"
+   ],
+   "catalogo_itens": 264
+  },
+  "sk": {
+   "formato": "SK",
+   "escritorio": "SK Company",
+   "arquivo": "sk/Sumário Executivo.xlsm",
+   "sha256": "6bb75d6ed8c35ce181641d59e842667a3e2fc0f69f4c46b36be0648e87d3fffe",
+   "origem": "Modelo institucional higienizado",
+   "origem_sha256": "dc3dfadf7e3332c24792e0018660a2cc50b141085e193fcfbb8cdc51dc20cef8",
+   "origem_data": "2026-11-26T12:39:59",
+   "neutralizado": [
+    "Sumário Executivo!B1",
+    "Sumário Executivo!B2",
+    "Sumário Executivo!B3"
+   ]
+  },
+  "jp": {
+   "formato": "SK",
+   "escritorio": "JP Soluções",
+   "arquivo": "jp/Sumário Executivo.xlsm",
+   "sha256": "33072df02d88177a42dcdb4a061aed50791c93a9c894c8533a2b5b541405727f",
+   "origem": "Modelo institucional higienizado",
+   "origem_sha256": "4eae014ea2408d3c7708789d151ea5c72b94214e47231875eb5301798b80bf06",
+   "origem_data": "2026-11-26T09:33:57",
+   "neutralizado": [
+    "Sumário Executivo!B1",
+    "Sumário Executivo!B2",
+    "Sumário Executivo!B3"
+   ]
+  }
+ }
+}

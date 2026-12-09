@@ -1,0 +1,13 @@
+diagnostico-v2 | Transferência para Windows
+Candidata 2.3.22-0f60915875a0 com seleção comercial em lote.
+
+1. Copie o ZIP para o computador de destino e extraia todo o conteúdo em uma pasta local curta, por exemplo C:\Temp\diag.
+2. Use Windows com Python de 64 bits disponível como "python". O ambiente de origem usa Python 3.14.2. Para preparar as bibliotecas na mesma instalação Python usada pelo painel, abra o terminal na pasta extraída e execute:
+   python -m pip install -r requisitos.txt
+   A instalação das bibliotecas requer acesso a um repositório de pacotes compatível. O arquivo lista as versões encontradas no computador de origem.
+3. Execute INSTALAR.cmd no perfil Windows que vai usar Claude ou Codex. Aguarde a mensagem "Instalação conferida em Claude e Codex". Abra uma nova sessão no aplicativo.
+4. Para o diagnóstico, use o executor nativo autenticado desse computador e o acervo autorizado da empresa. A montagem pelo Excel requer Microsoft Excel para Windows. Fluxos que usam a Central dependem da instalação local desse componente.
+
+O instalador verifica cada arquivo contra o manifesto e cria duas junções para uma cópia local versionada, em %LOCALAPPDATA%\diagnostico-v2-execucao\versoes. Pode ser executado novamente com a mesma versão. Se já houver outra instalação, o instalador identifica o caminho e para antes de modificar os vínculos anteriores.
+
+Escopo: skill, referências, testes e modelos JP, SK e Pool da candidata homologada. A correção isolada do ticket 92 em rede aguarda integração. Carteiras de empresas, checkpoints e autenticação pertencem a cada ambiente.

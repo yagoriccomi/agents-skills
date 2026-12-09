@@ -1,0 +1,8 @@
+{
+ "versao": 1,
+ "regra": "Planilhas auxiliares que o BAT grava em todo cliente sem código de consulta no nome. A linha vai ao primeiro ponto da lista que estiver concluído no checklist; o mapa do analista (trilhas no checklist da frente) prevalece. 2.2.19 (449: ninguém deu destino e o 91 esgotou).",
+ "padroes": [
+  {"arquivo_regex": "^Exce[çc][õo]es por Item\\.xls[xm]?$", "pontos": ["NCM_EXCECOES"]},
+  {"arquivo_regex": "^DCTFWeb - D[ée]bitos Mensais", "pontos": ["CAPACIDADE", "INSS_RET"]}
+ ]
+}

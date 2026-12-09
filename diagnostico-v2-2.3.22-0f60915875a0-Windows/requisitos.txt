@@ -1,0 +1,15 @@
+pandas==2.3.3
+openpyxl==3.1.5
+pyarrow==23.0.1
+duckdb==2.0.0
+psutil==7.2.2
+numpy==2.4.4
+pywin32==311
+lxml==6.0.2
+PyMuPDF==1.27.2.3
+fastexcel==0.19.0
+python-calamine==0.6.2
+pypdf==6.10.2
+pdfplumber==0.11.9
+pillow==12.2.0
+oletools==0.60.2

@@ -1,0 +1,16 @@
+{
+  "versao": 1,
+  "_leia": "Teses de investigação obrigatória (Diego, 25/11/2026). Ponto do checklist destas teses não se encerra por fundamento jurídico (precedente, vedação, tese não pacificada): a hipótese é registrada como achado de Oportunidade — confirmada, estimada, a apurar ou juridicamente impedida (apresentacao.impedimento, valor teórico segregado) — e o ponto cita o id. Fato objetivo (sem operação, sem universo) continua encerrando o ponto. Controle: validar_especificacao.controles_amplitude (DESCARTE_JURIDICO_SEM_REGISTRO). Não é regra tributária: só impede o encerramento silencioso.",
+  "pontos": {
+    "017_REPORTO": "Crédito na aquisição com alíquota zero (art. 17 da Lei 11.033/2004, tese REPORTO)",
+    "017_BEB": "Créditos de bebidas frias (regime monofásico ou especial)",
+    "010_BEBIDAS": "Crédito sobre bebidas frias tomado ou não tomado",
+    "FRETE_MONOFASICO": "Frete na aquisição de monofásicos",
+    "017_BOI_VIVO": "Aquisição de animais vivos: crédito presumido agroindustrial e da carne",
+    "PROPRIA_BASE": "Exclusão do PIS e da COFINS das próprias bases",
+    "011_ST": "Exclusão do ICMS-ST da base do PIS/COFINS",
+    "ISS_BASE": "Exclusão do ISS da base do PIS/COFINS",
+    "017_INS": "Insumos controversos",
+    "SUBVENCAO_BENEFICIO": "Benefícios fiscais não aproveitados"
+  }
+}

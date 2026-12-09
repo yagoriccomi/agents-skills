@@ -1,0 +1,53 @@
+{
+ "_leia": "Teses cuja natureza (pacificado × não pacificado) está em controvérsia ainda não resolvida pelo Diego. Enquanto situacao = em_controversia, a linha fica no diagnóstico como nao_pacificado (grau Alto, via com acao_judicial) e não pode ser autorizada no Termo administrativo; validar_especificacao.py recusa outra natureza. A metodologia não muda aqui: só o Diego resolve a tese (situacao = resolvida, natureza_decidida, fonte e data).",
+ "teses": [
+  {
+   "id": "ICMS_BASE_CREDITO_ANTES_LEI_14592",
+   "descricao": "ICMS destacado na aquisição tirado da base do crédito de PIS/COFINS antes de 01/05/2023 (vigência da MP 1.159/2023, convertida na Lei 14.592/2023)",
+   "situacao": "em_controversia",
+   "fontes": [
+    "Parecer Cosit 10/2021 (RFB): leitura de que o ICMS sai também da base do crédito",
+    "Parecer SEI 14.483/2021 (PGFN): diverge da RFB",
+    "MP 1.159/2023 e Lei 14.592/2023: exclusão obrigatória só a partir de 05/2023"
+   ],
+   "origem": "caso de referência, 24/11/2026: a investigação da baseline conferiu a fonte e manteve não pacificado; a candidata classificou pacificado. Divergência levada ao Diego.",
+   "reconhece": {
+    "indicios": [
+     "BC-ICMS-ANTES-0523"
+    ],
+    "pontos": [
+     "010_PRE"
+    ],
+    "regex": "(antes|até|ate)\\b.{0,60}(14\\.?592|1\\.?159|0?5/2023|maio de 2023)",
+    "exige": [
+     "ICMS",
+     "base do cr[ée]dito"
+    ]
+   },
+   "natureza_enquanto_em_controversia": "nao_pacificado"
+  },
+  {
+   "id": "PIS_COFINS_PROPRIA_BASE",
+   "descricao": "Exclusão do PIS e da COFINS das suas próprias bases de cálculo (cálculo 'por dentro')",
+   "situacao": "em_controversia",
+   "fontes": [
+    "STF Tema 1.067 (RE 1.233.096): repercussão geral reconhecida, mérito pendente (página oficial consultada em 26/11/2026)",
+    "STF Temas 1.048 e 1.186: sinalização desfavorável em teses análogas (ICMS/CPRB)"
+   ],
+   "origem": "caso de referência (444), 26/11/2026: a frente marcou TESE_PROPRIA_BASE sem achado; a auditoria de assertividade mostrou o fato na empresa (consulta 024, principal R$ 25.531,30) e o tema pendente.",
+   "familia": "TESE_PROPRIA_BASE",
+   "reconhece": {
+    "indicios": [],
+    "pontos": [
+     "PROPRIA_BASE"
+    ],
+    "regex": "pr[óo]pria base|por dentro|Tema 1\\.?067",
+    "exige": [
+     "PIS|COFINS"
+    ]
+   },
+   "natureza_enquanto_em_controversia": "nao_pacificado",
+   "sem_achado_exige": "verificacao.sem_fato = true (a empresa não tem a base); havendo fato, registrar como não pacificada com valor teórico"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "_leia": "ICMS monofásico ad rem (LC 192/2022) por litro e vigência. Usado pela rotina combustivel para o TETO TEÓRICO (litros × ad rem), nunca como valor do crédito: o crédito depende dos litros consumidos em prestações/saídas tributadas e da regra da UF (ex.: RICMS/RS, Livro I, art. 31, I, 'a', notas 05 e 06, Dec. 57.061/2023). Valor 'conferir' = adotado na auditoria da 444 em 26/11/2026; confirmar o convênio antes de usar em valor confirmado.",
+ "diesel_b": [
+  {
+   "desde": "2023-05",
+   "reais_por_litro": 0.9456,
+   "fonte": "Conv. ICMS 199/2022, cláusula sétima, I (início pela cláusula 34ª, Conv. 12/23)",
+   "situacao": "conferido"
+  },
+  {
+   "desde": "2024-02",
+   "reais_por_litro": 1.0635,
+   "fonte": "Conv. ICMS 172/2023",
+   "situacao": "conferido"
+  },
+  {
+   "desde": "2025-02",
+   "reais_por_litro": 1.12,
+   "fonte": "Conv. ICMS 126/2024",
+   "situacao": "conferido"
+  },
+  {
+   "desde": "2026-01",
+   "reais_por_litro": 1.17,
+   "fonte": "Conv. ICMS 113/2025",
+   "situacao": "conferido"
+  },
+  {
+   "desde": "2027-02",
+   "reais_por_litro": 1.3,
+   "fonte": "Conv. ICMS 128/2026",
+   "situacao": "conferido"
+  }
+ ],
+ "ncm_diesel": [
+  "27101921",
+  "27101922"
+ ],
+ "credito_por_uf": {
+  "_leia": "Regras de crédito do diesel monofásico pelo adquirente (29/11/2026). A LC 192/2022 e o Conv. 199/2022 não trazem cláusula expressa de crédito ao adquirente; a cláusula 17ª veda crédito só nas operações anteriores. O crédito do adquirente vem da não cumulatividade e da regra da UF.",
+  "SP": {
+   "credito": "admitido pela não cumulatividade, pelo valor da NF-e (grupo CST 61, vICMSMonoRet); de 05 a 08/2023, sem o grupo na nota, ad rem × litros × FCV (Ato COTEPE 64/2019); desde 09/2023 só com a NF-e completa",
+   "fontes": [
+    "RC 28442/2023",
+    "RC 28556/2023",
+    "RC 29216/2024"
+   ],
+   "vedacao": "optante do crédito outorgado de 20% (RICMS-SP, Anexo III, art. 11) não credita combustível da atividade de transporte (§ 1º; RC 33516/2026 e RC 19443/2019)"
+  },
+  "RS": {
+   "credito": "proporcional às prestações com ICMS devido ao RS (RICMS/RS art. 31, notas 05 e 06)"
+  }
+ }
+}

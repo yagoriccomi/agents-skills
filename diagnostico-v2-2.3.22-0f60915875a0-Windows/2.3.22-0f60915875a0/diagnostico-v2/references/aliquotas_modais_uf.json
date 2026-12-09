@@ -1,0 +1,99 @@
+{
+ "descricao": "Alíquota interna modal (geral) do ICMS por UF e vigência, sem FECP ou adicional de fundo de pobreza. Serve só à simulação da exclusão do ICMS-ST (011_ST). Não substitui a alíquota específica do produto.",
+ "regras": [
+  "inicio e fim em AAAAMM; fim null = vigente.",
+  "inicio_data (AAAA-MM-DD) marca vigência que começa no meio do mês: o mês vira mês de transição e a alíquota é ponderada pela base diária da EFD.",
+  "valido_ate (AAAAMM) limita o uso da linha ao período em que a fonte foi conferida; depois dele a competência fica 'Legislação do período a verificar'.",
+  "Só entra linha com fonte primária conferida (conferido_em). UF sem linha: o analista informa em parametros_uf.011_ST da especificação."
+ ],
+ "aliquotas": [
+  {
+   "uf": "RJ",
+   "inicio": "202111",
+   "fim": "202403",
+   "aliquota": "0.18",
+   "sem_fecp": true,
+   "fonte": "https://portal.fazenda.rj.gov.br/icms/wp-content/uploads/sites/42/2023/10/Tributacao-RJ-consumidor-final.pdf",
+   "conferido_em": null,
+   "valido_ate": "202611",
+   "observacao": "Valor herdado da versão anterior de st_periodos.py (18% até 19/03/2024). Fonte não reconferida nesta revisão."
+  },
+  {
+   "uf": "RJ",
+   "inicio": "202403",
+   "inicio_data": "2024-03-20",
+   "fim": null,
+   "aliquota": "0.20",
+   "sem_fecp": true,
+   "fonte": "https://portal.fazenda.rj.gov.br/icms/wp-content/uploads/sites/42/2023/10/Tributacao-RJ-consumidor-final.pdf",
+   "conferido_em": null,
+   "valido_ate": "202611",
+   "observacao": "Valor herdado da versão anterior de st_periodos.py (20% desde 20/03/2024). Fonte não reconferida nesta revisão."
+  },
+  {
+   "uf": "RS",
+   "inicio": "201901",
+   "fim": "202012",
+   "aliquota": "0.18",
+   "sem_fecp": true,
+   "fonte": "https://ww3.al.rs.gov.br/filerepository/replegiscomp/Lei%20n%C2%BA%2008.820.pdf · Lei RS 8.820/1989, art. 12, § 17, IV (Lei 14.743/2015; vigência até 2020 pela Lei 15.238/2018)",
+   "conferido_em": "2026-11-24",
+   "valido_ate": "202604"
+  },
+  {
+   "uf": "RS",
+   "inicio": "202101",
+   "fim": "202112",
+   "aliquota": "0.175",
+   "sem_fecp": true,
+   "fonte": "https://ww3.al.rs.gov.br/filerepository/replegiscomp/Lei%20n%C2%BA%2008.820.pdf · Lei RS 8.820/1989, art. 12, § 17, IV, redação da Lei 15.576/2020 (17,5% em 2021)",
+   "conferido_em": "2026-11-24",
+   "valido_ate": "202604"
+  },
+  {
+   "uf": "RS",
+   "inicio": "202201",
+   "fim": null,
+   "aliquota": "0.17",
+   "sem_fecp": true,
+   "fonte": "https://ww3.al.rs.gov.br/filerepository/replegiscomp/Lei%20n%C2%BA%2008.820.pdf · Lei RS 8.820/1989, art. 12, II, 'j' (17%); compilação oficial atualizada até a Lei 16.496/2026",
+   "conferido_em": "2026-11-24",
+   "valido_ate": "202604",
+   "observacao": "Compilação oficial conferida até 09/04/2026. Depois disso, confirmar no DOE-RS e estender valido_ate."
+  },
+  {
+   "uf": "MG",
+   "inicio": "201901",
+   "fim": null,
+   "aliquota": "0.18",
+   "sem_fecp": true,
+   "fonte": "https://www.almg.gov.br/legislacao-mineira/texto/LEI/6763/1975/ · Lei MG 6.763/1975, art. 12, I, 'd', subalínea d.1 (18%); adicional do FEM (art. 12-A) fora da conta",
+   "conferido_em": "2026-11-24",
+   "valido_ate": "202610",
+   "observacao": "Texto compilado da ALMG com alteração vigente desde 14/10/2026. Depois disso, confirmar no Diário Oficial e estender valido_ate."
+  },
+  {
+   "uf": "RO",
+   "inicio": "201603",
+   "fim": "202401",
+   "aliquota": "0.175",
+   "sem_fecp": true,
+   "fonte": "Lei RO 688/1996, art. 27, I, c (17,5% nos demais casos); data final pela vigência da Lei 5.634/2023 (efeitos a partir de 12/01/2024); https://www.sefin.ro.gov.br/portalsefin/downloads/Orientacoes_RO_com_FECOEP_em_12.09.2016_publicado.pdf",
+   "conferido_em": "2026-11-29",
+   "valido_ate": "202611",
+   "observacao": "Início 20/03/2016 por fonte secundária; a lei que fixou os 17,5% não foi localizada no texto oficial. As rotinas usam primeiro a alíquota que a empresa aplica nas saídas internas tributadas."
+  },
+  {
+   "uf": "RO",
+   "inicio": "202401",
+   "inicio_data": "2024-01-12",
+   "fim": null,
+   "aliquota": "0.195",
+   "sem_fecp": true,
+   "fonte": "Lei RO 688/1996, art. 27, I, c (red. Lei 5.634/2023, efeitos a partir de 12/01/2024); https://www.legisweb.com.br/legislacao/?id=159967",
+   "conferido_em": "2026-11-29",
+   "valido_ate": "202611",
+   "observacao": "Texto da Lei 5.634/2023 conferido em portal secundário; a Lei 5.629/2023 (21%) foi substituída antes de produzir efeito."
+  }
+ ]
+}

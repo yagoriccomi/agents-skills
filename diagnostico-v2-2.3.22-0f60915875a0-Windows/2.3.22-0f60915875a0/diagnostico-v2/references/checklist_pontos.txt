@@ -1,0 +1,141 @@
+# Identificador estável | Consultas de origem ou de apoio | Verificação da rotina
+CAD_FILIAIS|001|Identificar matriz, estabelecimentos, atividade e UF dos registros.
+SPED_ENTREGAS|002 087|Conferir períodos, estabelecimentos, arquivos faltantes e última transmissão.
+REG_MENSAL|003 071|Confrontar regime mensal com 0110, ECF e códigos declarados.
+REG_TRANSICAO|003 065 083|Identificar mudanças de regime e estoque na data de transição.
+PIS_APURACAO|004 061 062 076|Conciliar bases, débitos e créditos de PIS por competência com a escrituração.
+COF_APURACAO|005 063 077|Conciliar bases, débitos e créditos de Cofins por competência com a escrituração.
+PIS_AJUSTES|004 061 062|Abrir ajustes de crédito por sinal, competência, documento e utilização anterior.
+COF_AJUSTES|005 063|Abrir ajustes de crédito por sinal, competência, documento e utilização anterior.
+ICMS_APURACAO|006 044|Conciliar débitos, créditos, estornos e saldo transportado por estabelecimento e mês.
+ICMS_RECOLHER|006 046|Confrontar valor a recolher com as obrigações e o pagamento.
+ICMS_SALDO_CREDOR|006|Medir o saldo credor a transportar (E110), a causa da acumulação e a via de uso; saldo parado vira item de realização condicionada com sobreposição declarada (rotina saldo_credor_icms).
+IRPJ_APURACAO|007 071 080|Conferir estimativas e ajuste anual ou trimestral de IRPJ com ECF, DCTF e DARF.
+CSLL_APURACAO|008 071|Conferir CSLL apurada, declarada, retida e paga por período.
+IRPJ_PREJUIZO|007 060|Conferir prejuízo fiscal utilizado e limite aplicável por período.
+CSLL_PREJUIZO|008 060|Conferir base negativa utilizada e limite aplicável por período.
+IPI_SALDO|009 052|Conciliar o saldo de IPI, transporte entre competências e aproveitamento anterior.
+IPI_AJUSTES|009 053 054|Identificar origem e efeito de cada ajuste de IPI.
+NCM_EXCECOES|000 010 011 017 093|Aplicar exceções por origem e produto antes de confrontar regra e CST. Registrar conflitos e regras condicionais.
+010_MAPA|010 004 005|Conciliar registros, natureza e competências dos créditos com o bloco M.
+010_IND|010|Revisar créditos potencialmente indevidos por produto, fornecedor e natureza.
+010_PRE|010|Testar ICMS excluído da base de crédito até abril de 2023.
+010_POS|010|Testar ICMS mantido na base desde maio de 2023 e conferir reduções no bloco M.
+010_F100|010|Confrontar F100 com a EFD, participante, documento e conta do razão.
+F120_F130|010 014 082 085|Conciliar créditos sobre bens com aquisição, depreciação e utilização anterior.
+011_ST|011|Conferir exclusão de ICMS-ST e simulação com a alíquota interna vigente.
+011_TRIB|011|Revisar tributação indevida de produtos nas saídas.
+011_CFOP|011|Identificar CFOP tributado sem receita e devoluções de compra com possível estorno.
+011_ATIVO|011|Individualizar alienações e confrontar NF, baixa patrimonial e débito.
+011_VNT|011|Revisar vendas desoneradas frente à regra do produto.
+011_C175|011 020|Dimensionar receita consolidada sem item individual e buscar discriminação na escrituração.
+LC224|011 076 077|Conferir produtos alcançados, vigência, exceções e ajustes M220/M620 por mês.
+ENERGIA_CRED|012|Conciliar créditos de energia por documento, competência e regime.
+ENERGIA_C500|012|Conferir ausência do documento nas duas EFDs e o C500.
+SERVICOS|013|Confrontar serviços tomados sem crédito, fornecedor e essencialidade; confrontar a despesa da ECD (manutenção, peças, pneus, recapagem, pedágio, frete de terceiros) com A100/F100/D100 da EFD-Contribuições (rotina servicos_tomados); controverso (pedágio) como não pacificado.
+ATIVO_ENTRADA|014|Verificar se as aquisições habilitadas já geraram crédito, inclusive pelos registros de ativo.
+FRETE_ORDINARIO|015|Conferir frete, tomador, titular do ônus, mercadoria, regime e crédito anterior.
+FRETE_PRESUMIDO|015|Verificar transportador autônomo ou do Simples, datas e base do crédito presumido.
+BASE_DIVERGENTE|016|Confrontar divergência das bases na nota com desconto, redutores e crédito escriturado.
+017_REV|017|Verificar créditos de revenda por documento, produto e regime.
+017_INS|017|Verificar aplicação de insumos na atividade e crédito anterior.
+017_DEV|017|Vincular devolução à venda original tributada e verificar estorno.
+017_SN|017|Verificar compras do Simples e CST ou regra 73 pela opção vigente e pelo produto.
+017_BEB|017|Examinar bebidas frias, composição, papel na cadeia e créditos já utilizados.
+017_REPORTO|017|Segregar a hipótese REPORTO por produto e fornecedor, com risco e fundamento.
+017_BOI_VIVO|017 010|Compra de animais vivos (NCM 0102/0103, ou descrição de animal para abate quando o cadastro usa NCM de carne; CFOP 1101/1102/1122/2101/2102/2122, sem retorno 1125/1925): separar pessoa física (crédito presumido agroindustrial, Lei 10.925/2004, art. 8º; da carne bovina, Lei 12.058/2009, arts. 32 a 37; da carne suína, Lei 12.350/2010, arts. 54 a 57) e pessoa jurídica (crédito comum, conferindo a suspensão no CST do vendedor), produto final e exportação; quantificar o cenário e registrar o impedimento quando houver.
+NOTA_ITEM|018|Conciliar a identidade da nota e do item com 0200, CFOP, CST e valor.
+TEMA69_ITEM|019|Confrontar a exclusão do ICMS em C170 com desconto e ajustes já realizados.
+TEMA69_CUPOM|020|Confrontar a exclusão do ICMS em C175 com apuração e desconto.
+TEMA69_CONSOL|021|Verificar a exclusão sobre C180/C181/C185 e aproveitamento no período.
+ST_C170|022|Conferir ICMS-ST suportado na entrada e exclusão anteriormente realizada na saída individual.
+ST_C175|023|Conferir substituição e exclusão já realizada nas saídas consolidadas.
+PROPRIA_BASE|024 078|Conferir metodologia, valores por competência, via jurídica e sobreposição.
+DIFAL_PISCOFINS|025|Identificar DIFAL da operação e conferir a exclusão ou recuperação anterior.
+BALANCO|026 059 079|Conciliar saldos de ativos e passivos tributários com o saldo inicial, movimentos e saldo final.
+DRE_CONTABIL|027 064 084|Conciliar contas de resultado, período, natureza e encerramento.
+PLANO_CONTAS|028|Vincular conta societária à referencial e identificar divergências de classificação.
+DARF_EXCESSO|029 031 101|Conferir pagamento efetivo, declaração, vinculação e absorções do DARF.
+DARF_DUPLICADO|029 031 101|Testar duplicidade por débito, competência, documento e vencimento.
+RET_FONTE|030 090 098|Confrontar informe da fonte, escrituração, dedução e PER/DCOMP.
+TEMA69_FRETE|032|Conferir a exclusão do ICMS das prestações D200/D201/D205.
+TEMA69_F550|033|Conferir ICMS, descontos e bases do F550 por competência.
+COMBUSTIVEIS|034|Verificar entradas de combustíveis, ICMS ad rem e escrituração anterior; separar teto teórico (litros × ad rem), estimativa fundamentada e valor comprovado; investigar a causa de qualquer sinal de incoerência (rotina combustivel: combustível × receita, contábil × fiscal, frota, estoque, subcontratação, UF competente) antes de estimar; no posto, o crédito de PIS/COFINS do diesel da LC 192/2022 (STJ Tema 1.339) é registrado como hipótese juridicamente impedida com o valor teórico, salvo distinção que reabra a tese.
+ICMS_ENTRADAS|034 036|Revisar ICMS destacado e apropriado nas aquisições pela situação da mercadoria e do fornecedor.
+ICMS_SAIDAS|035|Conferir tributação das saídas, benefícios e operações sem receita por CFOP.
+ICMS_XML|037|Confrontar XML e EFD por chave e item, incluindo bloqueios e aproveitamento.
+ICMS_ST_XML|038 075|Conferir valores de ICMS próprio, retido e ST em XML e conciliar aproveitamento.
+PER_PROCESSO|039 095 100|Conciliar pedido, período, transmissão e decisão, sem duplicar valor utilizado.
+CIAP_NOTAS|040 056|Identificar aquisições de ativo com ICMS e ausência de escrituração no CIAP; aquisição sem NF na EFD com prazo correndo vira item a apurar com data limite (rotina imobilizado, IM-CIAP-PRAZO), não só pendência de documento.
+CIAP_MOVIMENTO|055 056|Confrontar entrada, baixa e parcelas já apropriadas do ativo.
+CIAP_FATOR|058 040|Aplicar fator mensal e conciliar parcelas vencidas, prescritas e vincendas.
+CFOP_ICMS|041 074|Conciliar totais de entradas e saídas por estabelecimento, CFOP, CST e alíquota.
+DIFAL_DOCUMENTO|042|Verificar operação com não contribuinte e demonstrar diferencial por documento.
+ICMS_C197|043|Vincular ajustes ao documento e identificar efeitos na apuração.
+ICMS_E111|045|Verificar fundamento e duplicação de ajustes e incentivos na apuração.
+ICMS_ST_APUR|047 048|Conciliar saldo e obrigação de ICMS-ST por UF e período.
+DIFAL_APUR|049 050 051|Conciliar DIFAL e FCP apurados, ajustes e obrigações por UF.
+ESTOQUE_CORRECAO|057|Conferir ajustes de apontamento do bloco K e sua origem documental.
+ESTOQUE_F150|065 083 003|Verificar estoque na virada, elegibilidade e apropriação de F150.
+RAZAO|066 085|Vincular partidas, conta, contrapartida e documento à operação fiscal.
+SUBVENCAO_PL|067 069 091|Validar saldo patrimonial e período do benefício.
+SUBVENCAO_TRIBUTOS|067 069 091|Confrontar IRPJ e ICMS efetivamente pagos no período pertinente.
+SUBVENCAO_BENEFICIO|067 069 091|Comprovar o incentivo na escrituração e sua natureza.
+SOCIOS|068|Identificar sócios, remuneração, dividendos e retenções por exercício.
+PAT|069|Conferir inscrição, modalidade, dispêndio, limite e dedução anterior.
+JCP|070|Conferir PL elegível, TJLP, sócios, limites e viabilidade tributária.
+IPI_INSUMOS|072 081|Verificar entradas industriais, IPI destacado, uso e escrituração.
+IPI_ATACADO|073|Verificar compras de atacadista, enquadramento e duplicidade com IPI sobre insumos.
+CONTABIL_DRE|082|Confrontar despesas e atividade com documentação e tributos escriturados.
+CFOP_CADASTRO|086|Validar natureza da operação e coerência do CFOP utilizado no cruzamento.
+BALANCETE|088 089|Conciliar saldos e movimentos por conta e centro de custo.
+TEMA69_CFE|092|Conferir exclusão do ICMS no cupom eletrônico e utilização anterior.
+SELIC_INDICE|094|Verificar taxa oficial por competência e marco de atualização do valor elegível.
+096_FAMILIAS|096|Revisar classificação da despesa por conta e família, preservando decisões manuais.
+096_BASE|096|Conciliar despesa e EFD por conta, natureza, estabelecimento e período.
+096_AJUSTES|096|Deduzir valores extemporâneos e ajustes sem conta para evitar duplicidade.
+096_DOCUMENTOS|096|Confrontar divergências materiais com participantes, documentos e razão.
+096_OPORTUNIDADES|096|Distinguir oportunidade, aproveitamento anterior, risco e insuficiência de prova.
+INSS_RET|097|Confrontar retenção de INSS com Reinf, DCTFWeb, restituição e compensação.
+PER_SALDO|100|Reconciliar saldo por crédito, consumo, compensação e restituição efetivamente depositada.
+CAPACIDADE|101|Separar débitos brutos e capacidade líquida de monetização por grupo e quitação.
+ISS_BASE|102 103|Conferir o ISS por documento, base tributada, alíquotas e sobreposição por competência.
+ST_DESCONTO|011 022 023 075|Testar se desconto, base menor ou ajuste no bloco M já excluiu o ST.
+ST_CHAVES|022 023 034 075|Identificar chaves de compra sem XML quando a tese de ST depende desse documento.
+IPI_TIPI|009 072 073 081|Conferir produto final, TIPI vigente, suspensão e enquadramento do fornecedor.
+PCLD|060 071|Conferir provisões, Parte B, reversões e dedutibilidade nas competências aplicáveis.
+SELIC_IR|007 008 100|Confrontar Selic de restituição ou compensação com tributação no IRPJ e na CSLL.
+AJUSTE_PL|026 065 085|Abrir contrapartidas dos ajustes de exercícios anteriores e reconciliar estoque.
+RFB_PAG_VINC|029 031 100 101|Conferir cobertura temporal de PER, pedido anterior, outras absorções e duplicidade.
+REG_SAIDA|003 071|Reconciliar regime do trimestre com ECF, EFD, DCTF e DCTFWeb.
+SETOR_RECEITA|011 071|Verificar a atividade real e eventual omissão comparando receita contábil e escrituração.
+SETOR_MG_LEITE|035 043 045|Quando aplicável, conferir transferências, lançamentos, estornos e fornecedor do crédito do leite.
+SETOR_MG_SALDO|006 035|Quando aplicável, avaliar origem, utilização e via do saldo credor mineiro.
+SETOR_PASSAGEIROS|003 011 071|Quando aplicável, distinguir transporte público regular, fretamento, regime e crédito presumido.
+PERIODOS_COMUNS|002 003 087|Comparar estabelecimentos e competências das duas EFDs, segregar omissão, escrituração zerada e exportação parcial.
+PERFIL_TRIBUTARIO|004 005 011|Demonstrar faturamento médio, saídas desoneradas e saldo credor por período.
+SITUACAO_FISCAL|039 095 100 101|Conferir validade da certidão, exigibilidade, suspensões, parcelamentos, inscrições e Cadin com o relatório fiscal.
+APUR_PAGO_PIS_COF|004 005 030 031 098 101|Cruzar o recolhimento líquido das retenções com as declarações e DARFs por competência.
+010_CONSOLIDADO|010 074|Segregar entradas individualizadas e consolidadas. Conciliar o ICMS da fonte auxiliar e sobreposições.
+010_BEBIDAS|010 093|Examinar crédito tomado em bebidas frias em separado, com enquadramento do item e natureza da operação.
+FRETE_MONOFASICO|015 017|Conferir o frete de aquisição de monofásicos com produto, modalidade do frete e crédito já escriturado; sem distinção que reabra a tese, registrar como hipótese juridicamente impedida com o valor teórico (regras-completas, 015); crédito já tomado vai a risco.
+FRETE_COMPONENTES|015|Separar pedágio, reembolso e retenções na composição da base com vínculo ao CT-e.
+ALUGUEL_PJ|010 082 085 096|Verificar locador, natureza, IRRF e F100 antes de considerar diferença de aluguel.
+096_SEGUROS|082 085 096|Distinguir apólices por objeto e vínculo com a operação, franquia e indenização.
+096_REGIME_COBERTURA|003 064 071 082 096|Conferir períodos da DRE, regime e anos ausentes antes de calcular a diferença.
+011_BONIFICACAO|011 018|Confrontar bonificação, doação e retorno com a descrição do item, o documento e a base efetivamente tributada.
+RET_FINANCEIRA|030 090 098|Cruzar IRRF de aplicação com a receita financeira na ECF e a dedução no ajuste.
+PER_COBERTURA|029 031 095 100|Confrontar data do pagamento com a última transmissão de PER/DCOMP coletada.
+PER_BUSCA_DIRETA|029 031 095 100|Buscar número, data e valor do pagamento nos pedidos e no mapeamento de créditos.
+DCOMP_DESTINO|039 095 100 101|Separar homologação, consumo, indeferimento e devolução comprovada de cada parcela.
+DCOMP_DECIMO_TERCEIRO|031 101|Testar débitos e guias de dezembro também contra a declaração anual do décimo terceiro.
+IPI_COMPRA_DUPLICADA|009 072 073 081|Procurar a mesma chave e item nas análises de insumos e atacadista e descontar o aproveitamento prévio.
+SUBVENCAO_COMPOSICAO|026 067 069 091|Conciliar os três requisitos e impedir a quantificação sem suporte patrimonial, financeiro e fiscal no mesmo período.
+SAIDA_ST_RS|011 035 065|Verificar a orientação de inventário quando houver mercadorias e estabelecimento sujeitos à mudança de regime.
+ECONOMIA_FUTURA|004 005 007 008 071 101|Quantificar a parcela futura separadamente, com premissas de atividade e capacidade de uso.
+104_PAGAMENTOS|104|Conciliar cada DARF, principal, valor usado e saldo posterior com a memória de pagamentos e PER/DCOMP.
+104_LIVRE|104|Distinguir saldo matemático, excesso já consumido e saldo livre demonstrado pelo SISTAD.
+105_CAPACIDADE|105|Conferir seis competências por grupo tributário, tributo declarado e capacidade líquida com cobertura de fontes.
+105_ROTAS|105|Conciliar restituição, ressarcimento, compensação e demais vias com a alocação por tributo, prazo e pendências.
+106_OPORTUNIDADES|106|Conferir cada candidato de oportunidade do papel 106 da Central (Selic de crédito compensado, saldo credor 1100/1500 e de IPI/ICMS, multa paga antes da DCTF, prescrição do DARF pago a maior, DCOMP com mais de 5 anos, prejuízo × trava de 30% e × passivo, despesa da ECD × crédito, desoneração da folha): cada um vira achado, descarte com motivo ou pendência; o papel aponta candidatos, não valor recuperável.
+106_RISCOS|106|Conferir os riscos e prazos do papel 106 (débito com mais de 5 anos, parcelamento depois de prescrito, DCTFWeb no Simples sem opção, Caixa Postal com prazo): cada um vira item, descarte com motivo ou pendência, com a data limite.

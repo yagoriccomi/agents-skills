@@ -1,0 +1,1426 @@
+{
+  "versao": "2026.12.04-1",
+  "atualizado": "2026-11-29",
+  "politica": "Nenhuma conclusão da IA entra em produção sem validação tributária, testes positivos e negativos e homologação. Maturidade: M0 descoberta pela auditoria; M1 regra escrita (proposta); M2 implementada na candidata com testes; M3 validada em dados reais de duas ou mais empresas; M4 homologada; M5 publicada. Categoria: A determinística; B Python identifica e calcula, a conclusão depende de interpretação; C julgamento especializado; D depende de documentação externa.",
+  "regras": [
+    {
+      "id": "R01",
+      "titulo": "Teto de caixa do indébito",
+      "categoria": "A",
+      "mecanismo": "controle de duplicidade",
+      "problema": "Teses diferentes pediam o mesmo DARF mais de uma vez (MIX: valor do caso pedidos sobre valor do caso pagos).",
+      "fundamentacao": "CTN, art. 165; Lei 9.430/1996, art. 74 (restituição e compensação limitadas ao pago).",
+      "vigencia": "sem limite temporal",
+      "requisitos": "indébito de pagamento (DARF), por tributo e competência",
+      "excecoes": "crédito escritural e ressarcimento não dependem de pagamento e não passam pelo teto",
+      "fontes": [
+        "debitos_quitacao.json",
+        "darfs.json",
+        "memória do achado"
+      ],
+      "metodologia": "soma dos pedidos por DARF ≤ valor pago",
+      "exemplos": [
+        "MIX 119"
+      ],
+      "testes": "test_v2314.py::TestTeto; regressao_2314_mix_teto.py",
+      "limitacoes": "depende da extração dos DARF",
+      "maturidade": "M5",
+      "implementacao": "candidata e 2.3.15: scripts/teto_recuperacao.py"
+    },
+    {
+      "id": "R02",
+      "titulo": "Crédito extemporâneo já escriturado no F100/F120/F130",
+      "categoria": "A",
+      "mecanismo": "identificação de créditos anteriormente aproveitados",
+      "problema": "Crédito já tomado em mês posterior foi apresentado de novo (caso de referência: O13E, O13EI, O23L, O13F).",
+      "fundamentacao": "Leis 10.637/2002 e 10.833/2003, art. 3º, §4º (crédito extemporâneo).",
+      "vigencia": "todas as competências",
+      "requisitos": "achado de crédito de PIS/COFINS",
+      "excecoes": "tese de base de débito (não relacionada)",
+      "fontes": [
+        "EFD-Contribuições F100, F120, F130"
+      ],
+      "metodologia": "cruzamento por natureza, conta e período a partir da primeira competência do achado",
+      "exemplos": [
+        "caso de referência"
+      ],
+      "testes": "regressao_2314_112.py",
+      "limitacoes": "descrição livre do F100",
+      "maturidade": "M5",
+      "implementacao": "memoria.cruzamento_efd (CRUZAMENTO_EFD_PENDENTE)"
+    },
+    {
+      "id": "R03",
+      "titulo": "Conta contábil com sentido diferente por exercício",
+      "categoria": "A",
+      "mecanismo": "classificação fiscal",
+      "problema": "Conta de pedágio virou multa de trânsito em outro exercício (caso de referência, O21PED).",
+      "fundamentacao": "regra de evidência contábil",
+      "vigencia": "por exercício",
+      "requisitos": "crédito apurado pela ECD",
+      "excecoes": "-",
+      "fontes": [
+        "ECD I050 de cada ano",
+        "I250"
+      ],
+      "metodologia": "classificar o lançamento pela descrição da conta no ano dele",
+      "exemplos": [
+        "caso de referência"
+      ],
+      "testes": "suíte 2.3.15",
+      "limitacoes": "descrição genérica",
+      "maturidade": "M5",
+      "implementacao": "memoria (CONTA_SENTIDO_DIFERENTE)"
+    },
+    {
+      "id": "R04",
+      "titulo": "Folha contábil líquida de estornos",
+      "categoria": "A",
+      "mecanismo": "conciliação tributária",
+      "problema": "Somar só débitos inflou a base (caso de referência R25).",
+      "fundamentacao": "regra contábil",
+      "vigencia": "-",
+      "requisitos": "base pela ECD",
+      "excecoes": "-",
+      "fontes": [
+        "ECD I250"
+      ],
+      "metodologia": "débitos menos créditos da mesma conta e mês",
+      "exemplos": [
+        "caso de referência"
+      ],
+      "testes": "suíte 2.3.15",
+      "limitacoes": "-",
+      "maturidade": "M5",
+      "implementacao": "memoria (CONTABIL_SEM_ESTORNO)"
+    },
+    {
+      "id": "R05",
+      "titulo": "Imobilizado por bem: classe, finalidade e início de uso",
+      "categoria": "B",
+      "mecanismo": "regra de elegibilidade",
+      "problema": "Veículo, móvel e material de obra creditados como máquina; obra em andamento como edificação (caso de referência O13A, O13AE).",
+      "fundamentacao": "Lei 10.833/2003, art. 3º, VI, §1º, III, §14; Lei 11.488/2007, art. 6º; Lei 11.774/2008.",
+      "vigencia": "por competência",
+      "requisitos": "crédito sobre o ativo",
+      "excecoes": "-",
+      "fontes": [
+        "F120/F130",
+        "ECD",
+        "NF de entrada"
+      ],
+      "metodologia": "classe por bem obrigatória; edificação só após o início de uso",
+      "exemplos": [
+        "caso de referência"
+      ],
+      "testes": "test_v2316_imobilizado.py (8)",
+      "limitacoes": "a classe por bem é atribuída pelo agente",
+      "maturidade": "M3",
+      "implementacao": "memoria.bens (IMOBILIZADO_*)"
+    },
+    {
+      "id": "R06",
+      "titulo": "Origem e situação das PER/DCOMP pela consulta de processamento",
+      "categoria": "A",
+      "mecanismo": "validação documental",
+      "problema": "DCOMP do eSocial tratadas como crédito de origem desconhecida e risco com multa isolada (MIX).",
+      "fundamentacao": "STF, Tema 736 (multa isolada inconstitucional).",
+      "vigencia": "-",
+      "requisitos": "consulta_processamento do e-CAC",
+      "excecoes": "-",
+      "fontes": [
+        "consulta_processamento_*.xlsx"
+      ],
+      "metodologia": "origem, situação e PDF por PER/DCOMP",
+      "exemplos": [
+        "MIX 119"
+      ],
+      "testes": "test_v2316_perdcomp_processamento.py (5)",
+      "limitacoes": "-",
+      "maturidade": "M3",
+      "implementacao": "rotinas/perdcomp_processamento.py"
+    },
+    {
+      "id": "R07",
+      "titulo": "Pagamento já pedido em PER/DCOMP",
+      "categoria": "A",
+      "mecanismo": "controle de duplicidade",
+      "problema": "T19_PG da 453 pedia valor do caso já pedidos no PER 1711.",
+      "fundamentacao": "Lei 9.430/1996, art. 74.",
+      "vigencia": "-",
+      "requisitos": "indébito de pagamento com pedido na competência",
+      "excecoes": "outra parcela demonstrada (justificativas.ja_pedido)",
+      "fontes": [
+        "debitos_quitacao.json",
+        "perdcomp"
+      ],
+      "metodologia": "pedido ou restituição na competência bloqueia sem justificativa",
+      "exemplos": [
+        "caso de referência"
+      ],
+      "testes": "test_v2316_teto_ja_pedido.py (3); validação dirigida (T19_PG = referência)",
+      "limitacoes": "-",
+      "maturidade": "M3",
+      "implementacao": "teto_recuperacao (TETO_JA_PEDIDO)"
+    },
+    {
+      "id": "R08",
+      "titulo": "Rateio entre receitas sem 0111",
+      "categoria": "B",
+      "mecanismo": "conciliação tributária",
+      "problema": "Crédito comum lançado só na cesta tributada, com receita não tributada relevante (453: cerca de valor do caso omitidos).",
+      "fundamentacao": "Leis 10.637/2002 e 10.833/2003, art. 3º, §§ 7º a 9º; Lei 11.116/2005, art. 16.",
+      "vigencia": "todas",
+      "requisitos": "não cumulativo, crédito CST 50/56, receita fora da tributada ≥ 10%",
+      "excecoes": "custo integrado (apropriação direta)",
+      "fontes": [
+        "0110",
+        "0111",
+        "M105",
+        "M210/M610",
+        "1100/1500"
+      ],
+      "metodologia": "Python aponta as competências; a quantificação depende de cálculo por código de crédito e mês",
+      "exemplos": [
+        "caso de referência"
+      ],
+      "testes": "test_v2316_rateio_sem_0111.py (2); validação dirigida (achou R$ 423 mil reconstruídos)",
+      "limitacoes": "a quantificação ainda é do agente; a próxima evolução é o cálculo por código e mês em Python (BAT)",
+      "maturidade": "M2",
+      "implementacao": "rotinas/rateio_0111.py (RT-SEM-0111)"
+    },
+    {
+      "id": "R09",
+      "titulo": "Selic só sobre indébito de pagamento efetivo (024 e créditos escriturais)",
+      "categoria": "A",
+      "mecanismo": "regra de cálculo",
+      "problema": "Selic sobre recomposição de crédito escritural (453: valor do caso; 449: valor do caso).",
+      "fundamentacao": "Lei 9.250/1995, art. 39, §4º; ADR 0001 (decisão do Diego).",
+      "vigencia": "todas",
+      "requisitos": "forma de extinção do débito por competência",
+      "excecoes": "fundamentação jurídica específica registrada",
+      "fontes": [
+        "024",
+        "M200/M600",
+        "debitos_quitacao.json",
+        "perdcomp_origem_credito.json"
+      ],
+      "metodologia": "consulta_024.segregar",
+      "exemplos": [
+        "caso de referência",
+        "caso de referência",
+        "8 cópias inéditas"
+      ],
+      "testes": "test_v2316_selic_024.py (17)",
+      "limitacoes": "fator Selic da própria 024",
+      "maturidade": "M3",
+      "implementacao": "consulta_024.py; validar_especificacao.controles_024 (SELIC_024)"
+    },
+    {
+      "id": "R10",
+      "titulo": "Risco sem exposição de caixa fora da soma",
+      "categoria": "B",
+      "mecanismo": "identificação de inconsistências",
+      "problema": "PER sem DCOMP somado como risco (449 R20_PER2024, valor do caso).",
+      "fundamentacao": "STF, Tema 736; Lei 9.430/1996, art. 74.",
+      "vigencia": "-",
+      "requisitos": "risco cujo indeferimento não gera débito",
+      "excecoes": "-",
+      "fontes": [
+        "PER/DCOMP",
+        "095"
+      ],
+      "metodologia": "apresentacao.sem_exposicao com motivo; totalização exclui",
+      "exemplos": [
+        "caso de referência"
+      ],
+      "testes": "test_v2316_risco_sem_exposicao.py (5); validação dirigida (frente 20 usou)",
+      "limitacoes": "a marcação é do agente",
+      "maturidade": "M3",
+      "implementacao": "totalizacao.sem_exposicao"
+    },
+    {
+      "id": "R11",
+      "titulo": "Lançamento atípico no crédito ou no saldo (valor incompatível com o documento)",
+      "categoria": "A",
+      "mecanismo": "identificação de inconsistências",
+      "problema": "C191 de valor do caso (molde; demais itens do fornecedor ≤ valor do caso) virou saldo ressarcível (453, validação dirigida).",
+      "fundamentacao": "Leis 10.637/2002 e 10.833/2003, art. 3º (crédito exige aquisição efetiva e documento).",
+      "vigencia": "todas",
+      "requisitos": "achado que usa crédito ou saldo das competências com a linha",
+      "excecoes": "documento que comprova o valor (justificativa com a NF-e)",
+      "fontes": [
+        "EFD-Contribuições C100, C170, C181, C191, C175"
+      ],
+      "metodologia": "base da linha maior que o valor do documento (com folga de 5%) ou maior que 50× a mediana do participante; achado nas competências exige exclusão ou comprovação",
+      "exemplos": [
+        "caso de referência (05/2023, detectado)",
+        "MIX 119 (C170 de 08/2023 acima da nota, a comprovar)",
+        "9 cópias sem ocorrência"
+      ],
+      "testes": "test_v2316_controles_deterministicos.py",
+      "limitacoes": "linha sem documento-pai no C100 usa só a mediana",
+      "maturidade": "M3",
+      "implementacao": "rotinas/linha_atipica.py; validar_especificacao.controles_deterministicos (LINHA_ATIPICA)"
+    },
+    {
+      "id": "R12",
+      "titulo": "Saldo credor disponível e ressarcível",
+      "categoria": "A",
+      "mecanismo": "conciliação tributária",
+      "problema": "Achados sobre o saldo de PIS/COFINS somavam mais que o saldo do 1100/1500; ressarcimento sobre cesta 1xx (453, validação dirigida).",
+      "fundamentacao": "Lei 11.116/2005, art. 16; Lei 11.033/2004, art. 17; Leis 10.637/2002 e 10.833/2003, art. 3º, §§ 8º e 9º.",
+      "vigencia": "todas",
+      "requisitos": "achado com natureza de saldo, ressarcimento ou reclassificação",
+      "excecoes": "reclassificação declarada como alternativa",
+      "fontes": [
+        "1100",
+        "1500"
+      ],
+      "metodologia": "soma por tributo ≤ saldo final do último 1100/1500; ressarcimento ≤ saldo das cestas 2xx/3xx",
+      "exemplos": [
+        "caso de referência"
+      ],
+      "testes": "test_v2316_controles_deterministicos.py",
+      "limitacoes": "depende da natureza declarada no achado",
+      "maturidade": "M2",
+      "implementacao": "validar_especificacao.controles_deterministicos (SALDO_INDISPONIVEL, RESSARCIMENTO_FORA_DA_CESTA)"
+    },
+    {
+      "id": "R13",
+      "titulo": "Bem de revenda segue a receita da revenda",
+      "categoria": "A",
+      "mecanismo": "regra de cálculo",
+      "problema": "DDG, torta e farelo de revenda rateados pelo 0111 (449, O_T12_INSUMOS; repetido na validação dirigida).",
+      "fundamentacao": "Leis 10.637/2002 e 10.833/2003, art. 3º, I e §§ 7º a 9º (apropriação direta da revenda).",
+      "vigencia": "todas",
+      "requisitos": "crédito sobre aquisição para revenda (CFOP 1102, 2102, 1403, 2403, 3102)",
+      "excecoes": "custo comum demonstrado",
+      "fontes": [
+        "base do achado",
+        "memória (parâmetros)"
+      ],
+      "metodologia": "base com CFOP de revenda e parâmetro de rateio exige apropriação direta",
+      "exemplos": [
+        "caso de referência"
+      ],
+      "testes": "test_v2316_controles_deterministicos.py",
+      "limitacoes": "parâmetro de rateio reconhecido pelo nome",
+      "maturidade": "M2",
+      "implementacao": "validar_especificacao.controles_deterministicos (REVENDA_RATEADA)"
+    },
+    {
+      "id": "R14",
+      "titulo": "Falta de pagamento em competência anterior ao acervo de DARF",
+      "categoria": "A",
+      "mecanismo": "validação documental",
+      "problema": "Risco de valor do caso por DARF de 09/2021 vencido antes do início do acervo (453, validação dirigida).",
+      "fundamentacao": "prova: ausência no acervo não é ausência de pagamento.",
+      "vigencia": "-",
+      "requisitos": "risco de débito sem pagamento",
+      "excecoes": "pagamento comprovadamente ausente por outra fonte (situação fiscal)",
+      "fontes": [
+        "darfs.json",
+        "debitos_quitacao.json"
+      ],
+      "metodologia": "competência com vencimento antes do primeiro DARF do acervo bloqueia o risco",
+      "exemplos": [
+        "caso de referência"
+      ],
+      "testes": "-",
+      "limitacoes": "risco reconhecido pela natureza declarada",
+      "maturidade": "M1",
+      "implementacao": "candidata, próxima rodada: exige a natureza estruturada do risco (débito sem pagamento); hoje só a auditoria"
+    },
+    {
+      "id": "R15",
+      "titulo": "Selic não aplicável a crédito escritural (fora da 024)",
+      "categoria": "A",
+      "mecanismo": "regra de cálculo",
+      "problema": "generalização da R09 para todo achado de crédito escritural, ressarcimento ou saldo credor.",
+      "fundamentacao": "Lei 10.833/2003, art. 13; STJ, Tema 1.003 (só após 360 dias do pedido).",
+      "vigencia": "todas",
+      "requisitos": "recuperacao.natureza credito_escritural, ressarcimento ou saldo",
+      "excecoes": "oposição ilegítima do Fisco (Tema 1.003) demonstrada",
+      "fontes": [
+        "achado"
+      ],
+      "metodologia": "calculo.selic > 0 nessas naturezas reprova",
+      "exemplos": [
+        "caso de referência",
+        "caso de referência"
+      ],
+      "testes": "test_v2316_controles_deterministicos.py",
+      "limitacoes": "-",
+      "maturidade": "M2",
+      "implementacao": "validar_especificacao.controles_deterministicos (SELIC_ESCRITURAL)"
+    },
+    {
+      "id": "R16",
+      "titulo": "Suspensão de PIS/COFINS por produto (independe do adquirente)",
+      "categoria": "B",
+      "mecanismo": "regra de vigência",
+      "problema": "Risco de CST 09 cobrava farelo de soja e DDG, que têm suspensão própria (449, validação dirigida, valor do caso).",
+      "fundamentacao": "Lei 12.865/2013, art. 29 (alteração da Lei 14.943/2024 para o DDG, a confirmar).",
+      "vigencia": "a confirmar por produto",
+      "requisitos": "NCM e data da venda",
+      "excecoes": "-",
+      "fontes": [
+        "C170",
+        "0200"
+      ],
+      "metodologia": "tabela de NCM × vigência; venda com CST 09 desses NCM sai do risco de requisito do adquirente",
+      "exemplos": [
+        "caso de referência"
+      ],
+      "testes": "-",
+      "limitacoes": "texto legal e vigência a validar pelo Diego antes de codificar",
+      "maturidade": "M1",
+      "implementacao": "BAT (Master_Regras_Fiscais, segregado) após validação"
+    },
+    {
+      "id": "R17",
+      "titulo": "Benefício condicionado à qualidade do destinatário",
+      "categoria": "B",
+      "mecanismo": "regra de elegibilidade",
+      "problema": "Isenção de ICMS do milho (RICMS/RO) e suspensão do art. 9º da Lei 10.925/2004 aceitas sem conferir o destinatário (449: valor do caso e valor do caso).",
+      "fundamentacao": "RICMS/RO, Anexo I, Tabela 5; Lei 10.925/2004, art. 9º; IN SRF 660/2006.",
+      "vigencia": "por UF e competência",
+      "requisitos": "saída com benefício cujo requisito é o destinatário",
+      "excecoes": "declaração do adquirente",
+      "fontes": [
+        "C100/C170",
+        "0150",
+        "XML",
+        "cadastro do destinatário (CNAE, IE)"
+      ],
+      "metodologia": "Python lista as saídas com benefício por destinatário (PF/PJ, IE, regime); a conclusão é do auditor",
+      "exemplos": [
+        "caso de referência"
+      ],
+      "testes": "-",
+      "limitacoes": "CNAE do destinatário não está no SPED (evolução do BAT: enriquecimento por CNPJ)",
+      "maturidade": "M1",
+      "implementacao": "BAT (segregado): enriquecimento cadastral; auditoria enquanto isso"
+    },
+    {
+      "id": "R18",
+      "titulo": "Energia elétrica: mercado livre × cativo",
+      "categoria": "B",
+      "mecanismo": "classificação fiscal",
+      "problema": "Razão de consumo do cativo aplicada ao mercado livre (453 T16, valor do caso; repetido na validação dirigida).",
+      "fundamentacao": "LC 87/1996, art. 33, II; RICMS da UF.",
+      "vigencia": "por competência",
+      "requisitos": "aquisição de energia de comercializadora (CFOP 1252/2252, NF-e modelo 55)",
+      "excecoes": "-",
+      "fontes": [
+        "C100/C190",
+        "C500/C590",
+        "XML"
+      ],
+      "metodologia": "Python separa o fornecimento por comercializadora e distribuidora; o crédito usa o documento de cada contrato",
+      "exemplos": [
+        "caso de referência"
+      ],
+      "testes": "-",
+      "limitacoes": "-",
+      "maturidade": "M1",
+      "implementacao": "rotina nova (candidata, próxima rodada) ou BAT"
+    },
+    {
+      "id": "R19",
+      "titulo": "Subvenção exige reserva de incentivos e vínculo com investimento",
+      "categoria": "B",
+      "mecanismo": "regra de elegibilidade",
+      "problema": "Isenção tratada como subvenção de valor do caso sem reserva (453, validação dirigida).",
+      "fundamentacao": "Lei 12.973/2014, art. 30 (até 2023); Lei 14.789/2023 (a partir de 2024); STJ, Tema 1.182.",
+      "vigencia": "regime por ano",
+      "requisitos": "benefício de ICMS, reserva de incentivos com saldo",
+      "excecoes": "-",
+      "fontes": [
+        "ECD (contas de reserva)",
+        "ECF"
+      ],
+      "metodologia": "Python confere o saldo da reserva de incentivos por ano; sem reserva, o achado não pode ser estimado",
+      "exemplos": [
+        "caso de referência"
+      ],
+      "testes": "-",
+      "limitacoes": "identificação da conta de reserva no plano de contas",
+      "maturidade": "M1",
+      "implementacao": "candidata, próxima rodada (controle por família)"
+    },
+    {
+      "id": "R20",
+      "titulo": "JCP: base pelo saldo do patrimônio líquido e limites legais",
+      "categoria": "B",
+      "mecanismo": "regra de cálculo",
+      "problema": "Coluna de débitos da L100 usada como PL (453, valor do caso).",
+      "fundamentacao": "Lei 9.249/1995, art. 9º; Lei 14.789/2023; LC 224/2025 (IRRF).",
+      "vigencia": "por ano",
+      "requisitos": "PL por conta no fim do período",
+      "excecoes": "-",
+      "fontes": [
+        "ECF L100",
+        "ECD J100/I155"
+      ],
+      "metodologia": "Python calcula a base pelas contas permitidas e o limite; o agente só apresenta",
+      "exemplos": [
+        "caso de referência"
+      ],
+      "testes": "-",
+      "limitacoes": "composição do PL",
+      "maturidade": "M1",
+      "implementacao": "rotina nova (BAT)"
+    },
+    {
+      "id": "R21",
+      "titulo": "Estimativa mensal de IRPJ/CSLL não se compensa",
+      "categoria": "A",
+      "mecanismo": "regra de elegibilidade",
+      "problema": "Pendência mandava compensar estimativas de 07/2026 com saldo negativo (449).",
+      "fundamentacao": "Lei 9.430/1996, art. 74, §3º, IX.",
+      "vigencia": "desde 2018 (Lei 13.670/2018)",
+      "requisitos": "via de compensação com débito de estimativa",
+      "excecoes": "-",
+      "fontes": [
+        "achado (monetização)"
+      ],
+      "metodologia": "débito de estimativa nos débitos propostos para DCOMP reprova",
+      "exemplos": [
+        "caso de referência"
+      ],
+      "testes": "-",
+      "limitacoes": "a via ainda é texto livre; precisa do campo estruturado de débitos",
+      "maturidade": "M1",
+      "implementacao": "candidata, próxima rodada (campo monetizacao.debitos)"
+    },
+    {
+      "id": "R22",
+      "titulo": "Crédito de PIS/COFINS na importação: base sem o ICMS excedente",
+      "categoria": "B",
+      "mecanismo": "conciliação tributária",
+      "problema": "Risco omitido de valor do caso (453).",
+      "fundamentacao": "Lei 10.865/2004, arts. 7º e 15.",
+      "vigencia": "todas",
+      "requisitos": "importação com crédito (cód. 108)",
+      "excecoes": "-",
+      "fontes": [
+        "C170 CFOP 3101/3102",
+        "M105"
+      ],
+      "metodologia": "excesso de VL_BC sobre (item − ICMS), limitado ao ICMS",
+      "exemplos": [
+        "caso de referência"
+      ],
+      "testes": "-",
+      "limitacoes": "teto, sem DI",
+      "maturidade": "M1",
+      "implementacao": "rotina nova (candidata ou BAT)"
+    },
+    {
+      "id": "R23",
+      "titulo": "Venda com CFOP de simples faturamento tratada como devolução",
+      "categoria": "A",
+      "mecanismo": "classificação fiscal",
+      "problema": "Vendas CFOP 5922 excluídas como devolução (449, valor do caso).",
+      "fundamentacao": "Ajuste SINIEF; Leis 10.637/2002 e 10.833/2003, art. 1º.",
+      "vigencia": "-",
+      "requisitos": "-",
+      "excecoes": "-",
+      "fontes": [
+        "C170"
+      ],
+      "metodologia": "CFOP × natureza da receita",
+      "exemplos": [
+        "caso de referência"
+      ],
+      "testes": "-",
+      "limitacoes": "a confirmar no BAT (Master de CFOP)",
+      "maturidade": "M1",
+      "implementacao": "BAT (Tabela CFOP, segregado)"
+    },
+    {
+      "id": "R24",
+      "titulo": "Direito que depende de fato não provado: classe condicionada",
+      "categoria": "C",
+      "mecanismo": "classificação",
+      "problema": "Achados sustentados com condição não provada no próprio texto (449: 3 de 12; 453: 11 de 30).",
+      "fundamentacao": "critério de prova da skill",
+      "vigencia": "-",
+      "requisitos": "-",
+      "excecoes": "-",
+      "fontes": [
+        "auditoria"
+      ],
+      "metodologia": "o auditor registra a condição; condição registrada impede a classe estimada",
+      "exemplos": [
+        "caso de referência",
+        "caso de referência"
+      ],
+      "testes": "-",
+      "limitacoes": "julgamento",
+      "maturidade": "M1",
+      "implementacao": "auditoria (contrato estruturado, P0-13)"
+    },
+    {
+      "id": "R25",
+      "titulo": "Oportunidade estimada com validação documental (não confundir não comprovado com inexistente)",
+      "categoria": "A",
+      "mecanismo": "validação documental",
+      "problema": "Oportunidades com base de cálculo encerradas como pendência documental ou a apurar, e pedidos de documento genéricos (caso de referência: ICMS do diesel valor do caso em 374 notas; 449, 453, 451: nenhuma estimada dizia o que faremos com o documento).",
+      "fundamentacao": "regra obrigatória do Diego (29/11/2026); critério de prova da skill",
+      "vigencia": "todas",
+      "requisitos": "oportunidade estimada ou a apurar, ou indício com valor de referência",
+      "excecoes": "sem base de cálculo, com motivo registrado",
+      "fontes": [
+        "achado (apresentacao.documentos, classe)",
+        "base do achado",
+        "papéis das rotinas (indícios)"
+      ],
+      "metodologia": "estimada exige documento específico e apos_receber; a apurar com base em valores reprova; indício com valor ≥ R$ 3 mil exige achado estimado",
+      "exemplos": [
+        "caso de referência",
+        "caso de referência (11)",
+        "caso de referência (46)",
+        "caso de referência (19)"
+      ],
+      "testes": "test_v2316_controles_deterministicos.py (TestEstimadas)",
+      "limitacoes": "a especificidade do documento é conferida pela forma; o auditor confere o conteúdo",
+      "maturidade": "M2",
+      "implementacao": "controles_deterministicos.controle_estimadas; validar_especificacao.controles_indicios (INDICIO_PENDENCIA_COM_VALOR); comunicacao.pendencias_prazos"
+    },
+    {
+      "id": "R26",
+      "titulo": "Sem valor não é oportunidade: fim da classificação comercial \"a apurar, sem valor\" (primeira diretiva de 29/11/2026)",
+      "categoria": "A",
+      "mecanismo": "controle de aceite, apresentação segregada e checagem de auditoria",
+      "problema": "Oportunidades encerradas 'a apurar, sem valor' com base suficiente para estimar; teses não pacificadas e estimadas misturadas ao total confirmado (caso de referência: valor do caso no Sumário e no e-mail contra valor do caso no PF; caso de referência: O11_PB valor do caso somado ao confirmado).",
+      "fundamentacao": "regras obrigatórias do Diego (29/11/2026): eliminar a classificação comercial 'a apurar, sem valor' e quantificação das oportunidades",
+      "vigencia": "todas",
+      "requisitos": "oportunidade pendente sem valor ou com classe a_apurar",
+      "excecoes": "impossibilidade de estimar demonstrada (sem_base_de_calculo e fontes_examinadas): vira pendência documental excepcional, fora da carteira",
+      "fontes": [
+        "achado (apresentacao)",
+        "base do achado",
+        "carteira (natureza)"
+      ],
+      "metodologia": "OPORTUNIDADE_SEM_VALOR no aceite; PF, Sumário e e-mail segregam a pendência excepcional; total confirmado só com aprovado e pacificado; tese não pacificada com subtotal próprio; auditor checa 'quantificacao'",
+      "exemplos": [
+        "caso de referência",
+        "caso de referência",
+        "caso de referência"
+      ],
+      "testes": "test_v2316_controles_deterministicos.py (TestQuantificacao, TestEstimadas)",
+      "limitacoes": "a suficiência da base para estimar é julgamento do auditor quando a base não tem coluna de valor",
+      "maturidade": "M2",
+      "implementacao": "controles_deterministicos.controle_estimadas; carteira_automatica; layout_auto; montagem_spec; montar.ps1; estimadas_email; conclusao_email; auditoria.CHECAGENS"
+    },
+    {
+      "id": "R27",
+      "titulo": "Quantificação obrigatória: impossibilidade de estimar demonstrada e critério de auditoria (segunda diretiva de 29/11/2026)",
+      "categoria": "A",
+      "mecanismo": "controle de aceite e checagem de auditoria",
+      "problema": "Oportunidades encerradas sem valor com base para estimar; a exceção usada para encerrar investigação incompleta.",
+      "fundamentacao": "regra obrigatória do Diego (29/11/2026): quantificação das oportunidades",
+      "vigencia": "todas",
+      "requisitos": "oportunidade sem valor",
+      "excecoes": "impossibilidade demonstrada: apresentacao.sem_base_de_calculo (60+ caracteres) e apresentacao.fontes_examinadas",
+      "fontes": [
+        "achado (apresentacao)",
+        "base do achado"
+      ],
+      "metodologia": "OPORTUNIDADE_SEM_VALOR no aceite; o auditor checa \"quantificacao\" e trata a pendência sem valor com base como omissão",
+      "exemplos": [
+        "caso de referência",
+        "caso de referência",
+        "caso de referência (3 estimadas sem documento)"
+      ],
+      "testes": "test_v2316_controles_deterministicos.py (TestQuantificacao)",
+      "limitacoes": "a suficiência da base é julgamento do auditor quando a base não tem coluna de valor",
+      "maturidade": "M2",
+      "implementacao": "controles_deterministicos.controle_estimadas; auditoria.CHECAGENS (quantificacao); references/despacho.md"
+    },
+    {
+      "id": "R32",
+      "titulo": "Isenção de ICMS na saída interna fora das condições da norma da UF (produto fora do rol, destinatário não qualificado, falta da dedução do imposto dispensado)",
+      "categoria": "A (produto fora do rol com tratamento inconsistente) / B (destinatário PJ, pelo nome) / D (PF sem inscrição estadual) / C (dedução obrigatória)",
+      "mecanismo": "rotina determinística scripts/rotinas/beneficio_icms_saida.py + tabela references/beneficios_icms_saida.json",
+      "problema": "caso de referência: milho isento vendido a varejo, representação, autopeças etc. (valor do caso-215 mil), a PF sem IE (valor do caso-1,75 mi, condicionado), sal comum e quirera isentos (valor do caso e valor do caso), saídas isentas sem a dedução do imposto dispensado (valor do caso, condicionado); nenhuma frente achou",
+      "fundamentacao": "RICMS/RO (Dec. 22.721/2018), Anexo I, Parte 3, item 18 e Notas 6 e 11; Parte 5, Tabela 5, itens 06 e 12; Conv. ICMS 100/97, cláusulas segunda, II, terceira e quinta, II; Parecer SEFIN-RO 442/2020 (sal comum não isento); RICMS/RO art. 47 (estorno)",
+      "vigencia": "item 18 prorrogado até 31/12/2027 (Dec. 31.618/2026; Conv. ICMS 79/25); alíquota modal RO 17,5% até 11/01/2024 e 19,5% depois (Lei 688/1996, art. 27, I, c, red. Lei 5.634/2023)",
+      "requisitos": "saída interna (CFOP 5xxx, UF do destinatário igual à da empresa) com CST 40/41; UF com linha conferida na tabela",
+      "excecoes": "PF com inscrição estadual (produtor); PJ cujo nome indica cooperativa, indústria de ração, granja, criação, frigorífico, órgão oficial; produto com descrição do rol (ex.: 'sal mineralizado')",
+      "fontes": [
+        "EFD-Contribuições C170, C100, 0150, 0200",
+        "EFD ICMS/IPI C190 (alíquota interna aplicada)",
+        "XML de saída (consulta 038: vICMSDeson)",
+        "texto oficial do Anexo I do RICMS/RO (sefin.ro.gov.br)"
+      ],
+      "metodologia": "Σ (valor do item − desconto) × alíquota interna que a própria empresa aplica no mês (modal das saídas internas tributadas); sem ela, a modal conferida da UF; indícios separados por condição (não somar a dedução obrigatória com os demais)",
+      "exemplos": [
+        "caso de referência: sal valor do caso (auditoria valor do caso); quirera valor do caso (= auditoria); PJ valor do caso (ref. valor do caso, aud. valor do caso); PF sem IE valor do caso (aud. valor do caso); dedução valor do caso (ref. valor do caso)"
+      ],
+      "testes": "evals/test_v2316_regras_saida.py (TestBeneficioIcms: positivo, admitidos e UF inaplicável)",
+      "limitacoes": "só RO conferida; demais UF inaplicáveis até a tabela ter a norma conferida; qualificação do PJ pelo nome é indício (classe B), confirma-se pelo CNAE; o estorno do crédito das entradas é outra frente",
+      "maturidade": "M2",
+      "implementacao": "scripts/rotinas/beneficio_icms_saida.py; references/beneficios_icms_saida.json; references/aliquotas_modais_uf.json (RO)",
+      "cobertura": "RO (único estado com a norma conferida); demais UF inaplicáveis até a tabela",
+      "cobertura_estruturada": {
+        "uf": [
+          "RO"
+        ],
+        "atividade": [
+          "comércio e indústria de produto agropecuário"
+        ],
+        "regime": [
+          "todas"
+        ],
+        "operacao": [
+          "saída interna isenta (CST 40/41)"
+        ],
+        "competencia": "vigência da tabela (references/beneficios_icms_saida.json)",
+        "natureza": [
+          "calculo_deterministico",
+          "indicio",
+          "heuristica",
+          "pendencia_documental",
+          "interpretacao_controvertida"
+        ],
+        "nao_parametrizado": "demais UF: estado \"inaplicavel\" com o motivo \"UF sem benefício conferido\" (não é resultado negativo)"
+      }
+    },
+    {
+      "id": "R33",
+      "titulo": "Suspensão de PIS/COFINS (CST 09) fora das condições legais",
+      "categoria": "A (PF sem suspensão possível) / B (sem base legal identificada, industrialização por encomenda, item sem NCM) / D (condição do adquirente: lucro real e insumo; produtor de suínos e aves)",
+      "mecanismo": "rotina determinística scripts/rotinas/suspensao_pis_cofins.py + tabela references/suspensoes_pis_cofins.json",
+      "problema": "caso de referência: CST 09 a PF e a PJ sem a condição (valor do caso + valor do caso + valor do caso do 5922), farelo de soja e DDG tratados como tributados (erro grave de valor do caso); caso de referência: CST 09 na industrialização por encomenda (valor do caso)",
+      "fundamentacao": "Lei 10.925/2004, art. 9º, I a III, e § 1º; Lei 12.350/2010, art. 54 (cereais e tortas a produtor de carnes ou ração de suínos e aves e a PF produtora; venda a outra PF é varejo); Lei 12.865/2013, art. 29 (soja, farinha e farelo; farelo de milho e DDG desde 01/08/2024 pela Lei 14.943/2024); IN RFB 2.121/2022, arts. 558 a 573 (a IN SRF 660/2006 está revogada)",
+      "vigencia": "arts. 8º a 9º-A da Lei 10.925 revogados a partir de 01/01/2027 (LC 214/2025, art. 542, XXV)",
+      "requisitos": "saída com CST 09 que não seja remessa (x116, x117, x9xx, exceto x922) nem devolução",
+      "excecoes": "suspensão objetiva (Lei 12.865, art. 29) no NCM e na vigência; regimes especiais com habilitação (REPETRO, drawback, exportadora preponderante, ZFM) entram como base a indicar pela empresa",
+      "fontes": [
+        "EFD-Contribuições C170, C100, 0150, 0200, 0110",
+        "texto oficial das Leis 10.925, 12.350, 12.865, 14.943 e da IN RFB 2.121 (planalto.gov.br, normas.receita.fazenda.gov.br)"
+      ],
+      "metodologia": "Σ (valor do item − desconto) × 9,25% (não cumulativo) ou 3,65% (cumulativo) pelo 0110 do mês; classificação pela combinação NCM × vigência × tipo de adquirente; valor de classe D é teto",
+      "exemplos": [
+        "caso de referência: PF a comprovar valor do caso; PJ a comprovar valor do caso; PF sem amparo valor do caso",
+        "caso de referência: encomenda sem base valor do caso",
+        "C & R 454 (não usada): leite in natura a PJ valor do caso (D)"
+      ],
+      "testes": "evals/test_v2316_regras_saida.py (TestSuspensao: classes, suspensão objetiva, remessa fora, regime cumulativo)",
+      "limitacoes": "a atividade e o regime do adquirente não estão no SPED (classe D); a lista do art. 9º, III, usa os capítulos do art. 8º, caput (a lista exata está no art. 560 da IN 2.121); NCM declarado errado (ex.: DDG em 2306) segue o NCM declarado",
+      "maturidade": "M2",
+      "implementacao": "scripts/rotinas/suspensao_pis_cofins.py; references/suspensoes_pis_cofins.json",
+      "cobertura": "nacional (lei federal)",
+      "cobertura_estruturada": {
+        "uf": [
+          "todas"
+        ],
+        "atividade": [
+          "cerealista, agroindústria, cooperativa, laticínio"
+        ],
+        "regime": [
+          "não cumulativo",
+          "cumulativo"
+        ],
+        "operacao": [
+          "venda com suspensão de PIS/COFINS (CST 09)"
+        ],
+        "competencia": "desde 2004 (Lei 10.925); Lei 12.350 desde 2010",
+        "natureza": [
+          "regra_comprovada",
+          "indicio",
+          "pendencia_documental"
+        ],
+        "nao_parametrizado": "nenhum"
+      }
+    },
+    {
+      "id": "R34",
+      "titulo": "Crédito de ICMS por ajuste vinculado a entradas (guia de ICMS antecipado) sem estorno proporcional às saídas isentas",
+      "categoria": "B",
+      "mecanismo": "rotina determinística scripts/rotinas/credito_ajuste_saidas_isentas.py + tabela references/ajustes_icms_uf.json",
+      "problema": "caso de referência: RO020003 (valor do caso) fora do estorno; a auditoria o tratou como DIFAL antecipado e manteve a exclusão, o que o manual da SEFIN-RO não sustenta",
+      "fundamentacao": "Manual da EFD da SEFIN-RO (anexo da IN 33/2018), item 8: RO020003 = guias de ICMS antecipado pagas aproveitadas como crédito; RICMS/RO, art. 47, I; Nota 6 do item 18 do Anexo I revogada a partir de 01/01/2022",
+      "vigencia": "desde 01/01/2022 para os fabricantes que mantinham o crédito pela Nota 6",
+      "requisitos": "E111 com código de crédito vinculado a entradas conferido para a UF; saídas isentas ou não tributadas (CST 30, 40, 41) no C190",
+      "excecoes": "estorno lançado pelos códigos de estorno da UF (RO010017, RO010018, RO010019); mercadoria da guia com saída tributada (conferência pelo E112)",
+      "fontes": [
+        "EFD ICMS/IPI E111, E112, C190, E110"
+      ],
+      "metodologia": "por mês: crédito do ajuste × (saídas isentas e não tributadas ÷ saídas totais, sem devoluções e remessas) − estorno pelos códigos; estorno geral do E110 informado na memória",
+      "exemplos": [
+        "caso de referência: valor do caso (referência valor do caso)"
+      ],
+      "testes": "evals/test_v2316_regras_saida.py (TestCreditoAjuste: positivo e estornado)",
+      "limitacoes": "só RO conferida; o rateio pelas saídas é método de estimativa quando a guia não se vincula à mercadoria; não somar com o estorno do crédito das notas",
+      "maturidade": "M2",
+      "implementacao": "scripts/rotinas/credito_ajuste_saidas_isentas.py; references/ajustes_icms_uf.json",
+      "cobertura": "RO (único estado com a norma conferida); demais UF inaplicáveis até a tabela",
+      "cobertura_estruturada": {
+        "uf": [
+          "RO"
+        ],
+        "atividade": [
+          "todas"
+        ],
+        "regime": [
+          "todas"
+        ],
+        "operacao": [
+          "ajuste E111/C197 de crédito em saída isenta"
+        ],
+        "competencia": "vigência dos códigos de ajuste (references/ajustes_icms_uf.json)",
+        "natureza": [
+          "indicio"
+        ],
+        "nao_parametrizado": "demais UF: inaplicável até a tabela de códigos da UF ser conferida"
+      }
+    },
+    {
+      "id": "R35",
+      "titulo": "Crédito presumido agroindustrial (Lei 10.925, art. 8º) sobre produto excluído (ração 23.09, carnes, soja e farelos)",
+      "categoria": "A",
+      "mecanismo": "controle de aceite controles_deterministicos.controle_presumido_excluido (PRESUMIDO_PRODUTO_EXCLUIDO)",
+      "problema": "caso de referência: O12_PRESUMIDO calculado sobre a ração 2309 (frente valor do caso; referência confirmou; a auditoria reduziu a valor do caso). As três leituras estavam erradas: o produto está excluído do art. 8º e o crédito não existe",
+      "fundamentacao": "Lei 12.350/2010, art. 57 (23.09.90, 02.03, 0206.30.00, 0206.4, 02.07, 0210.1); Lei 12.865/2013, art. 30 (12.01, 1208.10.00, 2304.00, 2309.10.00); Lei 14.943/2024, art. 2º (2302.10.00 e 2303.30.00 desde 01/08/2024); IN RFB 2.121/2022, art. 560, XI; base do crédito: IN RFB 2.121, arts. 574 e 575 (valor de aquisição dos insumos, nunca a receita); cerealista vedado (Lei 10.925, art. 8º, § 4º)",
+      "vigencia": "art. 8º revogado a partir de 01/01/2027 (LC 214/2025); de 04/2026 limitado a 90% (LC 224/2025) e, pela LC 239/2026, a 80% a partir da sua vigência",
+      "requisitos": "achado de oportunidade que cita crédito presumido e a Lei 10.925/agroindústria/art. 8º",
+      "excecoes": "outro regime com fundamento (ex.: Lei 12.350/2010, art. 55, carnes de aves e suínos para exportação) em apresentacao.excecao_presumido",
+      "fontes": [
+        "base do achado (coluna NCM)",
+        "texto do achado"
+      ],
+      "metodologia": "NCM da base contra a lista de exclusões; sem NCM, menção a ração/2309",
+      "exemplos": [
+        "caso de referência: O12_PRESUMIDO reprovado"
+      ],
+      "testes": "evals/test_v2316_regras_saida.py (TestPresumidoExcluido: ração reprova, fubá passa, exceção fundamentada passa)",
+      "limitacoes": "não calcula o crédito presumido devido (a base é o custo de aquisição do insumo consumido, que depende do bloco K ou da ficha técnica: classe D)",
+      "maturidade": "M3",
+      "implementacao": "scripts/controles_deterministicos.py; references/suspensoes_pis_cofins.json (credito_presumido_excluidos)",
+      "cobertura": "nacional (lei federal)",
+      "cobertura_estruturada": {
+        "uf": [
+          "todas"
+        ],
+        "atividade": [
+          "agroindústria"
+        ],
+        "regime": [
+          "não cumulativo"
+        ],
+        "operacao": [
+          "crédito presumido (Lei 10.925, art. 8º)"
+        ],
+        "competencia": "desde 2004",
+        "natureza": [
+          "calculo_deterministico"
+        ],
+        "nao_parametrizado": "nenhum"
+      }
+    },
+    {
+      "id": "R36",
+      "titulo": "Tese não pacificada tem realização condicionada",
+      "categoria": "A",
+      "mecanismo": "regra da carteira (carteira.py: realizacao)",
+      "problema": "caso de referência: O11_PB (Tema 1.067, valor do caso) com realização 'direta' e somado ao confirmado",
+      "fundamentacao": "STF Tema 1.067 (RE 1.233.096) sem julgamento de mérito; tese só realizável por ação judicial",
+      "vigencia": "todas",
+      "requisitos": "natureza nao_pacificado",
+      "excecoes": "nenhuma",
+      "fontes": [
+        "carteira econômica do pacote"
+      ],
+      "metodologia": "natureza nao_pacificado ou via só judicial => realizacao condicionada; total confirmado já exclui a tese (P0-16)",
+      "exemplos": [
+        "caso de referência: O11_PB"
+      ],
+      "testes": "suíte (carteira)",
+      "limitacoes": "nenhuma",
+      "maturidade": "M3",
+      "implementacao": "scripts/carteira.py",
+      "cobertura": "nacional (lei federal)",
+      "cobertura_estruturada": {
+        "uf": [
+          "todas"
+        ],
+        "atividade": [
+          "todas"
+        ],
+        "regime": [
+          "todas"
+        ],
+        "operacao": [
+          "realização de tese não pacificada"
+        ],
+        "competencia": "todas",
+        "natureza": [
+          "interpretacao_controvertida"
+        ],
+        "nao_parametrizado": "nenhum"
+      }
+    },
+    {
+      "id": "R37",
+      "titulo": "CIAP interrompido sem baixa do bem",
+      "categoria": "A (bem sem saída de ativo no período) / B (há saída CFOP x551) / C (prazo contado por parcela, documento com mais de 5 anos)",
+      "mecanismo": "rotina scripts/rotinas/ciap_interrompido.py",
+      "problema": "caso de referência: CIAP parado em 12/2022 sem baixa (conferência: valor do caso de bens de 2021, prazo controvertido; retomada de 2022 valor do caso)",
+      "fundamentacao": "LC 87/1996, art. 20, § 5º (1/48 × índice das saídas tributadas; fim na alienação ou na 48ª parcela) e art. 23, parágrafo único (5 anos da emissão do documento); art. 20, § 1º (bem alheio à atividade)",
+      "vigencia": "nacional, desde a LC 102/2000",
+      "requisitos": "G125 no acervo; mês com EFD transmitida dentro do quadriênio sem parcela do bem",
+      "excecoes": "baixa (BA, AT, PE, OT); automóvel de passageiros (NCM 8703 ou descrição no 0300) fora do valor; documento com mais de 5 anos em classe C",
+      "fontes": [
+        "EFD ICMS/IPI G125, G130, G140, G110, 0300, 0200, C190, 0000"
+      ],
+      "metodologia": "parcela = ICMS do bem (OP+ST+FRT+DIF) ÷ 48 × índice do mês (G110; sem ele, C190: tributadas e exportação ÷ total, sem devoluções e remessas)",
+      "exemplos": [
+        "caso de referência: A valor do caso (bens de 2022; retomada da frente valor do caso); C valor do caso (bens de 2021; conferência valor do caso); Compass e XC60 fora"
+      ],
+      "testes": "evals/test_v2316_regras_grupo2.py (TestCiap: interrupção, baixa, prazo pela emissão, inaplicável)",
+      "limitacoes": "uso alheio pela descrição é heurística; o prazo pela emissão é leitura literal (a contagem por parcela fica em C) | 29/11: bem de uso alheio provável (descrição/NCM 8703) deixou de ser excluído: vai em indício próprio (heurística); cadastro em duplicidade (mesma descrição, emissão e ICMS) sinalizado na memória (451: bens 4.1 e 5.1).",
+      "maturidade": "M2",
+      "implementacao": "scripts/rotinas/ciap_interrompido.py",
+      "cobertura": "nacional (lei complementar); qualquer UF com EFD ICMS/IPI e G125",
+      "cobertura_estruturada": {
+        "uf": [
+          "todas"
+        ],
+        "atividade": [
+          "todas"
+        ],
+        "regime": [
+          "todas"
+        ],
+        "operacao": [
+          "CIAP (G125) interrompido sem baixa"
+        ],
+        "competencia": "5 anos da emissão do documento",
+        "natureza": [
+          "calculo_deterministico",
+          "indicio",
+          "interpretacao_controvertida",
+          "heuristica"
+        ],
+        "nao_parametrizado": "empresa sem G125: inaplicável"
+      }
+    },
+    {
+      "id": "R38",
+      "titulo": "DIFAL de ativo e de uso e consumo não debitado",
+      "categoria": "B (itens comuns, base simples; base dupla como teto) / C (máquinas, equipamentos e veículos: Conv. ICMS 52/91 ou alíquota específica)",
+      "mecanismo": "rotina scripts/rotinas/difal_uso_ativo.py",
+      "problema": "caso de referência: DIFAL do Volvo XC60 não debitado e DIFAL de máquinas calculado sem a redução do Conv. 52/91 (erro grave: valor do caso apresentado, valor do caso-29,5 mil reconstruído); caso de referência: DIFAL de uso e consumo omitido",
+      "fundamentacao": "CF, art. 155, § 2º, VII e VIII; LC 87/1996, art. 6º, § 1º, art. 12, XIII, art. 13, IX e § 1º (LC 190/2022); Res. Senado 22/1989 e 13/2012; Conv. ICMS 52/91",
+      "vigencia": "nacional; alíquota interna e método de base pela lei estadual do período",
+      "requisitos": "entrada CFOP 2551, 2556, 2406, 2407 de outra UF; alíquota interna conferida da UF",
+      "excecoes": "ICMS com ST ou monofásico (CST x10, x30, x60, x61, x70; combustíveis 2710 e 2711); produtor rural com benefício; débito lançado no mês (C197 ou E111 com código conferido ou descrição de diferencial)",
+      "fontes": [
+        "EFD ICMS/IPI C170, C100, 0150, 0200, C197, E111",
+        "references/aliquotas_modais_uf.json"
+      ],
+      "metodologia": "valor pelo método de base da lei da UF por competência (references/difal_metodo_uf.json: base simples, base dupla ou por dentro sem excluir o ICMS de origem); débito lançado = C197 + E111 + guia E116 código 003; o excedente do mês abate primeiro o teto das máquinas (classe C)",
+      "exemplos": [
+        "caso de referência: B valor do caso e C valor do caso (Volvo e máquinas)",
+        "caso de referência: C valor do caso; uso e consumo debitado",
+        "não usadas: 414 B valor do caso 454 B valor do caso (sem conferência independente)"
+      ],
+      "testes": "evals/test_v2316_regras_grupo2.py (TestDifal: positivo, débito lançado, UF inaplicável)",
+      "limitacoes": "método de base (simples ou dupla) por UF ainda não parametrizado: valor pela simples e teto pela dupla; guias pagas fora da EFD (E116/DAE) não são lidas; veículo sem NCM pela descrição",
+      "maturidade": "M1",
+      "implementacao": "scripts/rotinas/difal_uso_ativo.py",
+      "cobertura": "UF com alíquota interna conferida: RO, MG, RJ, RS (references/aliquotas_modais_uf.json); demais UF inaplicáveis",
+      "cobertura_estruturada": {
+        "uf": [
+          "RO",
+          "MG",
+          "RJ",
+          "RS",
+          "SP",
+          "PR",
+          "SC",
+          "GO",
+          "MT",
+          "BA",
+          "ES",
+          "PA",
+          "TO"
+        ],
+        "atividade": [
+          "todas"
+        ],
+        "regime": [
+          "regime normal de ICMS"
+        ],
+        "operacao": [
+          "entrada interestadual para uso, consumo ou ativo (CFOP 2551/2556/2406/2407)"
+        ],
+        "competencia": "desde 2016 (EC 87/2015 e LC 190/2022)",
+        "natureza": [
+          "indicio",
+          "interpretacao_controvertida"
+        ],
+        "nao_parametrizado": "alíquota interna: só UF de references/aliquotas_modais_uf.json; método: PA e períodos antigos de MG, RS, BA e TO \"nao_confirmado\" (base simples com a dupla como teto)"
+      }
+    },
+    {
+      "id": "R39",
+      "titulo": "Crédito de PIS/COFINS vedado ao cerealista sobre entradas vinculadas às vendas com suspensão",
+      "categoria": "A (mercadoria do mesmo NCM vendida com suspensão) / B (embalagem descrita com o produto)",
+      "mecanismo": "rotina scripts/rotinas/cerealista_credito_vedado.py",
+      "problema": "caso de referência: crédito CST 50 sobre sacaria de milho e quirera (valor do caso), fora dos riscos da frente",
+      "fundamentacao": "Lei 10.925/2004, art. 8º, § 4º, II; IN RFB 2.121/2022, arts. 564 e 576",
+      "vigencia": "até 31/12/2026 (LC 214/2025, art. 542, XXV)",
+      "requisitos": "venda com CST 09 de 10.01 a 10.08 (exceto 1006.20 e 1006.30) ou 1801.00.00; entrada com crédito CST 50 a 56",
+      "excecoes": "mercadoria ou embalagem usada em venda tributada; créditos comuns ficam com o rateio (rotina rateio_0111)",
+      "fontes": [
+        "EFD-Contribuições C170, C100, 0200"
+      ],
+      "metodologia": "crédito da linha (VL_PIS + VL_COFINS); vínculo por NCM (4 dígitos) ou descrição da embalagem",
+      "exemplos": [
+        "caso de referência: valor do caso (igual à conferência)",
+        "454 e 119 (não usadas): inaplicável"
+      ],
+      "testes": "evals/test_v2316_regras_grupo2.py (TestCerealista: revenda, sacaria, diesel fora, inaplicável)",
+      "limitacoes": "vínculo da embalagem pela descrição",
+      "maturidade": "M3",
+      "implementacao": "scripts/rotinas/cerealista_credito_vedado.py",
+      "cobertura": "nacional (lei federal)",
+      "cobertura_estruturada": {
+        "uf": [
+          "todas"
+        ],
+        "atividade": [
+          "cerealista"
+        ],
+        "regime": [
+          "não cumulativo"
+        ],
+        "operacao": [
+          "crédito sobre aquisição de cereal vendido com suspensão"
+        ],
+        "competencia": "até 31/12/2026",
+        "natureza": [
+          "calculo_deterministico",
+          "indicio"
+        ],
+        "nao_parametrizado": "nenhum"
+      }
+    },
+    {
+      "id": "R40",
+      "titulo": "Receitas financeiras sem PIS/COFINS no regime não cumulativo",
+      "categoria": "B (classificação da conta pelo nome)",
+      "mecanismo": "rotina scripts/rotinas/receitas_financeiras.py",
+      "problema": "caso de referência: juros, descontos obtidos e rendimentos de 11/2021 a 12/2025 sem PIS/COFINS (conferência valor do caso)",
+      "fundamentacao": "Decreto 8.426/2015, art. 1º (0,65% e 4% desde 01/07/2015; § 2º JCP às alíquotas cheias; § 3º alíquota zero na variação cambial de exportação e no hedge); Lei 9.718/1998, art. 3º (cumulativo puro: fora)",
+      "vigencia": "desde 01/07/2015",
+      "requisitos": "mês no regime não cumulativo (0110 COD_INC_TRIB 1 ou 3); ECD com I050/I150/I155",
+      "excecoes": "variação cambial fora do cálculo; JCP em indício próprio; receita oferecida a 0,65% no M210",
+      "fontes": [
+        "ECD I050, I150, I155",
+        "EFD-Contribuições 0110, M210"
+      ],
+      "metodologia": "por ano: crédito bruto do I155 das contas de receita financeira nos meses não cumulativos − base do M210 a 0,65%; × 4,65% | 29/11: descontos recebidos/obtidos (condicionais) entram; conta de nome genérico (outros rendimentos) vai em indício heurístico fora do valor. 451: R$ 7.692,82, igual à conferência, pelo motivo certo.",
+      "exemplos": [
+        "caso de referência: valor do caso (conferência valor do caso)",
+        "caso de referência: oferecida (sem ocorrência)",
+        "não usadas: 119 valor do caso 421 valor do caso 414 valor do caso"
+      ],
+      "testes": "evals/test_v2316_regras_grupo2.py (TestReceitasFinanceiras: juros, cambial fora, oferecida, cumulativo)",
+      "limitacoes": "contas pelo nome; receita oferecida em F100 com outra alíquota não é lida; estornos de crédito na conta não são abatidos (crédito bruto)",
+      "maturidade": "M2",
+      "implementacao": "scripts/rotinas/receitas_financeiras.py",
+      "cobertura": "nacional (decreto federal)",
+      "cobertura_estruturada": {
+        "uf": [
+          "todas"
+        ],
+        "atividade": [
+          "todas"
+        ],
+        "regime": [
+          "não cumulativo",
+          "misto"
+        ],
+        "operacao": [
+          "receita financeira (ECD) × base 0,65%/4% (M210)"
+        ],
+        "competencia": "desde 07/2015 (Decreto 8.426)",
+        "natureza": [
+          "indicio",
+          "heuristica"
+        ],
+        "nao_parametrizado": "lucro presumido puro: inaplicável (receita financeira fora da base)"
+      }
+    },
+    {
+      "id": "R41",
+      "titulo": "Saldo negativo de IRPJ/CSLL apurado na ECF e não pedido em PER/DCOMP",
+      "categoria": "A (com a lista de PER/DCOMP do e-CAC) / B (sem a lista)",
+      "mecanismo": "rotina scripts/rotinas/saldo_negativo_nao_pedido.py",
+      "problema": "caso de referência: saldo negativo de IRPJ do AC 2021 (valor do caso) sem pedido, prazo até 31/12/2026; omitido pela investigação",
+      "fundamentacao": "Lei 9.430/1996, art. 6º, § 1º, II, e art. 74; CTN, art. 168, I",
+      "vigencia": "nacional",
+      "requisitos": "ECF N630/N670 (lucro real) com imposto a pagar negativo na última ECF do ano",
+      "excecoes": "pedido no e-CAC para o mesmo tributo e ano; ano fora do prazo de 5 anos",
+      "fontes": [
+        "ECF N630, N670",
+        "1. Documentos/Dados/perdcomp_saldo_credito.json (Central)"
+      ],
+      "metodologia": "saldo = valor negativo declarado; prazo = 31/12 do ano + 5 anos; composição (estimativas, retenções) conferida pela frente",
+      "exemplos": [
+        "caso de referência: valor do caso (igual à conferência) + valor do caso de 2024",
+        "caso de referência: valor do caso (igual ao achado aprovado O16_SN_2025)"
+      ],
+      "testes": "evals/test_v2316_regras_grupo3.py (TestSaldoNegativo: sem pedido, pedido, prescrito, retificadora, sem lista)",
+      "limitacoes": "lucro real trimestral: cada trimestre negativo conta; o saldo não é recalculado",
+      "maturidade": "M3",
+      "implementacao": "scripts/rotinas/saldo_negativo_nao_pedido.py",
+      "cobertura": "nacional (lei federal); empresas com ECF do lucro real",
+      "cobertura_estruturada": {
+        "uf": [
+          "todas"
+        ],
+        "atividade": [
+          "todas"
+        ],
+        "regime": [
+          "lucro real"
+        ],
+        "operacao": [
+          "saldo negativo de IRPJ/CSLL na ECF"
+        ],
+        "competencia": "5 anos do fim do ano",
+        "natureza": [
+          "regra_comprovada",
+          "indicio"
+        ],
+        "nao_parametrizado": "lucro presumido/arbitrado: inaplicável"
+      }
+    },
+    {
+      "id": "R42",
+      "titulo": "IR e CSLL retidos na fonte e não deduzidos na ECF (ações da Central)",
+      "categoria": "B (condição da Súmula CARF 80)",
+      "mecanismo": "rotina scripts/rotinas/retencoes_nao_deduzidas.py (reaproveita retencoes_fonte_run da Central)",
+      "problema": "caso de referência: IR de aplicação financeira não deduzido (valor do caso); caso de referência: IRRF de aplicações em anos de prejuízo",
+      "fundamentacao": "Lei 9.430/1996, art. 6º, § 1º, II; Lei 8.981/1995, art. 76; Súmula CARF 80; CTN, art. 168, I",
+      "vigencia": "nacional",
+      "requisitos": "1. Documentos/Dados/retencoes_fonte.json gerado pela Central (consulta 098)",
+      "excecoes": "ano fora do prazo de 5 anos; receita que gerou o IR fora da ECF (a retificação a inclui)",
+      "fontes": [
+        "Dados/retencoes_fonte.json (informes, DIRF, ECF Y570)"
+      ],
+      "metodologia": "ações da Central por ano e tributo; prazo = 31/12 do ano + 5 anos",
+      "exemplos": [
+        "caso de referência: valor do caso (documento da sessão: valor do caso)",
+        "não usadas: 414 valor do caso; 460 valor do caso; 440 valor do caso"
+      ],
+      "testes": "evals/test_v2316_regras_grupo3.py (TestRetencoes)",
+      "limitacoes": "depende da execução da Central; sem o arquivo, sem_fonte",
+      "maturidade": "M2",
+      "implementacao": "scripts/rotinas/retencoes_nao_deduzidas.py",
+      "cobertura": "nacional",
+      "cobertura_estruturada": {
+        "uf": [
+          "todas"
+        ],
+        "atividade": [
+          "todas"
+        ],
+        "regime": [
+          "lucro real",
+          "lucro presumido"
+        ],
+        "operacao": [
+          "IR/CSLL retidos na fonte"
+        ],
+        "competencia": "5 anos do fim do ano",
+        "natureza": [
+          "indicio"
+        ],
+        "nao_parametrizado": "sem o arquivo da Central: sem_fonte"
+      }
+    },
+    {
+      "id": "R43",
+      "titulo": "Créditos de PIS/COFINS já escriturados em qualquer registro (módulo único de conciliação)",
+      "categoria": "A",
+      "mecanismo": "scripts/creditos_escriturados.py (carregar, cruzar, ajustes_icms); memoria.cruzamento_efd e rotinas usam",
+      "problema": "caso de referência: energia, frete, pedágio e depreciação creditados como item do C170 (CFOP 1556); a frente tomou a consulta como índice e a conciliação só olhava F100/F120/F130",
+      "fundamentacao": "Lei 10.637/2002 e 10.833/2003, art. 3º (o mesmo crédito não pode ser tomado duas vezes)",
+      "vigencia": "nacional",
+      "requisitos": "EFD-Contribuições extraída na _base",
+      "excecoes": "C170/C191 só entram no cruzamento com filtro de relevância (natureza, chave, participante, item)",
+      "fontes": [
+        "C100/C170/0200",
+        "C190/C191/C195",
+        "C500/C501/C505",
+        "D101/D105",
+        "A100/A170",
+        "F100",
+        "F120",
+        "F130",
+        "E111 (ICMS)"
+      ],
+      "metodologia": "uma linha por crédito (entradas, CST 50 a 66); natureza do registro, ou da descrição do item, ou do CFOP (marcada como inferida)",
+      "exemplos": [
+        "caso de referência: C170 'ENERGIA ELETRICA' valor do caso; 'FRETES' valor do caso; 'Depreciações' valor do caso; E111 do diesel valor do caso",
+        "caso de referência: C501 energia valor do caso"
+      ],
+      "testes": "evals/test_v2316_consolidacao.py (TestCreditosEscriturados)",
+      "limitacoes": "descrição genérica de item não infere natureza",
+      "maturidade": "M3",
+      "implementacao": "scripts/creditos_escriturados.py",
+      "cobertura_estruturada": {
+        "uf": [
+          "todas"
+        ],
+        "atividade": [
+          "todas"
+        ],
+        "regime": [
+          "não cumulativo"
+        ],
+        "operacao": [
+          "crédito escriturado em qualquer registro"
+        ],
+        "competencia": "todas",
+        "natureza": [
+          "calculo_deterministico"
+        ],
+        "nao_parametrizado": "C180/C181/C185 (saídas) não lidos"
+      }
+    },
+    {
+      "id": "R44",
+      "titulo": "Frete de carga contratado de autônomo ou de transportadora do Simples sem crédito presumido",
+      "categoria": "B",
+      "mecanismo": "rotina scripts/rotinas/frete_autonomo_presumido.py",
+      "problema": "documentos da caso de referência: subcontratação de transportadores sem o crédito de 75% das alíquotas",
+      "fundamentacao": "Lei 10.833/2003, art. 3º, §§ 19 e 20 (Lei 14.440/2022); IN RFB 2.121/2022, arts. 210 e 211",
+      "vigencia": "transportadora desde 2004; demais PJ desde 09/2022 (data a conferir no texto publicado)",
+      "requisitos": "ECD com conta de frete a autônomo/PF; regime não cumulativo",
+      "excecoes": "frete que integra o custo de aquisição do bem (IN 2.121, art. 210, § 3º); frete de PJ comum",
+      "fontes": [
+        "ECD I050/I150/I155",
+        "EFD-Contribuições (crédito natureza 14 e CST 60 a 66)"
+      ],
+      "metodologia": "despesa anual × 6,9375% − crédito já escriturado no ano; conta 'serviços de terceiros PF' de transportadora = heurística à parte",
+      "exemplos": [
+        "caso de referência: heurística valor do caso (conta 'Serviços de Terceiros Pessoa Física')"
+      ],
+      "testes": "medição em 10 empresas (evals/medir_regras.py)",
+      "limitacoes": "conta pelo nome; RPA/CIOT na frente",
+      "maturidade": "M1",
+      "implementacao": "scripts/rotinas/frete_autonomo_presumido.py",
+      "cobertura_estruturada": {
+        "uf": [
+          "todas"
+        ],
+        "atividade": [
+          "transportadora",
+          "qualquer PJ desde 09/2022"
+        ],
+        "regime": [
+          "não cumulativo"
+        ],
+        "operacao": [
+          "frete contratado de PF ou de transportadora do Simples"
+        ],
+        "competencia": "ver vigência",
+        "natureza": [
+          "indicio",
+          "heuristica"
+        ],
+        "nao_parametrizado": "pagamento a PF sem conta própria na ECD"
+      }
+    },
+    {
+      "id": "R45",
+      "titulo": "Depreciação creditada como item do C170 e bem nas duas modalidades (F120 e F130)",
+      "categoria": "B/D",
+      "mecanismo": "rotina scripts/rotinas/imobilizado.py (com o módulo R43)",
+      "problema": "caso de referência: valor do caso de crédito de 'Depreciações de Ativo Imobilizado' como item de nota, sem bem identificado; o saldo 'sem F120/F130' era falso",
+      "fundamentacao": "Lei 10.833/2003, art. 3º, VI, § 1º, III, e § 14",
+      "vigencia": "nacional",
+      "requisitos": "EFD-Contribuições",
+      "excecoes": "bens distintos com o mesmo código",
+      "fontes": [
+        "C170/0200",
+        "F120",
+        "F130"
+      ],
+      "metodologia": "natureza 09 inferida da descrição do item; meses com F120 = possível dobra",
+      "exemplos": [
+        "caso de referência: valor do caso (D, pede controle patrimonial)"
+      ],
+      "testes": "evals/test_v2316_consolidacao.py; medição",
+      "limitacoes": "conciliação bem a bem depende do controle patrimonial",
+      "maturidade": "M2",
+      "implementacao": "scripts/rotinas/imobilizado.py",
+      "cobertura_estruturada": {
+        "uf": [
+          "todas"
+        ],
+        "atividade": [
+          "todas"
+        ],
+        "regime": [
+          "não cumulativo"
+        ],
+        "operacao": [
+          "crédito sobre ativo"
+        ],
+        "competencia": "todas",
+        "natureza": [
+          "indicio",
+          "pendencia_documental"
+        ],
+        "nao_parametrizado": "nenhum"
+      }
+    },
+    {
+      "id": "R46",
+      "titulo": "Diesel monofásico: crédito já escriturado (item CST 61 e ajuste E111) antes de qualquer teto",
+      "categoria": "B",
+      "mecanismo": "rotina scripts/rotinas/combustivel.py (com o módulo R43, ajustes_icms)",
+      "problema": "caso de referência: escopos somados de valor do caso, valor do caso e valor do caso; a empresa já creditava o diesel por E111 (Conv. 172/2023) desde 06/2024",
+      "fundamentacao": "LC 192/2022; Conv. ICMS 199/2022; RICMS-SP Anexo III art. 11 (crédito outorgado veda o combustível); RC SP 28442/2023, 28556/2023, 29216/2024",
+      "vigencia": "monofásico desde 05/2023",
+      "requisitos": "EFD ICMS com C170 de diesel",
+      "excecoes": "SP optante do crédito outorgado: sem oportunidade; o crédito tomado vira risco",
+      "fontes": [
+        "C170/0200",
+        "E111",
+        "references/ad_rem_combustiveis.json"
+      ],
+      "metodologia": "teto por mês = litros × ad rem; valor do indício = teto dos meses SEM nenhum crédito; mês com crédito parcial = proporção já aplicada, não somada",
+      "exemplos": [
+        "caso de referência: teto bruto valor do caso; já creditado valor do caso; meses sem crédito valor do caso (documento: recorte valor do caso)"
+      ],
+      "testes": "evals/test_v2316_consolidacao.py (TestAdRem, ajustes_icms)",
+      "limitacoes": "proporção de prestações tributadas fica com a frente",
+      "maturidade": "M2",
+      "implementacao": "scripts/rotinas/combustivel.py",
+      "cobertura_estruturada": {
+        "uf": [
+          "todas (teto)",
+          "SP (crédito outorgado)",
+          "RS (proporção)"
+        ],
+        "atividade": [
+          "transportadora"
+        ],
+        "regime": [
+          "regime normal de ICMS"
+        ],
+        "operacao": [
+          "compra de diesel"
+        ],
+        "competencia": "desde 05/2023",
+        "natureza": [
+          "indicio"
+        ],
+        "nao_parametrizado": "regra de crédito do adquirente das demais UF"
+      }
+    },
+    {
+      "vigencia": "metodologia (não tributária)",
+      "requisitos": "consultas do BAT na pasta 2. Diagnóstico",
+      "maturidade": "M2",
+      "implementacao": "scripts/controles_deterministicos.py; references/assuntos_bat.json; references/despacho.md",
+      "testes": "evals/test_v2316_fonte_bat.py",
+      "exemplos": [
+        "caso de referência (2.3.15): 67 achados, 57 abas planas do SPED, 0 dinâmicas; medido: 24 EVIDENCIA_FORA_DO_BAT, 46 achados em 20 grupos (67 viram 41 itens)"
+      ],
+      "id": "R47",
+      "titulo": "Evidência sobre a consulta do BAT; SPED só valida",
+      "categoria": "A (controle)",
+      "mecanismo": "controle EVIDENCIA_FORA_DO_BAT no aceite e no fechamento",
+      "problema": "caso de referência: evidências montadas do SPED em papéis próprios, sem as dinâmicas da 012, 015 e 017",
+      "fundamentacao": "Padrão do Diego (04/12/2026)",
+      "excecoes": "conciliacao_bat {consulta, resultado: bat_divergente|bat_sem_cobertura, motivo}",
+      "fontes": [
+        "consultas do BAT (012, 013, 014, 015, 017, 019, 024, 032, 011)"
+      ],
+      "metodologia": "assunto do achado pela tabela assuntos_bat.json (título, id, consulta, descrição); consulta do BAT presente e com conteúdo -> o achado é registrado sobre ela",
+      "limitacoes": "assunto inferido por texto; apresentacao.assunto declara quando o texto engana",
+      "cobertura_estruturada": {
+        "uf": [
+          "todas"
+        ],
+        "atividade": [
+          "todas"
+        ],
+        "regime": [
+          "todos"
+        ],
+        "operacao": [
+          "evidência de achado"
+        ],
+        "competencia": "todas",
+        "natureza": [
+          "calculo_deterministico"
+        ],
+        "nao_parametrizado": "assunto fora de assuntos_bat.json"
+      }
+    },
+    {
+      "vigencia": "metodologia (não tributária)",
+      "requisitos": "consultas do BAT na pasta 2. Diagnóstico",
+      "maturidade": "M2",
+      "implementacao": "scripts/controles_deterministicos.py; references/assuntos_bat.json; references/despacho.md",
+      "testes": "evals/test_v2316_fonte_bat.py",
+      "exemplos": [
+        "caso de referência (2.3.15): 67 achados, 57 abas planas do SPED, 0 dinâmicas; medido: 24 EVIDENCIA_FORA_DO_BAT, 46 achados em 20 grupos (67 viram 41 itens)"
+      ],
+      "id": "R48",
+      "titulo": "Um assunto, um item: achados do mesmo assunto consolidados",
+      "categoria": "A (controle)",
+      "mecanismo": "controle PONTOS_FRAGMENTADOS no aceite e no fechamento",
+      "problema": "caso de referência: energia em 5 itens, fretes em 5, devoluções e saídas em vários; mais de 50 pontos ao cliente",
+      "fundamentacao": "Padrão do Diego (04/12/2026)",
+      "excecoes": "apresentacao.agrupamento_separado com motivo (via ou prazo diferentes)",
+      "fontes": [
+        "achados da especificação"
+      ],
+      "metodologia": "agrupa por assunto, tipo, tributo e natureza (pacificado ou não); mais de um achado no grupo reprova",
+      "limitacoes": "assunto inferido por texto",
+      "cobertura_estruturada": {
+        "uf": [
+          "todas"
+        ],
+        "atividade": [
+          "todas"
+        ],
+        "regime": [
+          "todos"
+        ],
+        "operacao": [
+          "carteira"
+        ],
+        "competencia": "todas",
+        "natureza": [
+          "calculo_deterministico"
+        ],
+        "nao_parametrizado": "assunto fora de assuntos_bat.json"
+      }
+    }
+  ],
+  "reservados": {
+    "R28": "citado no relatório de 29/11/2026 para a suspensão de PIS/COFINS; hoje R33",
+    "R29": "citado para o crédito por ajuste sem estorno; hoje R34",
+    "R30": "citado para o crédito presumido sobre produto excluído; hoje R35",
+    "R31": "citado para a realização da tese não pacificada; hoje R36",
+    "_leia": "Números já usados com outro sentido: não reutilizar. R27 do mesmo relatório (isenção de ICMS) é hoje R32; R27 é a quantificação obrigatória."
+  },
+  "politica_natureza": "Cada indício declara a natureza da conclusão: regra_comprovada, calculo_deterministico, indicio, heuristica, interpretacao_controvertida ou pendencia_documental (scripts/rotinas/_comum.NATUREZAS). Heurística não exclui oportunidade nem confirma risco: só prioriza a conferência.",
+  "politica_cobertura": "Regra com rotina declara cobertura_estruturada (uf, atividade, regime, operacao, competencia, natureza, nao_parametrizado). Fora da cobertura o estado é inaplicavel com o motivo, nunca sem_ocorrencia: \"não parametrizado\" não é resultado negativo."
+}

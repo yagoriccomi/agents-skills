@@ -1,0 +1,285 @@
+[
+  {
+    "id": "monetizacao",
+    "revisao": 2,
+    "nome": "Conciliação de créditos e débitos antes da seleção",
+    "anterior": "Capacidade sem vínculo por guia e pedido",
+    "atual": "Confrontar 105, 098, 100, 101, 104, DCTFWeb e escriturações. Persistir antes do painel, testar concorrência dos pedidos anteriores e projetar ICMS com saldo e demanda recente. Separar benefícios futuros.",
+    "componente": "estrategia_tributos",
+    "familias": ["*"],
+    "acao": "conciliação",
+    "criterio": "*",
+    "estado": "homologada",
+    "material": true
+  },
+  {
+    "id": "assistente",
+    "revisao": 1,
+    "nome": "Assistente contextual",
+    "anterior": "Painel sem contexto",
+    "atual": "Contexto exclusivo do cartão e controles nativos",
+    "componente": "painel",
+    "familias": [
+      "*"
+    ],
+    "acao": "apresentação",
+    "criterio": "*",
+    "estado": "homologada",
+    "material": false
+  },
+  {
+    "id": "classificacao",
+    "revisao": 1,
+    "nome": "Classificação jurídica",
+    "anterior": "Rótulo ausente ou divergente",
+    "atual": "Usar natureza comprovada ou sinalizar ausência",
+    "componente": "carteira",
+    "familias": [
+      "*"
+    ],
+    "acao": "apresentação",
+    "criterio": "*",
+    "estado": "homologada",
+    "material": true
+  },
+  {
+    "id": "tributo",
+    "revisao": 3,
+    "nome": "Tributo no resumo",
+    "anterior": "Grupos da revisão anterior ignorados e etiqueta de contribuição legada usada como grupo comercial",
+    "atual": "Agrupar pelo efeito econômico comprovado. Conservar o tributo técnico nas parcelas e memórias.",
+    "componente": "carteira",
+    "familias": [
+      "*"
+    ],
+    "acao": "apresentação",
+    "criterio": "*",
+    "estado": "homologada",
+    "material": true
+  },
+  {
+    "id": "dinamica",
+    "revisao": 1,
+    "nome": "Tabela dinâmica e detalhe",
+    "anterior": "Somente total ou base estática",
+    "atual": "Dinâmica nativa quando aplicável, com detalhe e ordenação",
+    "componente": "montagem",
+    "familias": [
+      "*"
+    ],
+    "acao": "apresentação",
+    "criterio": "*",
+    "estado": "homologada",
+    "material": true
+  },
+  {
+    "id": "radar",
+    "revisao": 2,
+    "nome": "Sumário RADAR",
+    "anterior": "Grade de contrato antigo",
+    "atual": "Grade única de oito colunas, duas seções de importação, grupo explícito e prévia de avulsos sem vínculo inventado",
+    "componente": "sumário",
+    "familias": [
+      "*"
+    ],
+    "acao": "apresentação",
+    "criterio": "*",
+    "estado": "homologada",
+    "material": true
+  },
+  {
+    "id": "tese",
+    "revisao": 2,
+    "nome": "Consolidar a mesma tese",
+    "anterior": "Uma linha por período",
+    "atual": "Unir somente recortes disjuntos do mesmo direito e tratamento",
+    "componente": "sumário",
+    "familias": [
+      "*"
+    ],
+    "acao": "conciliação",
+    "criterio": "*",
+    "estado": "homologada",
+    "material": true
+  },
+  {
+    "id": "wgm",
+    "revisao": 3,
+    "nome": "Evidência WGM",
+    "anterior": "Confronto automático restrito a créditos escriturais",
+    "atual": "Vincular memórias de riscos e oportunidades. Conferir saldos das contribuições e IPI sem pedido por estabelecimento e trimestre. Exigir original, revisto e diferença na fonte WGM validada.",
+    "componente": "evidências",
+    "familias": [
+      "*"
+    ],
+    "acao": "apresentação",
+    "criterio": "*",
+    "estado": "homologada",
+    "material": true
+  },
+  {
+    "id": "guias",
+    "revisao": 2,
+    "nome": "Quitações e PER/DCOMP",
+    "anterior": "Comparação global",
+    "atual": "PA, código, guia, origem e situação, sem duplicar baixas",
+    "componente": "pagamentos",
+    "familias": [
+      "PAG_DUPLICIDADE"
+    ],
+    "acao": "conciliação",
+    "criterio": "duplicidade|pagos? (também|e)|compensaç|restituiç|ressarcimento",
+    "estado": "homologada",
+    "material": true
+  },
+  {
+    "id": "saldo",
+    "revisao": 3,
+    "nome": "Transporte de saldo",
+    "anterior": "Ausência de transporte",
+    "atual": "Cruzar usos, reservas e pagamentos por origem",
+    "componente": "saldos",
+    "familias": [
+      "SALDO_CREDITOS_FISCAIS"
+    ],
+    "acao": "conciliação",
+    "criterio": "saldo credor.*(transport|perdid|sem origem|declarado acima|excedente|rein[ií]cio da cadeia)|rein[ií]cio da cadeia.*\\b(1100|1500)\\b",
+    "estado": "homologada",
+    "material": true
+  },
+  {
+    "id": "prejuizo",
+    "revisao": 3,
+    "nome": "Prejuízo e benefício futuro",
+    "anterior": "Toda adição ou exclusão exigia a recomposição de prejuízo fiscal",
+    "atual": "Separar IRPJ com adicional e CSLL, estoque sucessivo, passado e futuro. Distinguir presunção documentada e adição temporária com conta na Parte B.",
+    "componente": "prejuizo_fiscal",
+    "familias": [
+      "IRPJ_ADICOES_EXCLUSOES"
+    ],
+    "acao": "recálculo",
+    "criterio": "preju[ií]zo.*(acumul|compensa|fiscal)|base negativa",
+    "estado": "homologada",
+    "material": true
+  },
+  {
+    "id": "ativo",
+    "revisao": 2,
+    "nome": "Máquinas e equipamentos",
+    "anterior": "Crédito integral ou depreciação sem confronto",
+    "atual": "Verificar uso, baixa, ICMS e vias excludentes",
+    "componente": "memória",
+    "familias": [
+      "IMOBILIZADO"
+    ],
+    "acao": "investigação",
+    "criterio": "imobilizado|deprecia|máquinas de produção|fotovoltaico",
+    "estado": "homologada",
+    "material": true
+  },
+  {
+    "id": "difal",
+    "revisao": 2,
+    "nome": "DIFAL",
+    "anterior": "Agrupamento anual",
+    "atual": "Documento e item, carga e interseção com o CIAP",
+    "componente": "ICMS",
+    "familias": [
+      "DIFAL"
+    ],
+    "acao": "recálculo",
+    "criterio": "difal|diferencial de al[ií]quot",
+    "estado": "homologada",
+    "material": true
+  },
+  {
+    "id": "ciap",
+    "revisao": 2,
+    "nome": "Parcelas do CIAP",
+    "anterior": "Fator médio sem evolução",
+    "atual": "Quarenta e oito frações, uso, baixa e projeção apartados",
+    "componente": "ciap_projecao",
+    "familias": [
+      "CIAP"
+    ],
+    "acao": "recálculo",
+    "criterio": "ciap|crédito de icms.*ativo",
+    "estado": "homologada",
+    "material": true
+  },
+  {
+    "id": "energia",
+    "revisao": 2,
+    "nome": "Energia",
+    "anterior": "Razão e parâmetro presumido",
+    "atual": "Fatura, ICMS efetivo e apropriação anterior",
+    "componente": "PIS/COFINS",
+    "familias": [
+      "ENERGIA"
+    ],
+    "acao": "investigação",
+    "criterio": "energia el.trica|concession.ria de energia",
+    "estado": "homologada",
+    "material": true
+  },
+  {
+    "id": "aluguel",
+    "revisao": 2,
+    "nome": "Aluguel e IRRF",
+    "anterior": "Recebedor como locador",
+    "atual": "Distinguir administração, locação própria e beneficiário",
+    "componente": "PIS/COFINS e retenções",
+    "familias": [
+      "ALUGUEL"
+    ],
+    "acao": "investigação",
+    "criterio": "alugu[eé]|locaç.o de im.vel",
+    "estado": "homologada",
+    "material": true
+  },
+  {
+    "id": "estoque",
+    "revisao": 2,
+    "nome": "Estoque de abertura",
+    "anterior": "Saldo contábil",
+    "atual": "Inventário, origem, crédito anterior e parcelas",
+    "componente": "estoque_abertura",
+    "familias": [
+      "ESTOQUE_ABERTURA"
+    ],
+    "acao": "investigação",
+    "criterio": "estoque de abertura|invent.rio de abertura",
+    "estado": "homologada",
+    "material": true
+  },
+  {
+    "id": "icms",
+    "revisao": 2,
+    "nome": "ICMS nas contribuições",
+    "anterior": "Valor destacado integral",
+    "atual": "Base residual, desconto, devoluções e destino",
+    "componente": "PIS/COFINS",
+    "familias": [
+      "TESE_ICMS_BASE"
+    ],
+    "acao": "recálculo",
+    "criterio": "icms.*base.*(pis|contribui)",
+    "estado": "homologada",
+    "material": true
+  },
+  {
+    "id": "propria",
+    "revisao": 2,
+    "nome": "Contribuições na própria base",
+    "anterior": "Exclusões simultâneas",
+    "atual": "Aplicar após ICMS e eliminar duplicações documentais",
+    "componente": "PIS/COFINS",
+    "familias": [
+      "TESE_PROPRIA_BASE"
+    ],
+    "acao": "recálculo",
+    "criterio": "pr.pria.? base|sobre (eles|si) mesmos",
+    "estado": "homologada",
+    "material": true
+  }
+]

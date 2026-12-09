@@ -1,0 +1,4 @@
+interface:
+  display_name: "Diagnostico tributario consultas"
+  short_description: "Diagnóstico tributário de empresas a partir das consultas processadas do Sistema MA, SPEDs"
+  default_prompt: "Use $diagnostico-tributario-consultas-fiscal para a tarefa abaixo."

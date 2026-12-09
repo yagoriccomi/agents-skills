@@ -1,0 +1,174 @@
+{
+ "_leia": "Suspensões de PIS/COFINS na venda (CST 09), conferidas no texto da lei e da IN RFB 2.121/2022 (a IN SRF 660/2006 está revogada pela IN RFB 1.911/2019). adquirente: 'qualquer' (suspensão objetiva) ou condição que o SPED não prova. admite_pf: a suspensão pode alcançar venda a pessoa física. Usado por scripts/rotinas/suspensao_pis_cofins.py. Os arts. 8º a 9º-A da Lei 10.925 são revogados a partir de 01/01/2027 (LC 214/2025, art. 542, XXV).",
+ "suspensoes": [
+  {
+   "id": "L12865-A29",
+   "ncm_prefixos": [
+    "1201",
+    "12081000",
+    "2304"
+   ],
+   "adquirente": "qualquer",
+   "admite_pf": true,
+   "inicio": "2013-10-01",
+   "fim": null,
+   "texto_condicao": "Venda de soja (12.01), farinha de soja (1208.10.00) e farelo de soja (2304.00): suspensão sem condição de adquirente",
+   "fonte": "Lei 12.865/2013, art. 29; IN RFB 2.121/2022, art. 573",
+   "conferido_em": "2026-11-29"
+  },
+  {
+   "id": "L12865-A29-L14943",
+   "ncm_prefixos": [
+    "23021000",
+    "23033000"
+   ],
+   "adquirente": "qualquer",
+   "admite_pf": true,
+   "inicio": "2024-08-01",
+   "fim": null,
+   "texto_condicao": "Venda de farelo de milho (2302.10.00) e DDG (2303.30.00): suspensão sem condição de adquirente desde 01/08/2024",
+   "fonte": "Lei 12.865/2013, art. 29, na redação da Lei 14.943/2024 (DOU 01/08/2024)",
+   "conferido_em": "2026-11-29"
+  },
+  {
+   "id": "L12350-A54-I",
+   "ncm_prefixos": [
+    "1001",
+    "1002",
+    "1003",
+    "1004",
+    "1005",
+    "1006",
+    "1007",
+    "1008",
+    "2306"
+   ],
+   "ncm_excluidos": [
+    "100620",
+    "100630"
+   ],
+   "adquirente": "PJ produtora de carnes suínas ou de aves (02.03, 0206.30.00, 0206.4, 02.07, 0210.1) ou de ração 2309.90 para suínos e aves; ou pessoa física produtora de suínos ou aves (venda a outra pessoa física é varejo, sem suspensão); vedada quando a aquisição for para revenda",
+   "admite_pf": true,
+   "inicio": "2010-12-21",
+   "fim": null,
+   "texto_condicao": "Cereais (10.01 a 10.08, exceto 1006.20 e 1006.30) e tortas (23.06) vendidos por PJ a produtor de carnes suínas ou de aves, a fabricante de ração para suínos e aves, ou a pessoa física produtora de suínos ou aves",
+   "fonte": "Lei 12.350/2010, art. 54, I, e parágrafo único; IN RFB 2.121/2022, art. 569, I, e §§ 1º, 2º e 4º",
+   "conferido_em": "2026-11-29"
+  },
+  {
+   "id": "L10925-A9-I",
+   "ncm_prefixos": [
+    "1001",
+    "1002",
+    "1003",
+    "1004",
+    "1005",
+    "1006",
+    "1007",
+    "1008",
+    "18010000"
+   ],
+   "ncm_excluidos": [
+    "100620",
+    "100630"
+   ],
+   "adquirente": "PJ que apure o IRPJ pelo lucro real e use o produto como insumo na fabricação dos produtos dos arts. 560 e 561 da IN RFB 2.121; vedada quando a aquisição for para revenda",
+   "admite_pf": false,
+   "inicio": "2004-08-01",
+   "fim": "2026-12-31",
+   "texto_condicao": "Venda de cerealista (cereais 10.01 a 10.08 e 1801.00.00) a PJ do lucro real que use o produto como insumo",
+   "fonte": "Lei 10.925/2004, art. 9º, I, e § 1º, I; IN RFB 2.121/2022, arts. 558 e 563",
+   "conferido_em": "2026-11-29"
+  },
+  {
+   "id": "L10925-A9-II",
+   "ncm_prefixos": [
+    "0401"
+   ],
+   "adquirente": "PJ que apure o IRPJ pelo lucro real e use o leite como insumo; vendedor PJ que exerça cumulativamente transporte, resfriamento e venda a granel de leite in natura",
+   "admite_pf": false,
+   "inicio": "2004-08-01",
+   "fim": "2026-12-31",
+   "texto_condicao": "Venda de leite in natura por PJ que transporta, resfria e vende a granel, a PJ do lucro real que o use como insumo",
+   "fonte": "Lei 10.925/2004, art. 9º, II, e § 1º, I; IN RFB 2.121/2022, arts. 559 e 563",
+   "conferido_em": "2026-11-29"
+  },
+  {
+   "id": "L10925-A9-III",
+   "ncm_prefixos": [
+    "02",
+    "03",
+    "04",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "15",
+    "16",
+    "23"
+   ],
+   "ncm_excluidos": [
+    "2309"
+   ],
+   "adquirente": "Vendedor PJ que exerça atividade agropecuária ou cooperativa de produção agropecuária; adquirente PJ do lucro real que use o insumo na produção das mercadorias do art. 8º da Lei 10.925",
+   "admite_pf": false,
+   "inicio": "2004-08-01",
+   "fim": "2026-12-31",
+   "texto_condicao": "Venda de insumos por PJ agropecuária ou cooperativa de produção a agroindústria do lucro real",
+   "fonte": "Lei 10.925/2004, art. 9º, III, e § 1º, I; IN RFB 2.121/2022, arts. 560 e 563 (prefixos pelos capítulos do art. 8º, caput; a lista exata está no art. 560)",
+   "conferido_em": "2026-11-29"
+  }
+ ],
+ "credito_presumido_excluidos": {
+  "_leia": "Produtos aos quais o crédito presumido do art. 8º da Lei 10.925/2004 não se aplica.",
+  "ncm_prefixos": [
+   {
+    "prefixo": "2309",
+    "fonte": "Lei 12.350/2010, art. 57 (23.09.90); Lei 12.865/2013, art. 30 (2309.10.00); IN RFB 2.121/2022, art. 560, XI (posição 23.09)"
+   },
+   {
+    "prefixo": "0203",
+    "fonte": "Lei 12.350/2010, art. 57"
+   },
+   {
+    "prefixo": "020630",
+    "fonte": "Lei 12.350/2010, art. 57"
+   },
+   {
+    "prefixo": "02064",
+    "fonte": "Lei 12.350/2010, art. 57"
+   },
+   {
+    "prefixo": "0207",
+    "fonte": "Lei 12.350/2010, art. 57"
+   },
+   {
+    "prefixo": "02101",
+    "fonte": "Lei 12.350/2010, art. 57"
+   },
+   {
+    "prefixo": "1201",
+    "fonte": "Lei 12.865/2013, art. 30"
+   },
+   {
+    "prefixo": "12081000",
+    "fonte": "Lei 12.865/2013, art. 30"
+   },
+   {
+    "prefixo": "2304",
+    "fonte": "Lei 12.865/2013, art. 30"
+   },
+   {
+    "prefixo": "23021000",
+    "fonte": "Lei 14.943/2024, art. 2º (desde 01/08/2024)"
+   },
+   {
+    "prefixo": "23033000",
+    "fonte": "Lei 14.943/2024, art. 2º (desde 01/08/2024)"
+   }
+  ],
+  "base_legal_do_credito": "Lei 10.925/2004, art. 8º, caput (valor dos bens adquiridos de pessoa física, cerealista, PJ agropecuária ou cooperativa e utilizados como insumo) e § 3º; IN RFB 2.121/2022, arts. 574 e 575 (valor de aquisição constante do documento fiscal, até o valor de mercado)",
+  "vedacao_cerealista": "Lei 10.925/2004, art. 8º, § 4º, I e II: o cerealista não aproveita o crédito presumido nem o crédito vinculado às vendas com suspensão"
+ }
+}
