@@ -67,6 +67,7 @@ class TestEvidenciaComAproveitamento(unittest.TestCase):
         g['A1'] = "='01. Tema'!E3"
         ws = wb.create_sheet('01. Tema')
         ws['D6'], ws['E6'], ws['E3'] = 'Período', '2021 a 2025', '=1'
+        ws['D7'], ws['E7'] = 'Valor no período', '=1'
         wb.save(self.d / 'c.xlsx')
         self.assertEqual(C.conferir(self.d / 'c.xlsx'), [('01. Tema', [])])
 
