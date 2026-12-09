@@ -1,37 +1,32 @@
-"""ADR que é a própria saída do ticket: o worker reescreve o ADR, o hash muda e a resposta não pode virar desatualizada."""
-import json, sys, tempfile
+"""Aceite da reescrita depende dos bytes presentes no registro do tratamento."""
+import json
+import sys
 from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
 import instrucoes as INS
+from tickets import Tracker
 
 
-class TR:
-    def __init__(self, d): self.d = d
-    def saida(self, nn): return self.d
-
-
-def _conferir(evidencia):
-    d = Path(tempfile.mkdtemp())
-    x = {'id': 'ADR0007', 'tipo': 'adr', 'origem': 'docs/adr/0007-regime.md', 'sha256': 'b' * 64, 'substituida_por': None,
-         'pontos': [{'id': 'ADR0007', 'achado': None, 'texto': '0007 cita este ticket'}]}
-    (d / 'tratamento.json').write_text(json.dumps({'ADR0007': {
-        'assinatura': 'a' * 12, 'estado': 'acatado', 'evidencia': evidencia,
-        'resposta': 'Li 0110.parquet: COD_INC_TRIB=1 em 59 competências; M600 2025 = 235.845,56.'}}), encoding='utf-8')
-    orig = INS.vigentes, INS._historico, INS._ids_do_ticket, INS._evidencias, INS._menciona
-    INS.vigentes = lambda tr, nn: [x]
-    INS._historico = lambda tr, nn: {'ADR0007': ['a' * 64]}
-    INS._ids_do_ticket = lambda tr, nn: set()
-    INS._evidencias = lambda tr, nn, r, o: (list(r.get('evidencia') or []), [])
-    INS._menciona = lambda *a: True
-    try:
-        return INS.conferir(TR(d), '05')
-    finally:
-        INS.vigentes, INS._historico, INS._ids_do_ticket, INS._evidencias, INS._menciona = orig
-
-
-def test_adr_reescrito_pelo_proprio_ticket_nao_fica_desatualizado():
-    assert _conferir(['docs/adr/0007-regime.md', '_base/sped/0110.parquet']) == []
-
-
-def test_adr_mudado_por_terceiro_segue_desatualizado():
-    assert any(f.startswith('DEVOLUCAO_RESPOSTA_DESATUALIZADA') for f in _conferir(['_base/sped/0110.parquet']))
+def test_registro_da_reescrita(tmp_path):
+    tr = Tracker(tmp_path)
+    origem = 'docs/adr/0007-regime.md'
+    adr = tr.raiz.parent.parent / origem
+    adr.parent.mkdir(parents=True)
+    adr.write_bytes(b'# Ticket 05\nOriginal\n')
+    x, = INS.vigentes(tr, '05')
+    INS.registrar_entrega(tr, ['05'], 'teste', [dict(x, ticket='05', pontos=['ADR0007'])], 'ADR0007')
+    adr.write_bytes(b'# Ticket 05\nDecisao registrada\n')
+    (tr.saida('05') / 'memoria.txt').write_text('ADR0007: 59 competencias')
+    respostas = {'ADR0007': {'assinatura': x['sha256'][:12], 'estado': 'acatado',
+                 'resposta': 'Conferi o registro 0110 nas 59 competencias da memoria fiscal.',
+                 'evidencia': [origem, 'memoria.txt']}}
+    INS.registrar_tratamento(tr, '05', respostas)
+    assert INS.conferir(tr, '05') == []
+    adr.write_bytes(adr.read_bytes().replace(b'\n', b'\r\n'))
+    assert any('DEVOLUCAO_RESPOSTA_DESATUALIZADA' in f for f in INS.conferir(tr, '05'))
+    legado = tr.saida('05') / 'tratamento.json'
+    legado.write_text(json.dumps(respostas), encoding='utf-8')
+    assert any('novo registro' in f for f in INS.conferir(tr, '05'))
+    adr.write_bytes(b'# Ticket 05\nOriginal\n')
+    assert INS.conferir(tr, '05') == []
