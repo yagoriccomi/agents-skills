@@ -137,8 +137,10 @@ que muda.
    - a revisão crítica do seu achado;
    - as ADRs que citam o seu achado ou o seu ticket;
    - no 93, os RV Alto e Médio.
-   Responda a CADA ponto listado em `saidas\NN\tratamento.json`:
-   `{"<ponto>": {"estado": "acatado|divergente|nao_aplicavel", "resposta": "<o que fez ou por que diverge, com o dado
+   Prepare `respostas.json` com uma resposta por ponto. Após finalizar as saídas e antes do aceite, execute
+   `python -I -X utf8 <skill>\scripts\tickets.py registrar-tratamento "<raiz>" NN respostas.json`.
+   Não edite tratamento.json diretamente. Formato do arquivo de respostas:
+   `{"<ponto>": {"assinatura": "<assinatura do ponto>", "estado": "acatado|divergente|nao_aplicavel", "resposta": "<o que fez ou por que diverge, com o dado
    da fonte>", "evidencia": ["<arquivo>"]}}`.
    Você não precisa concordar com os valores da revisão. Divergência com fundamento técnico e prova na fonte é aceita.
    Ponto sem resposta, ou divergência sem prova, reprova o aceite e trava o fechamento (90 a 98).

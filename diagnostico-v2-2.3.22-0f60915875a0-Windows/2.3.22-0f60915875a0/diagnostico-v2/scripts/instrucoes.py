@@ -382,6 +382,10 @@ def registrar_tratamento(tr, nn, respostas):
                 if x['origem'] in (r.get('evidencia') or []):
                     r['prova_adr'] = _prova_adr(tr, nn, x)
     destino = tr.saida(nn) / 'tratamento.json'
+    if destino.exists():
+        anterior = json.loads(destino.read_text(encoding='utf-8'))
+        anterior.update(registro)
+        registro = anterior
     destino.write_text(json.dumps(registro, ensure_ascii=False, indent=2), encoding='utf-8')
 
 
