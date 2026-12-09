@@ -333,7 +333,9 @@ try{
       # Ticket 08: fórmula numa coluna de tabela vira coluna calculada e o Excel a propaga; com 2+ linhas a última
       # sobrescrevia as anteriores. O autopreenchimento fica desligado só nesta escrita.
       # Padrão WGM (09/12/2026): a grade aponta para a célula de cálculo da evidência (linha de um componente).
-      if(@($l.componentes).Count -eq 1){$auto=$xl.AutoCorrect.AutoFillFormulasInLists;$xl.AutoCorrect.AutoFillFormulasInLists=$false;try{$linha.Cells.Item(1,[int]$cfg.colunas.valor).Formula='=ROUND('+(EnderecoAba $l.aba)+'!'+[string]@($l.componentes)[0].evidencia.celula_valor+',2)'}finally{$xl.AutoCorrect.AutoFillFormulasInLists=$auto}}
+      # Linha agrupada: aponta para o Total da aba do grupo (D6 + número de componentes).
+      $alvo=$(if(@($l.componentes).Count -eq 1){[string]@($l.componentes)[0].evidencia.celula_valor}else{'D'+(6+@($l.componentes).Count)})
+      $auto=$xl.AutoCorrect.AutoFillFormulasInLists;$xl.AutoCorrect.AutoFillFormulasInLists=$false;try{$linha.Cells.Item(1,[int]$cfg.colunas.valor).Formula='=ROUND('+(EnderecoAba $l.aba)+'!'+$alvo+',2)'}finally{$xl.AutoCorrect.AutoFillFormulasInLists=$auto}
       # 18/11/2026: ao cliente vai a classificação da carteira (Pacificado / Não pacificado) quando ela existe; senão, o grau do layout, como antes.
       $linha.Cells.Item(1,[int]$cfg.colunas.grau).Value2=[string]$(if($l.classificacao){$l.classificacao}else{$l.grau})
       $cel=$linha.Cells.Item(1,[int]$cfg.colunas.situacao);$fonte=$cel.Font.Name;$tamanho=$cel.Font.Size
@@ -579,11 +581,13 @@ for($tent=1;$tent -le 3;$tent++){
 }
 if(($prova -join "`n") -notmatch 'RESULTADO: 0 falha\(s\)'){throw 'Evidência não passou na conferência (ver conferir_evidencia.log)'}
 # Padrão WGM (09/12/2026): aba fora do padrão não bloqueia; fica laranja e listada em `Fora do padrão`.
-$py=(Get-Command python -ErrorAction SilentlyContinue).Source; if(-not $py){$py="$env:LOCALAPPDATA\Python\pythoncore-3.14-64\python.exe"}
-$padrao=@(& $py (Join-Path $PSScriptRoot 'conferir_padrao_wgm.py') $m.candidato --marcar 2>&1 | ForEach-Object {"$_"})
+# Python do parâmetro -Python, isolado (-I); stderr ou falha do conferidor não abortam a montagem: vão ao log.
+$encPy=[Console]::OutputEncoding;[Console]::OutputEncoding=[Text.Encoding]::UTF8   # saída UTF-8 (-X utf8), sem cp850
+try{ $padrao=@(& $Python -I -X utf8 (Join-Path $PSScriptRoot 'conferir_padrao_wgm.py') $m.candidato --marcar 2>&1 | ForEach-Object {"$_"})
+  if($LASTEXITCODE -ne 0){$padrao+="saida=$LASTEXITCODE"} }catch{ $padrao=@($padrao)+@("FALHA: $_") }finally{[Console]::OutputEncoding=$encPy}
 $padrao | Set-Content -LiteralPath (Join-Path $out 'conferir_padrao_wgm.log') -Encoding utf8
 $rel=[ordered]@{totais=$m.totais;componentes=$conferencia;termo=$termoConferencia;pendentes_validacao=$pendConf;falhas=0;publicado=$false;candidato=$m.candidato
-  padrao_wgm=(@($padrao | Where-Object {$_ -like 'PADRÃO WGM:*'}) -join '')}
+  padrao_wgm=$(if($padrao -like 'PADRÃO WGM:*'){@($padrao -like 'PADRÃO WGM:*') -join ''}else{'FALHA: ver conferir_padrao_wgm.log'})}
 if($Publicar){
   Fechado $m.destino
   if((Hash $m.destino) -ne $hashDestino){throw 'Destino mudou durante a montagem: oficial preservado'}

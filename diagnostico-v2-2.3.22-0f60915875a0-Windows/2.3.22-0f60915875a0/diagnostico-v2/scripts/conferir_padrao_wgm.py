@@ -47,18 +47,21 @@ def _dinamicas(z, parte):
 
 def _mensal(xml, periodo=None):
     """Cabeçalho com competências em colunas: 2 ou mais datas (número de série de 2000 a 2100) numa das 8 primeiras linhas.
-    Ou coluna única: texto "Período" (índice `periodo` em sharedStrings, ou inline) numa das 8 primeiras linhas (base sem mês)."""
+    Ou coluna única: texto "Período" (índice `periodo` em sharedStrings, ou inline) na linha 6, rótulo do quadro (o
+    cabeçalho da base copiada em A3 não conta). Devolve as colunas com competência (vazio na coluna única), ou None."""
     for n, corpo in re.findall(r'<row\b[^>]*\br="(\d+)"[^>]*>(.*?)</row>', xml, flags=re.S):
         if int(n) > 8:
             break
-        datas = 0
+        datas = set()
         for col, attrs, v in re.findall(r'<c\b[^>]*\br="([A-Z]+)\d+"([^>]*)>(?:<f[^>]*/>|<f[^>]*>[^<]*</f>)?<v>([^<]+)</v>', corpo):
             if col != 'A' and 't="' not in attrs and re.fullmatch(r'\d{5}(\.0+)?', v) and 36526 <= float(v) <= 73050:
-                datas += 1
-        if datas >= 2 or '<t>Período</t>' in unescape(corpo) or (  # inlineStr (openpyxl) ou sharedStrings (Excel)
-                periodo is not None and re.search(r'<c\b[^>]*t="s"[^>]*><v>' + str(periodo) + '</v>', corpo)):
-            return True
-    return False
+                datas.add(col)
+        if len(datas) >= 2:
+            return datas
+        if n == '6' and ('<t>Período</t>' in unescape(corpo) or (  # inlineStr (openpyxl) ou sharedStrings (Excel)
+                periodo is not None and re.search(r'<c\b[^>]*t="s"[^>]*><v>' + str(periodo) + '</v>', corpo))):
+            return set()
+    return None
 
 
 def _tem_formula(xml, celula):
@@ -91,7 +94,8 @@ def conferir(arquivo):
             if mescladas:
                 motivos.append(f'{mescladas} célula(s) mesclada(s)')
             dinamica = _dinamicas(z, parte)
-            if not dinamica and not _mensal(xml, periodo):
+            mensal = _mensal(xml, periodo)
+            if not dinamica and mensal is None:
                 motivos.append('sem tabela dinâmica e sem tabela mensal em colunas')
             ref = "'" + nome.replace("'", "''") + "'!"
             alvos = [v.split('!')[-1].replace('$', '') for v in nomes.values() if v.startswith((ref, nome + '!'))]
@@ -100,7 +104,7 @@ def conferir(arquivo):
             if not calculo:
                 motivos.append('a grade não aponta para a célula de cálculo desta aba')
             # na tabela mensal o achado pode ser o saldo do último mês, lido da escrituração (WGM `09. Saldo Credor de ICMS`!BI20)
-            elif dinamica and not any(_tem_formula(xml, c) for c in calculo):
+            elif not any(_tem_formula(xml, c) or re.match(r'[A-Z]+', c).group() in (mensal or ()) for c in calculo):
                 motivos.append(f'valor do achado digitado em {calculo[0]} (sem fórmula)')
             res.append((nome, motivos))
         return res
@@ -108,6 +112,8 @@ def conferir(arquivo):
 
 def marcar(arquivo, fora):
     """Cor laranja na aba e uma linha por aba em `Fora do padrão`. Só Excel preserva as dinâmicas ao salvar."""
+    if not fora:
+        return                                      # tudo no padrão: não abre o Excel
     import shutil, time
     from pathlib import Path
     import win32com.client
