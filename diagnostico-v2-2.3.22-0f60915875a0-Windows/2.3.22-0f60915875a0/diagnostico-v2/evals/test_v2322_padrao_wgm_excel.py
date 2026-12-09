@@ -19,7 +19,7 @@ sys.path.insert(0, str(AQUI.parent / 'scripts'))
 import conferir_padrao_wgm as CP  # noqa: E402
 
 
-def _montar():
+def _montar(*extra):
     tmp = Path(tempfile.mkdtemp(prefix='wgm07_'))
     scripts = tmp / 'scripts'
     shutil.copytree(AQUI.parent / 'scripts', scripts)
@@ -33,7 +33,7 @@ def _montar():
         env['PATH'] = str(tmp) + os.pathsep + env['PATH']
     py = os.environ.get('WGM_PYTHON', sys.executable)
     r = subprocess.run(['powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
-                        str(tmp / 'fluxo_excel_padrao_wgm.ps1'), '-Python', py, '-Scripts', str(scripts)],
+                        str(tmp / 'fluxo_excel_padrao_wgm.ps1'), '-Python', py, '-Scripts', str(scripts), *extra],
                        capture_output=True, text=True, env=env, timeout=900)
     m = re.search(r'RESULTADO=(.+\.xlsx)', r.stdout)
     if r.returncode or not m:
