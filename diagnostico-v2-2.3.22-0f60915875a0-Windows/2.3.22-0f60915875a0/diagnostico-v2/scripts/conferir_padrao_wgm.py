@@ -180,7 +180,17 @@ def conferir(arquivo):
             arred = re.fullmatch(r'ROUND\(\s*(.*?)\s*,\s*2\s*\)', f, re.I | re.S)
             operandos.append(arred[1] if arred else f)
         escopo = next((str(i) for i, (_, _, p) in enumerate(abas) if p == grade), None)
-        vinculos = [nomes.get((escopo, op.casefold()), nomes.get((None, op.casefold()), op)) for op in operandos]
+        locais = {}
+        for i, (aba, _, _) in enumerate(abas):
+            locais["'" + aba.casefold().replace("'", "''") + "'"] = str(i)
+            locais[aba.casefold()] = str(i)
+        vinculos = []
+        for op in operandos:
+            aba, qualificado, chave = op.casefold().rpartition('!')
+            if qualificado:
+                vinculos.append(nomes.get((locais[aba], chave), op) if aba in locais else op)
+            else:
+                vinculos.append(nomes.get((escopo, chave), nomes.get((None, chave), op)))
         res, seq = [], {'': 0, 'R': 0}
         ss = z.read('xl/sharedStrings.xml').decode('utf-8') if 'xl/sharedStrings.xml' in z.namelist() else ''
         textos = [unescape(re.sub(r'<[^>]+>', '', t)) for t in re.findall(r'<si>(.*?)</si>', ss, flags=re.S)]

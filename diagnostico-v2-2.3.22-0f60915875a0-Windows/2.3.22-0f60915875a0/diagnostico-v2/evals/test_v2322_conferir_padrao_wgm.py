@@ -39,6 +39,13 @@ class TestConferidor(unittest.TestCase):
                 self.assertIn('a grade não aponta para a célula de cálculo desta aba',
                               _conferir(quadro, formula=formula))
 
+    def test_nome_local_qualificado(self):
+        quadro = {'D12': '=1+1', 'B6': 'Período', 'C6': '2025', 'C7': '=1+1'}
+        sem_vinculo = ['a grade não aponta para a célula de cálculo desta aba']
+        for nomes, esperado in [([(1, 'D')], []), ([], sem_vinculo), ([(0, 'D')], sem_vinculo)]:
+            with self.subTest(nomes=nomes):
+                self.assertEqual(_conferir(quadro, formula="='01. Tema'!TotalAchado", nomes=nomes), esperado)
+
     def test_nome_no_escopo_da_grade(self):
         quadro = {'D12': '=1+1', 'B6': 'Período', 'C6': '2025', 'C7': '=1+1'}
         sem_vinculo = ['a grade não aponta para a célula de cálculo desta aba']
