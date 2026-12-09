@@ -220,7 +220,7 @@ try{
     $rot.Font.Bold=$true;$rot.HorizontalAlignment=-4152;$cv.Font.Bold=$true;$cv.NumberFormatLocal=('"R$" #'+[string]$xl.International(4)+'##0'+[string]$xl.International(3)+'00');$cv.Interior.Color=10092543
     $cv.Borders.LineStyle=1;$rot.Borders.LineStyle=1;$null=$ws.Columns.Item($cv.Column).ColumnWidth=18;$null=$ws.Columns.Item($rot.Column).ColumnWidth=22
     # Padrão WGM: quadro mensal (montagem_spec._quadro_mensal) na linha 6 (competências) e 7 (valor do mês)
-    if([string]$ws.Cells.Item(6,$rot.Column).Value2 -eq 'Competência'){
+    if(@('Competência','Período') -contains [string]$ws.Cells.Item(6,$rot.Column).Value2){  # ticket 06: coluna única
       $q=$ws.Range($ws.Cells.Item(6,$rot.Column),$ws.Cells.Item(7,$rot.Column)).CurrentRegion
       $q.Rows.Item(1).NumberFormat='mmm-yy';$q.Rows.Item(1).Font.Bold=$true;$q.Rows.Item(1).Interior.Color=7884319;$q.Rows.Item(1).Font.Color=16777215
       $q.Rows.Item(2).NumberFormatLocal=('#'+[string]$xl.International(4)+'##0'+[string]$xl.International(3)+'00');$q.Borders.LineStyle=1
