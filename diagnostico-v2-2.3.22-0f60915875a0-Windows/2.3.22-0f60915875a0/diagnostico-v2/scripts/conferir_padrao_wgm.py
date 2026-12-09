@@ -58,9 +58,17 @@ def _mensal(xml, periodo=None):
                 datas.add(col)
         if len(datas) >= 2:
             return datas
-        if n == '6' and ('<t>Período</t>' in unescape(corpo) or (  # inlineStr (openpyxl) ou sharedStrings (Excel)
-                periodo is not None and re.search(r'<c\b[^>]*t="s"[^>]*><v>' + str(periodo) + '</v>', corpo))):
-            return set()
+        if n == '6':
+            from xml.etree import ElementTree as ET
+            from openpyxl.utils.cell import column_index_from_string, get_column_letter
+            cells = {c.get('r'): c for c in ET.fromstring('<root>' + corpo + '</root>').findall('c')}
+            for addr, cell in cells.items():
+                if not (cell.findtext('is/t') == 'Período' or (periodo is not None and cell.get('t') == 's' and cell.findtext('v') == str(periodo))):
+                    continue
+                col = get_column_letter(column_index_from_string(addr[:-1]) + 1)
+                value = cells.get(col + '6')
+                if value is not None and ''.join(value.itertext()).strip() and _tem_formula(xml, col + '7'):
+                    return set()
     return None
 
 
@@ -74,7 +82,9 @@ def conferir(arquivo):
     with zipfile.ZipFile(arquivo) as z:
         abas, nomes = _abas(z)
         evid = [(n, p) for n, vis, p in abas if vis and n.casefold() not in APOIO and not n.startswith(('Mem ', 'Base '))]
-        apoio = unescape(''.join(z.read(p).decode('utf-8', 'replace') for n, vis, p in abas if n.casefold() in APOIO))
+        grade = next((p for n, _, p in abas if n.casefold() == 'oportunidades e riscos'), None)
+        grade = grade or next((p for n, _, p in abas if n.casefold() == 'resumo'), None)
+        formulas = [unescape(f) for f in re.findall(r'<f\b[^>]*>([^<]*)</f>', z.read(grade).decode('utf-8'))] if grade else []
         res, seq = [], {'': 0, 'R': 0}
         ss = z.read('xl/sharedStrings.xml').decode('utf-8') if 'xl/sharedStrings.xml' in z.namelist() else ''
         textos = [unescape(re.sub(r'<[^>]+>', '', t)) for t in re.findall(r'<si>(.*?)</si>', ss, flags=re.S)]
@@ -98,8 +108,8 @@ def conferir(arquivo):
             if not dinamica and mensal is None:
                 motivos.append('sem tabela dinâmica e sem tabela mensal em colunas')
             ref = "'" + nome.replace("'", "''") + "'!"
-            alvos = [v.split('!')[-1].replace('$', '') for v in nomes.values() if v.startswith((ref, nome + '!'))]
-            alvos += [a + b for a, b in re.findall(re.escape(ref) + r'\$?([A-Z]+)\$?(\d+)', apoio)]
+            usadas = [v for k, v in nomes.items() if any(re.search(r'(?<![\w.])' + re.escape(k) + r'(?![\w.])', f, re.I) for f in formulas)]
+            alvos = [a + b for f in formulas + usadas for a, b in re.findall(re.escape(ref) + r'\$?([A-Z]+)\$?(\d+)', f)]
             calculo = [c for c in alvos if re.fullmatch(r'[A-Z]+\d+', c) and c != 'A1']
             if not calculo:
                 motivos.append('a grade não aponta para a célula de cálculo desta aba')
