@@ -8,11 +8,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
 import conferir_padrao_wgm as CP  # noqa: E402
 
-def _conferir(celulas):
+def _conferir(celulas, notas=False, alvo='E3'):
     import openpyxl
     wb = openpyxl.Workbook()
     wb.active.title = 'Oportunidades e Riscos'
-    wb.active['E4'] = "='01. Tema'!E3"
+    grade = wb.create_sheet('Notas das evidências') if notas else wb.active
+    grade['E4'] = f"='01. Tema'!{alvo}"
     ws = wb.create_sheet('01. Tema')
     for k, v in celulas.items():
         ws[k] = v
@@ -22,7 +23,11 @@ def _conferir(celulas):
 
 class TestConferidor(unittest.TestCase):
     def test_periodo_na_linha_6_passa(self):
-        self.assertEqual(_conferir({'A3': 'Base', 'E3': '=1+1', 'D6': 'Período', 'E6': '2025'}), [])
+        quadro = {'D12': '=1+1', 'B6': 'Período', 'C6': '2025'}
+        self.assertIn('sem tabela dinâmica e sem tabela mensal em colunas', _conferir(quadro, alvo='D12'))
+        quadro.update(B7='Valor no período', C7='=1+1')
+        self.assertEqual(_conferir(quadro, alvo='D12'), [])
+        self.assertIn('a grade não aponta para a célula de cálculo desta aba', _conferir(quadro, notas=True, alvo='D12'))
 
     def test_periodo_so_no_cabecalho_da_base_reprova(self):
         self.assertIn('sem tabela dinâmica e sem tabela mensal em colunas',
