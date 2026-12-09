@@ -102,7 +102,7 @@ def evidencia_da_base(a, base_achado):
         formulas[f'{valor}4'] = f'={round(aprov, 2)!r}'          # fórmula em sintaxe inglesa (independe da localidade)
         formulas[f'{valor}3'] = formula.replace('=ROUND(', '=ROUND((', 1).rsplit(',2)', 1)[0] + f')-{valor}4,2)'
     formulas.update(_quadro_mensal(cab, dados, calc, faixa, len(cab) + 2)
-                    or {f'{rotulo}6': 'Período', f'{valor}6': str((a.get('apresentacao') or {}).get('periodo') or ''),
+                    or {f'{rotulo}6': 'Período', f'{valor}6': str((a.get('apresentacao') or {}).get('periodo') or 'Todo o período da base'),
                         f'{rotulo}7': 'Valor no período', f'{valor}7': formula})  # ticket 06: base sem competência
     return {'aba_origem': aba, 'faixa_origem': f'A1:{letra(len(cab))}{n + 1}', 'celula_valor': f'{valor}3',
             'formulas': formulas}
@@ -124,6 +124,9 @@ def _competencia(v):
     return (int(m.group(1)), int(m.group(2))) if m and 1 <= int(m.group(2)) <= 12 else None
 
 
+# texto que o MATCH da fórmula cobre ("MM/AAAA", "AAAA-MM", "AAAAMM"); outro formato cai na coluna única "Período"
+TEXTO_MES = __import__('re').compile(r'(0[1-9]|1[0-2])/\d{4}|\d{4}-?(0[1-9]|1[0-2])')
+
 def _quadro_mensal(cab, dados, calc, faixa, col0):
     """Padrão WGM (09/12/2026): achado sem dinâmica ganha tabela mensal em colunas (competências no cabeçalho, linha 6;
     valor do mês, linha 7, por fórmula sobre a base copiada). Sem coluna de competência na base: {} (evidencia_da_base
@@ -131,8 +134,10 @@ def _quadro_mensal(cab, dados, calc, faixa, col0):
     ponytail: só o valor bruto do mês; o aproveitamento da memória fica fora do quadro (o total do achado segue em E3)."""
     from openpyxl.utils import get_column_letter as letra
     for i, h in enumerate(cab):
-        meses = [_competencia(r[i] if i < len(r) else None) for r in dados] if COL_PERIODO.match(h) else []
-        if meses and all(meses):
+        col = [r[i] if i < len(r) else None for r in dados] if COL_PERIODO.match(h) else []
+        data = bool(col) and all(hasattr(x, 'year') for x in col)   # tipo uniforme: data em todas, ou texto coberto
+        if col and (data or all(isinstance(x, str) and TEXTO_MES.fullmatch(x) for x in col)):
+            meses = [_competencia(x) for x in col]
             break
     else:
         return {}
@@ -143,13 +148,13 @@ def _quadro_mensal(cab, dados, calc, faixa, col0):
         v = f"{faixa(calc['base_coluna'])}*({float(calc['aliquota_pis'])}+{float(calc['aliquota_cofins'])})"
     else:
         v = f"({faixa(calc['pis_coluna'])}+{faixa(calc['cofins_coluna'])})"
-    data = hasattr(dados[0][i], 'year')
     out = {f'{letra(col0)}6': 'Competência', f'{letra(col0)}7': 'Valor no mês'}
     for k, (ano, mes) in enumerate(sorted(set(meses)), 1):
         c = letra(col0 + k)
         out[f'{c}6'] = f'=DATE({ano},{mes},1)'
         cond = (f'(YEAR({p})={ano})*(MONTH({p})={mes})' if data
                 else f'(ISNUMBER(MATCH({p},{{"{mes:02d}/{ano}","{ano}-{mes:02d}","{ano}{mes:02d}"}},0)))')
+        # ponytail: cada mês arredonda a 2 casas; a soma dos meses pode diferir de E3 em centavos (sem coluna de ajuste)
         out[f'{c}7'] = f'=ROUND(SUMPRODUCT({cond}*{v}),2)'
     return out
 
