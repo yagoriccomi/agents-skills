@@ -32,14 +32,22 @@ def _montar(*extra):
         (tmp / 'pwsh.cmd').write_text('@powershell.exe %*\r\n')
         env['PATH'] = str(tmp) + os.pathsep + env['PATH']
     py = os.environ.get('WGM_PYTHON', sys.executable)
-    r = subprocess.run(['powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
-                        str(tmp / 'fluxo_excel_padrao_wgm.ps1'), '-Python', py, '-Scripts', str(scripts), *extra],
-                       capture_output=True, text=True, env=env, timeout=900)
+    try:
+        r = subprocess.run(['powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
+                            str(tmp / 'fluxo_excel_padrao_wgm.ps1'), '-Python', py, '-Scripts', str(scripts), *extra],
+                           capture_output=True, text=True, env=env, timeout=900)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
     m = re.search(r'RESULTADO=(.+\.xlsx)', r.stdout)
     if r.returncode or not m:
         raise AssertionError(f'montagem falhou ({r.returncode}):\n{r.stdout[-3000:]}\n{r.stderr[-3000:]}')
     return Path(m.group(1).strip())
 
+
+def _padrao_wgm(xlsx):
+    import json
+    arq = next(p for p in xlsx.parent.rglob('*.json') if 'padrao_wgm' in p.read_text(encoding='utf-8-sig'))
+    return json.loads(arq.read_text(encoding='utf-8-sig'))['padrao_wgm']
 
 def _reescrever(origem, destino, troca):
     """Copia o xlsx aplicando troca(nome_parte, texto) nas partes XML."""
@@ -57,10 +65,17 @@ class TestPadraoWgmNoExcel(unittest.TestCase):
     def setUpClass(cls):
         cls.xlsx = _montar()
 
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.xlsx.parent, ignore_errors=True)
+
     def test_montagem_real_da_n_de_n(self):
         res = CP.conferir(str(self.xlsx))
         self.assertEqual([n for n, _ in res], ['01. Tema'])
         self.assertEqual([(n, m) for n, m in res if m], [])
+
+    def test_json_da_conferencia_traz_padrao_wgm(self):
+        self.assertTrue(_padrao_wgm(self.xlsx).startswith('PADRÃO WGM:'))
 
     def test_mescla_reprova(self):
         ruim = self.xlsx.with_name('mescla.xlsx')
