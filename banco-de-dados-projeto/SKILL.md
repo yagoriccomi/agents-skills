@@ -68,7 +68,7 @@ Não repita prova que já passou sobre o mesmo commit. Branch sem migration não
 ## Fluxo
 
 1. **Ler o terreno.** Arquivo de regras do projeto, migrations existentes, modelos e configuração de conexão ligados ao pedido.
-2. **Decidir.** Em poucas linhas: tabelas e chaves afetadas, dado pessoal envolvido, se a mudança é aditiva e como se reverte. Decisão que é do usuário (perda de dado, política de exclusão, escolha de provedor) vai em um lote único de perguntas.
+2. **Decidir.** Em poucas linhas: tabelas e chaves afetadas, dado pessoal envolvido, se a mudança é aditiva e como se reverte. Decisão que é do usuário (perda de dado, política de exclusão, escolha de provedor) vai em um lote único de perguntas, pela skill `perguntas-simples`.
 3. **Escrever** a migration, o seed e o ajuste de modelo na convenção do projeto.
 4. **Verificar** conforme a tabela acima.
 5. **Relatar.** Arquivos tocados, chaves criadas, dado pessoal e como ficou protegido, o que saiu do código para tabela, comando de reversão, nomes das variáveis de ambiente a preencher e os achados fora do escopo.

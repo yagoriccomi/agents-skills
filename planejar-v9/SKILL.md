@@ -77,7 +77,7 @@ Pergunte sempre:
 - **As integrações:** todo serviço de fora que o pedido ou uma resposta citar (WhatsApp, pagamento, outra API) para o grilling ali: a versão que o dono usa, quem configura a credencial e onde, e a **skill de documentação** do serviço criada dentro do projeto, com o texto oficial raspado inteiro, antes da spec ([integrações](references/integracoes.md)). Sem ela a spec não começa: uma integração escrita de resumo passou em 415 testes e foi publicada com uma rota que não existia.
 - **A direção visual:** a referência do pedido ("com a cara do WhatsApp") é a direção; confirme-a. Sem referência, proponha uma ([direção visual](references/prototipo-design.md)).
 
-Produto com entidades, regras e relações (contato, conversa, etapa, quem vê o quê): aplique o [domain-modeling](references/mattpocock/skills/engineering/domain-modeling/SKILL.md) durante o grilling. A rodada de perguntas vai inteira na última mensagem do turno, no formato da skill (pergunta numerada e resposta recomendada); texto escrito antes pode chegar cortado ao usuário. Sem usuário, rode as rodadas na ordem da árvore, cada uma com a resposta assumida; não se decide tudo de uma vez.
+Produto com entidades, regras e relações (contato, conversa, etapa, quem vê o quê): aplique o [domain-modeling](references/mattpocock/skills/engineering/domain-modeling/SKILL.md) durante o grilling. A rodada de perguntas vai inteira na última mensagem do turno, no formato da skill `perguntas-simples` quando ela estiver instalada (senão, o do grilling: pergunta numerada e resposta recomendada); texto escrito antes pode chegar cortado ao usuário. Sem usuário, rode as rodadas na ordem da árvore, cada uma com a resposta assumida; não se decide tudo de uma vez.
 
 ## 3. Spec
 
