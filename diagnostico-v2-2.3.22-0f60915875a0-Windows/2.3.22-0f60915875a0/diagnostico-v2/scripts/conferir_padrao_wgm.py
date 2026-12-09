@@ -80,9 +80,9 @@ def _tem_formula(xml, celula):
     return bool(m and '<f' in m.group(1))
 
 
-_TOKEN = re.compile(r'\s*(\$?[A-Z]{1,3}\$?[1-9][0-9]*|(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:E[+-]?[0-9]+)?|[-+*/^()])', re.I | re.ASCII)
-_OP = {'+': operator.add, '-': operator.sub, '*': operator.mul, '/': operator.truediv, '^': math.pow}
-_PRECEDENCIA = {'+': 1, '-': 1, '*': 2, '/': 2, '^': 3}
+_TOKEN = re.compile(r'\s*(\$?[A-Z]{1,3}\$?[1-9][0-9]*|[0-9]{1,15}|[-+*/()])', re.I | re.ASCII)
+_OP = {'+': operator.add, '-': operator.sub, '*': operator.mul, '/': operator.floordiv}
+_PRECEDENCIA = {'+': 1, '-': 1, '*': 2, '/': 2}
 
 
 def _resultado_numerico(cell, celulas):
@@ -98,6 +98,8 @@ def _resultado_numerico(cell, celulas):
             raise ValueError
         cache = c.findtext('{*}v')
         if cache:
+            if re.fullmatch(r'[+-]?[0-9]{1,15}', cache):
+                return int(cache)
             return finito(float(cache))
         formula = (c.findtext('{*}f') or '').strip()
         if len(formula) > 512:
@@ -122,7 +124,11 @@ def _resultado_numerico(cell, celulas):
             nonlocal token
             atual, token = token, proximo()
             if atual in ('+', '-'):
-                n = expressao(4) * (-1 if atual == '-' else 1)
+                n = expressao(4)
+                if not isinstance(n, int):
+                    raise ValueError
+                if atual == '-':
+                    n = -n
             elif atual == '(':
                 n = expressao(1)
                 if token != ')':
@@ -131,13 +137,18 @@ def _resultado_numerico(cell, celulas):
             elif atual.startswith('$') or atual[:1].isalpha():
                 n = valor(celulas.get(atual.replace('$', '')), caminho)
             else:
-                n = finito(float(atual))
+                n = int(atual)
             while _PRECEDENCIA.get(token, 0) >= minimo:
                 op, token = token, proximo()
                 direita = expressao(_PRECEDENCIA[op] + 1)
-                if op == '^' and n == direita == 0:
+                # ponytail: fora dos inteiros exatos de até 15 dígitos, exigir cache do Excel.
+                if not isinstance(n, int) or not isinstance(direita, int):
                     raise ValueError
-                n = finito(_OP[op](n, direita))
+                if op == '/' and (not direita or n % direita):
+                    raise ValueError
+                n = _OP[op](n, direita)
+                if abs(n) >= 10**15:
+                    raise ValueError
             return n
 
         resultado = expressao(1)
