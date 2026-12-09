@@ -1,0 +1,24 @@
+{
+ "_leia": "Códigos de ajuste da apuração do ICMS (Tabela 5.1.1 da UF) com tratamento conferido. 'credito_de_entrada': crédito lançado por ajuste (E111) que se vincula a mercadorias entradas e por isso segue a regra de estorno nas saídas isentas ou não tributadas. 'estorno_saidas_isentas': códigos de estorno de crédito por saída isenta/não tributada. Usado por scripts/rotinas/credito_ajuste_saidas_isentas.py. UF sem linha: rotina inaplicável.",
+ "credito_de_entrada": [
+  {
+   "uf": "RO",
+   "codigo": "RO020003",
+   "descricao": "Crédito Fiscal - Antecipado: guias de ICMS antecipado pagas e aproveitadas como crédito (VL_AJ_APUR = valor pago da guia, sem multa e juros; E112 com o número da guia)",
+   "fonte": "Manual de orientações da EFD da SEFIN-RO (anexo da IN 33/2018, consolidada até a IN 21/046), item 8 'Escrituração das guias de ICMS antecipado'; Tabela 5.1.1 de RO",
+   "conferido_em": "2026-11-29"
+  }
+ ],
+ "estorno_saidas_isentas": [
+  {
+   "uf": "RO",
+   "codigos": ["RO010017", "RO010018", "RO010019"],
+   "descricao": "Estorno de crédito do art. 47, I e II, do RICMS/RO; RO010019: estorno de crédito por saídas isentas ou não tributadas (RC 01/2020)",
+   "fonte": "Tabela 5.1.1 de RO (portal secundário buscadorncm.com.br/efd-icms-ipi/ro); RICMS/RO (Decreto 22.721/2018), art. 47, I",
+   "conferido_em": "2026-11-29"
+  }
+ ],
+ "fundamento_estorno": {
+  "RO": "RICMS/RO, art. 47, I: estorno do crédito sempre que a mercadoria entrada for objeto de saída não tributada ou isenta; Anexo I, Parte 3, item 18, Nota 6 (que dispensava o estorno do fabricante) revogada a partir de 01/01/2022 (Dec. 26.192/2021; Conv. ICMS 26/21)"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "_leia": "Benefícios de ICMS na saída interna (isenção CST 40/41) cujo direito depende do produto ou do destinatário. Uma linha por item de norma, conferida no texto oficial. UF sem linha: a regra não se aplica (nunca supõe a norma de outra UF). Usado por scripts/rotinas/beneficio_icms_saida.py.",
+ "beneficios": [
+  {
+   "id": "RO-AI-P3-18-T5-12",
+   "uf": "RO",
+   "produto": "milho",
+   "ncm_prefixos": ["1005"],
+   "descricao_regex": "^MILHO(?!.*QUIRERA)",
+   "destinatarios_admitidos": ["produtor", "cooperativa de produtores", "indústria de ração animal", "órgão oficial de fomento agropecuário do Estado"],
+   "inicio": "2018-01-01",
+   "fim": "2027-12-31",
+   "fonte": "RICMS/RO (Decreto 22.721/2018), Anexo I, Parte 3, item 18, e Parte 5, Tabela 5, item 12 (Convênio ICMS 100/97); prorrogado até 31/12/2027 pelo Decreto 31.618/2026 (Conv. ICMS 79/25)",
+   "texto": "Milho, quando destinado a produtor, a cooperativa de produtores, a indústria de ração animal ou a órgão oficial de fomento e desenvolvimento agropecuário vinculado ao Estado",
+   "conferido_em": "2026-11-29",
+   "arquivo_fonte": "homolog-dirigida/conferencia449_dir/ricms/t5.txt (Anexo I do RICMS/RO, sefin.ro.gov.br)"
+  }
+ ],
+ "rol": [
+  {
+   "id": "RO-AI-P3-18-T5-06-SAL",
+   "uf": "RO",
+   "familia": "sal",
+   "ncm_prefixos": ["2501"],
+   "admitido_se_descricao": "MINERALIZ",
+   "texto": "Tabela 5, item 06: '... sal mineralizado ...' (o sal comum não está no rol)",
+   "fonte": "RICMS/RO, Anexo I, Parte 5, Tabela 5, item 06"
+  },
+  {
+   "id": "RO-AI-P3-18-T5-06-QUIRERA",
+   "uf": "RO",
+   "familia": "quirera de milho",
+   "ncm_prefixos": ["1103", "1104"],
+   "descricao_regex": "QUIRERA|QUIRELA",
+   "admitido_se_descricao": "FARELO",
+   "texto": "Tabela 5, item 06: '... farelos ... de quirera de milho ...' (a quirera em si não está no rol; o milho do item 12 exige o destinatário)",
+   "fonte": "RICMS/RO, Anexo I, Parte 5, Tabela 5, item 06"
+  }
+ ],
+ "deducao_obrigatoria": [
+  {
+   "id": "RO-AI-P3-18-NOTA11",
+   "uf": "RO",
+   "norma_do_beneficio": "RICMS/RO, Anexo I, Parte 3, item 18",
+   "texto": "Nota 11. Para efeito de fruição do benefício previsto neste item, o estabelecimento vendedor deverá abater do preço da mercadoria o valor correspondente ao imposto dispensado, demonstrando-se expressamente na Nota Fiscal a respectiva dedução.",
+   "fonte": "RICMS/RO, Anexo I, Parte 3, item 18, Nota 11"
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "versao": "2026.12.04",
+ "fonte": "Padrão do Diego (04/12/2026, caso de referência): a evidência parte das consultas do BAT, com as tabelas dinâmicas; o SPED só valida o BAT. Pontos do mesmo assunto viram um item com evidência própria.",
+ "ordem": "Fontes do texto: apresentacao.assunto, título, id, consulta, descrição do cálculo; comparação sem acento e com _ como espaço. O primeiro assunto que casa vale; os mais específicos vêm antes.",
+ "assuntos": [
+  {
+   "id": "icms_base_credito",
+   "titulo": "ICMS na base dos créditos de PIS/COFINS",
+   "consultas_bat": [],
+   "padrao": "ICMS NAO EXCLUIDO|SEM A EXCLUSAO DO ICMS|ICMS NA BASE|COM ICMS NA BASE|ICMS DA BASE DO CREDITO"
+  },
+  {
+   "id": "combustivel",
+   "titulo": "Crédito sobre combustível",
+   "consultas_bat": [],
+   "padrao": "DIESEL|COMBUSTIV"
+  },
+  {
+   "id": "energia",
+   "titulo": "Crédito sobre energia elétrica",
+   "consultas_bat": [
+    "012"
+   ],
+   "padrao": "ENERG|\\bEN\\b|\\bC50[015]\\b"
+  },
+  {
+   "id": "frete",
+   "titulo": "Crédito sobre fretes",
+   "consultas_bat": [
+    "015"
+   ],
+   "padrao": "FRETE|\\bFR\\b|\\bD10[015]\\b|CT-?E\\b"
+  },
+  {
+   "id": "saidas_sem_debito",
+   "titulo": "Saídas sem débito de PIS/COFINS",
+   "consultas_bat": [
+    "011"
+   ],
+   "padrao": "VENDAS? (?:DE PRODUCAO )?COM|SAIDAS? COM|CST 0?9\\b|CST 99\\b|SUSPENS|NF-?E DE VENDA"
+  },
+  {
+   "id": "devolucao",
+   "titulo": "Devoluções de compra e venda",
+   "consultas_bat": [
+    "017"
+   ],
+   "padrao": "DEVOLU|\\bDEV\\b"
+  },
+  {
+   "id": "estorno_icms",
+   "titulo": "Estorno de crédito de ICMS",
+   "consultas_bat": [],
+   "padrao": "ESTORN"
+  },
+  {
+   "id": "imobilizado",
+   "titulo": "Crédito sobre ativo imobilizado",
+   "consultas_bat": [
+    "014"
+   ],
+   "padrao": "IMOBILIZ|\\bVEIC|\\bF1[23]0\\b|DEPRECIA|\\bIMOB|CAMINHO"
+  },
+  {
+   "id": "aluguel",
+   "titulo": "Crédito sobre aluguéis",
+   "consultas_bat": [],
+   "padrao": "ALUGUE"
+  },
+  {
+   "id": "servicos",
+   "titulo": "Crédito sobre serviços tomados",
+   "consultas_bat": [
+    "013"
+   ],
+   "padrao": "SERVICOS? TOMAD|\\bA1[07]0\\b|MANUTEN|LOCACAO DE MAQUIN|\\bLOC\\b"
+  },
+  {
+   "id": "exclusao_icms",
+   "titulo": "Exclusão do ICMS da base do PIS/COFINS",
+   "consultas_bat": [
+    "019",
+    "032"
+   ],
+   "padrao": "EXCLUSAO DO ICMS|TEMA ?69\\b|ICMS DA BASE DO PIS"
+  },
+  {
+   "id": "propria_base",
+   "titulo": "PIS/COFINS na própria base",
+   "consultas_bat": [
+    "024"
+   ],
+   "padrao": "PROPRIA BASE|TEMA ?1\\.?067"
+  },
+  {
+   "id": "importacao",
+   "titulo": "PIS/COFINS na importação",
+   "consultas_bat": [],
+   "padrao": "IMPORTA|\\bIMP\\b"
+  },
+  {
+   "id": "insumos_revenda",
+   "titulo": "Crédito sobre insumos e revenda",
+   "consultas_bat": [
+    "017"
+   ],
+   "padrao": "INSUMO|REVENDA|\\bINS\\b|EMBALAG|\\bBC NAO CRED|BASE (?:DE COMPRAS|DO CREDITO) REDUZIDA"
+  },
+  {
+   "id": "pat",
+   "titulo": "Programa de Alimentação do Trabalhador",
+   "consultas_bat": [],
+   "padrao": "\\bPAT\\b|ALIMENTACAO DO TRABALHADOR"
+  },
+  {
+   "id": "subvencao",
+   "titulo": "Subvenção e incentivos de ICMS",
+   "consultas_bat": [],
+   "padrao": "SUBVEN|\\bSUBV\\b|CREDITO FISCAL|\\bCF ?\\d{2}\\b|RESERVA DE INCENTIVO|INCENTIVOS? DE ICMS|CREDITO PRESUMIDO DE ICMS|BENEFICIO DE ICMS"
+  },
+  {
+   "id": "selic",
+   "titulo": "Selic sobre indébitos",
+   "consultas_bat": [],
+   "padrao": "SELIC"
+  },
+  {
+   "id": "saldo_negativo",
+   "titulo": "Saldo negativo de IRPJ/CSLL",
+   "consultas_bat": [],
+   "padrao": "SALDO NEGATIVO|\\bSN\\b"
+  },
+  {
+   "id": "pagamento_sem_causa",
+   "titulo": "Pagamentos sem causa",
+   "consultas_bat": [],
+   "padrao": "SEM CAUSA"
+  },
+  {
+   "id": "jcp",
+   "titulo": "Juros sobre capital próprio",
+   "consultas_bat": [],
+   "padrao": "\\bJCP\\b|JUROS SOBRE (?:O )?CAPITAL"
+  },
+  {
+   "id": "retencoes",
+   "titulo": "Retenções na fonte",
+   "consultas_bat": [],
+   "padrao": "RETENC|\\bIRRF|\\bIR DE APLICAC"
+  },
+  {
+   "id": "debito_aberto",
+   "titulo": "Débitos em aberto ou pagos a menor",
+   "consultas_bat": [],
+   "padrao": "SEM PAGAMENTO|PAGOS? A MENOR|EM ABERTO|EXIGIVEL|\\bSIEF\\b"
+  },
+  {
+   "id": "recolhimento_maior",
+   "titulo": "Recolhimento a maior",
+   "consultas_bat": [],
+   "padrao": "(?:RECOLH|PAG|COMPENS)\\w* (?:A |EM )?MAIOR|ACIMA DO DEBITO|INDEVID|DUPLIC|PAGOS? EM DARF E TAMBEM|\\bMAIOR\\b"
+  },
+  {
+   "id": "receitas_financeiras",
+   "titulo": "Receitas financeiras",
+   "consultas_bat": [],
+   "padrao": "RECEITAS? FINANCEIR|\\bREC FIN\\b"
+  },
+  {
+   "id": "ciap",
+   "titulo": "CIAP",
+   "consultas_bat": [],
+   "padrao": "\\bCIAP\\b"
+  }
+ ]
+}

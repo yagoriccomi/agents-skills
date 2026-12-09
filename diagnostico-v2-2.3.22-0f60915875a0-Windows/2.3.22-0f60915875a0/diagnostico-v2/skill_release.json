@@ -1,0 +1,16 @@
+{
+ "release": "v2-tickets-2.3.22",
+ "versao": "2.3.22",
+ "descricao": "Entrega por seleção WGM, atualização incremental, monetização e certificado de conferência local.",
+ "anterior": "v2-tickets-2.3.21",
+ "preserva_aceites_de": [
+  "2.3.18",
+  "2.3.19",
+  "2.3.20-p0",
+  "2.3.20",
+  "2.3.21"
+ ],
+ "base": "2.3.21 e candidata e128b6c",
+ "versionamento": "canônico",
+ "congelada_em": null
+}

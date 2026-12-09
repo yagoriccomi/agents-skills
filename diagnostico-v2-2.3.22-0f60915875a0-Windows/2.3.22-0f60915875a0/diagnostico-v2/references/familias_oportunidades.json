@@ -1,0 +1,727 @@
+{
+  "versao": 2,
+  "atualizado_em": "2026-11-18",
+  "leia": "Camada 2 do diagnóstico: famílias de oportunidade que TODA empresa tem de ter investigadas, com ou sem consulta do MA que as mostre. O gate (scripts/familias.py) exige um estado por família na especificação do cliente. Regras gerais, sem dado de cliente. 'requer' é lido por `familias.py propor` contra o `perfil` da especificação, só para sugerir inaplicabilidade; quem decide é o analista.",
+  "perfil_chaves": {
+    "irpj": [
+      "lucro_real",
+      "lucro_presumido",
+      "simples",
+      "imune_isenta"
+    ],
+    "pis_cofins": [
+      "cumulativo",
+      "nao_cumulativo",
+      "misto"
+    ],
+    "receita_servicos": [
+      true,
+      false
+    ],
+    "receita_mercadorias": [
+      true,
+      false
+    ],
+    "contribuinte_icms": [
+      true,
+      false
+    ],
+    "contribuinte_ipi": [
+      true,
+      false
+    ],
+    "folha": [
+      true,
+      false
+    ],
+    "cessao_mao_de_obra": [
+      true,
+      false
+    ]
+  },
+  "familias": [
+    {
+      "id": "RET_CONTRIB",
+      "grupo": "Retenções sofridas",
+      "titulo": "PIS, COFINS e CSLL retidos na fonte e não aproveitados",
+      "pergunta": "Tudo o que os tomadores retiveram foi deduzido da contribuição devida, compensado ou pedido? Sobrou saldo, inclusive em meses sem débito (alíquota zero, suspensão, isenção, base negativa)?",
+      "gatilho": "Receita de serviços a pessoas jurídicas, ou qualquer fornecimento a órgãos e estatais. Vale para os dois regimes de PIS/COFINS.",
+      "requer": {},
+      "fontes": [
+        "EFD-Contribuições: A100/A170 (retido na nota), F600 (retenção informada), M200/M600 (deduzido no mês), 1300/1700 (controle do saldo)",
+        "ECD: contas de tributos retidos a recuperar e baixa do cliente pelo valor líquido",
+        "DIRF, EFD-Reinf e informes das fontes pagadoras",
+        "PER/DCOMP e despachos decisórios (a Receita confere retenção por fonte ao analisar saldo negativo)"
+      ],
+      "cruzamento": "Retido × deduzido × saldo controlado × pedido em PER/DCOMP, por competência e por fonte pagadora. Separar por base legal da retenção (privada, órgão ou estatal federal, estadual/municipal com convênio).",
+      "contraprova": "A contabilidade registra a mesma retenção? O cliente pagou o valor líquido? A fonte declarou ou recolheu? Divergência entre fontes se investiga, não se relata.",
+      "nao_conta": "Retenção já deduzida, já compensada ou pedida, prescrita, de nota cancelada, ou destacada e não sofrida (cliente pagou o bruto).",
+      "vias": [
+        "deducao_escrituracao",
+        "compensacao",
+        "restituicao"
+      ],
+      "script": "retencoes_efd.py",
+      "exige_composicao": true,
+      "quantificacao": "Saldo = retido nas notas dos meses sem dedução, menos o deduzido depois e menos o que já foi levado a compensação ou restituição, inclusive por formulário e em processo (procure na contabilidade e na Situação Fiscal, não só no PER/DCOMP). Confira o transporte do saldo no controle, mês a mês."
+    },
+    {
+      "id": "RET_IRRF",
+      "grupo": "Retenções sofridas",
+      "titulo": "IRRF sofrido e não levado ao IRPJ ou ao saldo negativo",
+      "pergunta": "Todo o IRRF sofrido (serviços, órgãos públicos, aplicações financeiras, JCP recebido) entrou na apuração do IRPJ? O saldo negativo que ele gera foi pedido?",
+      "gatilho": "Lucro Real ou Presumido com receita sujeita a retenção ou com aplicações financeiras.",
+      "requer": {
+        "irpj": [
+          "lucro_real",
+          "lucro_presumido"
+        ]
+      },
+      "fontes": [
+        "ECF (registros de IRRF e apuração), DIRF e informes de rendimentos",
+        "ECD: contas de IRRF a recuperar",
+        "PER/DCOMP de saldo negativo e despachos decisórios"
+      ],
+      "cruzamento": "IRRF informado pelas fontes × IRRF usado na ECF × saldo negativo pedido, por ano e por fonte.",
+      "contraprova": "Rendimento correspondente foi oferecido à tributação? A retenção consta nos dados da Receita?",
+      "nao_conta": "IRRF já deduzido ou já componente de saldo negativo pedido; retenção sem o rendimento tributado; ano prescrito.",
+      "vias": [
+        "saldo_escritural",
+        "compensacao",
+        "restituicao"
+      ],
+      "exige_composicao": true
+    },
+    {
+      "id": "RET_INSS",
+      "grupo": "Retenções sofridas",
+      "titulo": "Retenção previdenciária de 11% não compensada nem restituída",
+      "pergunta": "A retenção de 11% sofrida nas notas foi toda deduzida das contribuições do mês? Sobrou saldo sem pedido de restituição?",
+      "gatilho": "Prestação de serviços com cessão de mão de obra ou empreitada.",
+      "requer": {
+        "cessao_mao_de_obra": [
+          true
+        ]
+      },
+      "fontes": [
+        "EFD-Reinf R-2020 (retenção sofrida)",
+        "DCTFWeb (dedução da retenção e saldo a pagar)",
+        "PER/DCOMP Web: pedidos de restituição de retenção já feitos e créditos reconhecidos"
+      ],
+      "cruzamento": "Retido na Reinf × deduzido na DCTFWeb × já pedido ou reconhecido, por competência.",
+      "contraprova": "O residual já está reservado em pedido anterior? A competência tem débito previdenciário que absorveria o saldo?",
+      "nao_conta": "Parcela já deduzida, já pedida, já reconhecida em outro pedido, ou prescrita.",
+      "vias": [
+        "restituicao",
+        "compensacao"
+      ],
+      "exige_composicao": true,
+      "quantificacao": "Retido menos deduzido, por competência, menos a parcela já reconhecida ou reservada em pedidos anteriores e as notas canceladas."
+    },
+    {
+      "id": "PAG_DUPLICIDADE",
+      "grupo": "Pagamentos indevidos",
+      "titulo": "Débito quitado duas vezes (DARF e compensação, ou dois pagamentos)",
+      "pergunta": "Algum débito foi pago em DARF e também incluído em compensação, ou pago duas vezes?",
+      "gatilho": "Empresa com histórico de PER/DCOMP ou com volume alto de DARF.",
+      "requer": {},
+      "fontes": [
+        "DCTF/DCTFWeb (débito e forma de quitação)",
+        "Comprovantes de arrecadação (DARF)",
+        "PER/DCOMP: débitos compensados e situação de cada declaração"
+      ],
+      "cruzamento": "Por tributo, código e período: débito declarado × DARF pago × débito compensado. Para cada DARF, conferir se já consta em pedido anterior.",
+      "contraprova": "Qual é a situação da compensação (em análise, homologada, não homologada)? O DARF está livre?",
+      "nao_conta": "Compensação não homologada (o débito não foi quitado por ela), DARF já usado em outro pedido, compensação homologada quando a tese é reaver o crédito usado nela.",
+      "vias": [
+        "restituicao",
+        "compensacao",
+        "retificacao_dcomp"
+      ],
+      "exige_composicao": true,
+      "quantificacao": "Débito a débito: guia livre mais compensação em análise. Liste todas as compensações do período com a situação de cada uma; homologada e não homologada ficam fora.",
+      "script": "quitacao_debitos.py"
+    },
+    {
+      "id": "PAG_A_MAIOR",
+      "grupo": "Pagamentos indevidos",
+      "titulo": "Pagamento acima do débito devido ou declarado",
+      "pergunta": "Há DARF pago em valor maior que o débito, ou débito declarado maior que o apurado na escrituração?",
+      "gatilho": "Qualquer empresa.",
+      "requer": {},
+      "fontes": [
+        "DCTF/DCTFWeb",
+        "Comprovantes de arrecadação",
+        "Apuração na escrituração (EFD-Contribuições, ECF, EFD ICMS/IPI)"
+      ],
+      "cruzamento": "Apurado × declarado × pago, por tributo e período (papéis da Central).",
+      "contraprova": "A diferença decorre de retificação pendente? O pagamento já foi alocado a outro débito ou pedido?",
+      "nao_conta": "Pagamento alocado, já pedido ou prescrito; diferença que some com a retificação correta.",
+      "vias": [
+        "restituicao",
+        "compensacao"
+      ],
+      "exige_composicao": true,
+      "quantificacao": "Só a guia livre: tire o que já consta de pedido ou restituição e some a família inteira antes de aplicar a materialidade.",
+      "script": "quitacao_debitos.py"
+    },
+    {
+      "id": "PAG_BASE_INDEVIDA",
+      "grupo": "Pagamentos indevidos",
+      "titulo": "Tributo pago sobre receita que não compõe a base",
+      "pergunta": "A empresa tributou receita que a lei exclui da base (receita financeira no regime cumulativo, receita isenta, de alíquota zero ou não tributada, vendas canceladas, exportação)?",
+      "gatilho": "Qualquer empresa; no cumulativo, olhar receitas que não são faturamento.",
+      "requer": {},
+      "fontes": [
+        "EFD-Contribuições (F100, M400/M800, receitas por CST)",
+        "ECD e DRE (contas de receita)",
+        "DARF e PER/DCOMP do período"
+      ],
+      "cruzamento": "Receita por natureza na contabilidade × base declarada × tributo efetivamente quitado no mês.",
+      "contraprova": "O tributo do mês foi de fato pago, ou foi quitado por compensação? Qual a situação dela?",
+      "nao_conta": "Parcela quitada por compensação não homologada, valor acima do principal pago, mês sem recolhimento.",
+      "vias": [
+        "restituicao",
+        "compensacao"
+      ],
+      "exige_composicao": true,
+      "quantificacao": "Só o que foi pago. O débito escriturado é teto, não valor: separe guia livre, compensação em análise, compensação decidida e débito em aberto.",
+      "script": "quitacao_debitos.py"
+    },
+    {
+      "id": "CRED_PISCOFINS_NC",
+      "grupo": "Créditos não aproveitados",
+      "titulo": "Créditos de PIS/COFINS não cumulativo não tomados, inclusive extemporâneos",
+      "pergunta": "Há insumo, energia, frete, aluguel, depreciação, estoque de abertura ou outro crédito admitido que a empresa não apropriou?",
+      "gatilho": "PIS/COFINS não cumulativo ou misto.",
+      "requer": {
+        "pis_cofins": [
+          "nao_cumulativo",
+          "misto"
+        ]
+      },
+      "fontes": [
+        "Consultas do MA de entradas e de apuração",
+        "EFD-Contribuições (blocos A, C, D, F e M)",
+        "ECD e controle do imobilizado"
+      ],
+      "cruzamento": "Entradas com direito a crédito × crédito escriturado × ajustes do bloco M.",
+      "contraprova": "A empresa já considerou o crédito em ajuste? A despesa é essencial ou relevante para a atividade?",
+      "nao_conta": "Crédito já apropriado ou ajustado, vedado por lei, ou fora do prazo.",
+      "vias": [
+        "deducao_escrituracao",
+        "ressarcimento",
+        "compensacao"
+      ],
+      "exige_composicao": false
+    },
+    {
+      "id": "CRED_ICMS",
+      "grupo": "Créditos não aproveitados",
+      "titulo": "Créditos de ICMS não tomados (entradas, ativo, energia, ST)",
+      "pergunta": "Há ICMS de entrada, de ativo imobilizado, de energia ou de substituição tributária a ressarcir que não foi aproveitado?",
+      "gatilho": "Contribuinte do ICMS.",
+      "requer": {
+        "contribuinte_icms": [
+          true
+        ]
+      },
+      "fontes": [
+        "Consultas do MA de ICMS",
+        "EFD ICMS/IPI (C100, C170, E110, E111, bloco G)",
+        "XML das notas de entrada"
+      ],
+      "cruzamento": "Entradas com destaque × crédito escriturado × CIAP.",
+      "contraprova": "A regra é a da UF da empresa? O bem ou a mercadoria é usado na atividade tributada?",
+      "nao_conta": "Crédito vedado na UF, já escriturado, ou decaído.",
+      "vias": [
+        "deducao_escrituracao",
+        "ressarcimento",
+        "saldo_escritural"
+      ],
+      "exige_composicao": false
+    },
+    {
+      "id": "CRED_IPI",
+      "grupo": "Créditos não aproveitados",
+      "titulo": "Créditos e saldo credor de IPI não aproveitados",
+      "pergunta": "Há crédito de IPI de entrada não escriturado ou saldo credor acumulado sem pedido de ressarcimento?",
+      "gatilho": "Contribuinte do IPI (industrial ou equiparado).",
+      "requer": {
+        "contribuinte_ipi": [
+          true
+        ]
+      },
+      "fontes": [
+        "Consultas do MA de IPI",
+        "EFD ICMS/IPI (E500 a E530)",
+        "PER/DCOMP de ressarcimento"
+      ],
+      "cruzamento": "Crédito das entradas × crédito escriturado × saldo credor × ressarcimento pedido.",
+      "contraprova": "A saída é tributada, isenta ou de alíquota zero (direito à manutenção do crédito)?",
+      "nao_conta": "Crédito já escriturado ou ressarcido; entrada sem direito a crédito.",
+      "vias": [
+        "deducao_escrituracao",
+        "ressarcimento",
+        "compensacao"
+      ],
+      "exige_composicao": false
+    },
+    {
+      "id": "SALDO_CONTABIL",
+      "grupo": "Saldos parados",
+      "titulo": "Tributos a recuperar no balanço sem uso nem pedido",
+      "pergunta": "Há saldo em contas de tributos a recuperar ou a compensar que está parado ou cresce sem baixa? De onde vem e por que não foi usado?",
+      "gatilho": "Qualquer empresa com ECD.",
+      "requer": {},
+      "fontes": [
+        "ECD (saldos e razão das contas de tributos a recuperar, por ano)",
+        "Escriturações fiscais e PER/DCOMP para achar a origem"
+      ],
+      "cruzamento": "Saldo contábil × crédito controlado na escrituração fiscal × pedidos feitos.",
+      "contraprova": "O saldo é crédito real (tem documento de origem) ou só resíduo contábil a baixar?",
+      "nao_conta": "Saldo sem origem documental, já pedido, ou prescrito. Saldo contábil não é crédito disponível enquanto não tiver origem fiscal comprovada.",
+      "vias": [
+        "compensacao",
+        "restituicao",
+        "deducao_escrituracao"
+      ],
+      "exige_composicao": true
+    },
+    {
+      "id": "SALDO_CREDITOS_FISCAIS",
+      "grupo": "Saldos parados",
+      "titulo": "Saldo negativo, saldo credor e créditos reconhecidos sem uso; pedidos parados ou negados por erro formal",
+      "pergunta": "Há saldo negativo ou crédito já reconhecido que a empresa esqueceu de usar? Há pedido parado, ou negado por erro que se corrige?",
+      "gatilho": "Empresa com PER/DCOMP, saldo negativo ou saldo credor.",
+      "requer": {},
+      "fontes": [
+        "Consulta de PER/DCOMP (situação e saldo de cada crédito)",
+        "Despachos decisórios e processos administrativos",
+        "ECF (saldo negativo por ano)"
+      ],
+      "cruzamento": "Crédito original × crédito reconhecido × débitos já compensados × saldo livre, por pedido.",
+      "contraprova": "O saldo livre já tem débito aplicado em declaração posterior? O motivo da negativa é formal ou de mérito?",
+      "nao_conta": "Crédito não reconhecido em discussão (é exposição, não crédito novo), saldo já comprometido, pedido prescrito.",
+      "vias": [
+        "compensacao",
+        "restituicao",
+        "retificacao_dcomp"
+      ],
+      "exige_composicao": true,
+      "quantificacao": "Saldo livre = crédito reconhecido menos débitos já aplicados em declarações posteriores. Saldo de pedido em discussão não conta."
+    },
+    {
+      "id": "CLASSIF_SAIDAS",
+      "grupo": "Classificação",
+      "titulo": "Tributação a maior nas saídas por erro de CST, NCM ou alíquota",
+      "pergunta": "Há saída tributada que a lei desonera (monofásico, alíquota zero, substituição tributária, isenção, suspensão)?",
+      "gatilho": "Venda de mercadorias ou receita com tratamento diferenciado por produto ou serviço.",
+      "requer": {},
+      "fontes": [
+        "Consultas do MA de saídas",
+        "EFD-Contribuições e EFD ICMS/IPI (itens por CST e NCM)",
+        "Tabelas oficiais de NCM e CST"
+      ],
+      "cruzamento": "CST e alíquota aplicados × tratamento legal do NCM ou do serviço × tributo pago.",
+      "contraprova": "O tributo foi efetivamente recolhido? O benefício exige condição que a empresa cumpre?",
+      "nao_conta": "Saída corretamente tributada, valor não recolhido, período prescrito.",
+      "vias": [
+        "restituicao",
+        "compensacao",
+        "economia_futura"
+      ],
+      "exige_composicao": false
+    },
+    {
+      "id": "CLASSIF_REGIME",
+      "grupo": "Classificação",
+      "titulo": "Receita ou contribuição enquadrada no regime errado",
+      "pergunta": "Alguma receita está no regime errado (cumulativo × não cumulativo, regime por atividade), ou a empresa paga por um regime quando outro, a que tem direito, é menor?",
+      "gatilho": "Qualquer empresa; especialmente as com receitas de naturezas diferentes.",
+      "requer": {},
+      "fontes": [
+        "EFD-Contribuições (0110, receitas por CST e alíquota)",
+        "ECF e cadastro (regime e forma de tributação)",
+        "Contratos e descrição da atividade"
+      ],
+      "cruzamento": "Natureza de cada receita × regime legal × regime aplicado.",
+      "contraprova": "A regra do regime é legal (lista de atividades da lei), e não escolha da empresa?",
+      "nao_conta": "Diferença que gera débito (isso é risco), período prescrito.",
+      "vias": [
+        "restituicao",
+        "compensacao",
+        "economia_futura"
+      ],
+      "exige_composicao": false
+    },
+    {
+      "id": "TESE_ICMS_BASE",
+      "grupo": "Exclusões de base",
+      "titulo": "ICMS na base do PIS/COFINS e teses derivadas",
+      "pergunta": "A empresa excluiu o ICMS destacado da base do PIS/COFINS em todo o período? Há derivadas aplicáveis (ICMS-ST, DIFAL, crédito presumido)?",
+      "gatilho": "Contribuinte do ICMS com receita tributada por PIS/COFINS.",
+      "requer": {
+        "contribuinte_icms": [
+          true
+        ]
+      },
+      "fontes": [
+        "Consultas do MA de saídas",
+        "EFD-Contribuições e EFD ICMS/IPI",
+        "Ações judiciais da empresa"
+      ],
+      "cruzamento": "ICMS destacado × base declarada × ajustes já feitos, depois do teste do desconto incondicional.",
+      "contraprova": "A exclusão já foi feita na escrituração ou em ajuste? A empresa tem ação própria e de que data?",
+      "nao_conta": "Período já excluído ou já recuperado; parcela alcançada pela modulação sem ação própria.",
+      "vias": [
+        "compensacao",
+        "restituicao",
+        "acao_judicial"
+      ],
+      "exige_composicao": false,
+      "verificacao_judicial": true
+    },
+    {
+      "id": "TESE_ISS_BASE",
+      "grupo": "Exclusões de base",
+      "titulo": "ISS na base do PIS/COFINS",
+      "pergunta": "A empresa mantém o ISS na base do PIS/COFINS? Quanto representa por competência, e o que já foi excluído ou pedido?",
+      "gatilho": "Receita de serviços sujeita ao ISS.",
+      "requer": {
+        "receita_servicos": [
+          true
+        ]
+      },
+      "fontes": [
+        "EFD-Contribuições (A100/A170, com o ISS da nota)",
+        "DRE e ECD",
+        "iss_avaliacao.json"
+      ],
+      "cruzamento": "ISS das notas × base declarada × exclusões já praticadas.",
+      "contraprova": "A empresa já exclui o ISS por conta própria? Então não há crédito novo, e o risco é dela.",
+      "nao_conta": "Competência em que a exclusão já foi feita; meses sem contribuição devida.",
+      "vias": [
+        "acao_judicial",
+        "compensacao"
+      ],
+      "script": "iss_base.py",
+      "exige_composicao": false,
+      "verificacao_judicial": true
+    },
+    {
+      "id": "TESE_PROPRIA_BASE",
+      "grupo": "Exclusões de base",
+      "titulo": "PIS e COFINS na própria base de cálculo",
+      "pergunta": "Quanto a empresa recolheu de PIS/COFINS sobre o próprio PIS/COFINS, só nos meses em que houve contribuição devida?",
+      "gatilho": "Qualquer empresa com PIS/COFINS devido sobre receita.",
+      "requer": {},
+      "fontes": [
+        "EFD-Contribuições (M200/M600 e M210/M610 por mês)",
+        "DARF e PER/DCOMP do período"
+      ],
+      "cruzamento": "Contribuição devida no mês × alíquota efetiva, excluídos os meses sem débito (alíquota zero, benefício, suspensão).",
+      "contraprova": "O cálculo usou só os meses e as receitas efetivamente tributados? O valor foi pago?",
+      "nao_conta": "Meses sem contribuição devida; competências que prescrevem antes de uma ação nova.",
+      "vias": [
+        "acao_judicial"
+      ],
+      "exige_composicao": false,
+      "quantificacao": "Parta da contribuição devida de cada mês na apuração, não da coluna da consulta. Fique só nos meses com contribuição e tire o que a empresa já exclui da base.",
+      "verificacao_judicial": true
+    },
+    {
+      "id": "TESE_OUTRAS",
+      "grupo": "Exclusões de base",
+      "titulo": "Outras teses e discussões do setor",
+      "pergunta": "Que teses administrativas e judiciais existem hoje para o setor e para os tributos desta empresa? Quais se aplicam ao que ela faz?",
+      "gatilho": "Toda empresa. A pesquisa é obrigatória: legislação, repetitivos e repercussão geral, soluções de consulta, por atividade.",
+      "requer": {},
+      "fontes": [
+        "Pesquisa de legislação e jurisprudência (com a fonte citada e a data)",
+        "Contexto da atividade (contexto.md)"
+      ],
+      "cruzamento": "Tese × fato da empresa que a sustenta × situação do julgamento.",
+      "contraprova": "A tese já foi decidida contra o contribuinte? Há modulação? A empresa tem o fato que a tese exige?",
+      "nao_conta": "Tese decidida contra o contribuinte sem modulação favorável; tese sem o fato correspondente na empresa.",
+      "vias": [
+        "acao_judicial",
+        "compensacao"
+      ],
+      "exige_composicao": false,
+      "verificacao_judicial": true
+    },
+    {
+      "id": "IRPJ_SELIC",
+      "grupo": "IRPJ e CSLL",
+      "titulo": "Selic de indébito e de créditos tributada no IRPJ e na CSLL",
+      "pergunta": "A empresa tributou a Selic recebida ou reconhecida sobre créditos tributários? A exclusão aumenta saldo negativo ainda aproveitável?",
+      "gatilho": "Lucro Real ou Presumido com restituição, compensação ou atualização de créditos no período.",
+      "requer": {
+        "irpj": [
+          "lucro_real",
+          "lucro_presumido"
+        ]
+      },
+      "fontes": [
+        "ECD (lançamentos de atualização de créditos)",
+        "ECF (parte A: adições e exclusões; apuração)",
+        "PER/DCOMP de origem de cada crédito atualizado e sua situação",
+        "PER/DCOMP de saldo negativo do ano (em análise ou já decidido)"
+      ],
+      "cruzamento": "Selic contabilizada, pedido a pedido × exclusão na ECF × imposto recalculado por ano × situação do saldo negativo do ano.",
+      "contraprova": "O crédito de origem foi reconhecido? O ano ainda admite aumentar o saldo negativo (pedido em análise), ou já tem decisão?",
+      "nao_conta": "Selic de crédito de origem não reconhecido; ano cujo saldo negativo já teve decisão; exclusão já feita.",
+      "vias": [
+        "saldo_escritural",
+        "compensacao",
+        "restituicao"
+      ],
+      "exige_composicao": true,
+      "quantificacao": "Abra a conta por pedido de origem; conte só a Selic de crédito reconhecido ou em análise, e só nos anos cujo saldo negativo ainda admite aumento. Recalcule o imposto do ano (prejuízo, adicional), sem aplicar alíquota cheia sobre o total."
+    },
+    {
+      "id": "IRPJ_SALDO_NEGATIVO",
+      "grupo": "IRPJ e CSLL",
+      "titulo": "Saldo negativo não apurado, subavaliado ou não pedido",
+      "pergunta": "Estimativas pagas, retenções e IRRF foram todos computados? O saldo negativo de cada ano foi pedido e pelo valor certo?",
+      "gatilho": "Lucro Real.",
+      "requer": {
+        "irpj": [
+          "lucro_real"
+        ]
+      },
+      "fontes": [
+        "ECF por ano (apuração, retenções, estimativas)",
+        "DCTF e DARF de estimativas",
+        "PER/DCOMP de saldo negativo"
+      ],
+      "cruzamento": "ECF × DCTF × DARF × PER/DCOMP, por ano e por tributo.",
+      "contraprova": "A estimativa compensada foi homologada? O saldo do ano já foi totalmente usado?",
+      "nao_conta": "Estimativa quitada por compensação não homologada; saldo já pedido; ano prescrito.",
+      "vias": [
+        "compensacao",
+        "restituicao"
+      ],
+      "script": "ecf_dctf_darf.py",
+      "exige_composicao": true
+    },
+    {
+      "id": "IRPJ_DEDUCOES_INCENTIVOS",
+      "grupo": "IRPJ e CSLL",
+      "titulo": "Deduções e incentivos não usados (PAT, JCP, depreciação acelerada, inovação, doações, prejuízo fiscal)",
+      "pergunta": "Que deduções e incentivos a empresa tinha direito de usar e não usou, ou usou abaixo do limite?",
+      "gatilho": "Lucro Real.",
+      "requer": {
+        "irpj": [
+          "lucro_real"
+        ]
+      },
+      "fontes": [
+        "ECF (parte A, parte B, incentivos)",
+        "ECD (patrimônio líquido, despesas de alimentação, imobilizado)",
+        "Folha e contratos, quando o incentivo depender deles"
+      ],
+      "cruzamento": "Limite legal de cada dedução × valor usado × imposto do ano.",
+      "contraprova": "O ano teve imposto a pagar para a dedução produzir efeito? A dedução retroativa é admitida ou só vale para frente?",
+      "nao_conta": "Dedução sem imposto para absorver; incentivo que só vale para o futuro (vira economia futura, não recuperação).",
+      "vias": [
+        "saldo_escritural",
+        "compensacao",
+        "economia_futura"
+      ],
+      "exige_composicao": false
+    },
+    {
+      "id": "IRPJ_ADICOES_EXCLUSOES",
+      "grupo": "IRPJ e CSLL",
+      "titulo": "Adições indevidas e exclusões não feitas no lucro real",
+      "pergunta": "Há adição sem base legal ou exclusão permitida que a empresa não fez (provisões revertidas, receitas não tributáveis, subvenções)?",
+      "gatilho": "Lucro Real.",
+      "requer": {
+        "irpj": [
+          "lucro_real"
+        ]
+      },
+      "fontes": [
+        "ECF (M300/M350 linha a linha, por ano)",
+        "ECD (contas de provisões e de receitas não operacionais)"
+      ],
+      "cruzamento": "Movimento contábil × adição ou exclusão declarada × regra legal.",
+      "contraprova": "A empresa faz a mesma exclusão em outros anos? O ano teve imposto ou saldo negativo afetado?",
+      "nao_conta": "Ajuste que só altera prejuízo fiscal sem efeito em imposto recuperável (registrar como efeito escritural).",
+      "vias": [
+        "saldo_escritural",
+        "compensacao"
+      ],
+      "exige_composicao": false
+    },
+    {
+      "id": "PREV_VERBAS",
+      "grupo": "Previdenciário e folha",
+      "titulo": "Contribuição patronal sobre verbas que não são remuneração",
+      "pergunta": "A empresa recolhe contribuição patronal, RAT e terceiros sobre verbas indenizatórias? Quais rubricas e quanto?",
+      "gatilho": "Empresa com folha de pagamento relevante.",
+      "requer": {
+        "folha": [
+          true
+        ]
+      },
+      "fontes": [
+        "Folha analítica por rubrica ou eSocial (S-1200, tabela de rubricas)",
+        "DCTFWeb e GFIP",
+        "Situação atual de cada tema nos tribunais (pesquisar; muda)"
+      ],
+      "cruzamento": "Rubrica × incidência declarada × situação do tema.",
+      "contraprova": "O tema está decidido a favor, contra ou pendente? Há modulação? A rubrica da empresa é a mesma verba do precedente?",
+      "nao_conta": "Verba cujo tema foi decidido contra o contribuinte; período alcançado por modulação.",
+      "vias": [
+        "compensacao",
+        "acao_judicial",
+        "economia_futura"
+      ],
+      "exige_composicao": false,
+      "verificacao_judicial": true
+    },
+    {
+      "id": "PREV_RAT_FAP_TERCEIROS",
+      "grupo": "Previdenciário e folha",
+      "titulo": "RAT, FAP, FPAS e contribuições de terceiros",
+      "pergunta": "O RAT corresponde à atividade preponderante de cada estabelecimento? O FAP está correto ou é contestável? O FPAS e as alíquotas de terceiros são os da atividade?",
+      "gatilho": "Empresa com folha de pagamento.",
+      "requer": {
+        "folha": [
+          true
+        ]
+      },
+      "fontes": [
+        "DCTFWeb e eSocial (S-1005: CNAE preponderante, RAT, FAP, FPAS)",
+        "Extrato do FAP",
+        "Folha por estabelecimento"
+      ],
+      "cruzamento": "CNAE preponderante por estabelecimento × RAT aplicado; FAP vigente × FAP calculável; FPAS × atividade.",
+      "contraprova": "O enquadramento é por estabelecimento? O prazo de contestação do FAP ainda corre (então é economia futura)?",
+      "nao_conta": "Tese de limite de base já decidida contra o contribuinte; FAP de ano já fechado sem contestação tempestiva.",
+      "vias": [
+        "compensacao",
+        "economia_futura",
+        "acao_judicial"
+      ],
+      "exige_composicao": false,
+      "verificacao_judicial": true
+    },
+    {
+      "id": "PREV_REGIME",
+      "grupo": "Previdenciário e folha",
+      "titulo": "Regime de contribuição previdenciária mais vantajoso (folha × receita bruta) e benefícios da atividade",
+      "pergunta": "A empresa tinha direito a contribuir sobre a receita bruta ou a outro regime mais leve, e qual seria a diferença?",
+      "gatilho": "Atividade listada na lei da contribuição sobre a receita bruta, ou com regime previdenciário próprio.",
+      "requer": {
+        "folha": [
+          true
+        ]
+      },
+      "fontes": [
+        "Lei vigente em cada ano (lista de atividades)",
+        "DCTFWeb e EFD-Reinf",
+        "Receita bruta por atividade"
+      ],
+      "cruzamento": "Contribuição paga × contribuição no regime alternativo, por ano.",
+      "contraprova": "A opção era irretratável no ano? Então o passado não se recupera: é economia futura.",
+      "nao_conta": "Ano em que a opção não era possível ou já estava feita.",
+      "vias": [
+        "economia_futura",
+        "compensacao"
+      ],
+      "exige_composicao": false
+    },
+    {
+      "id": "PREV_PAGAMENTOS",
+      "grupo": "Previdenciário e folha",
+      "titulo": "Recolhimento previdenciário a maior e créditos previdenciários sem uso",
+      "pergunta": "Há GPS ou DARF previdenciário pago a maior, ou crédito previdenciário reconhecido e não usado?",
+      "gatilho": "Empresa com folha de pagamento.",
+      "requer": {
+        "folha": [
+          true
+        ]
+      },
+      "fontes": [
+        "DCTFWeb (débitos, deduções, créditos vinculados)",
+        "Comprovantes de arrecadação",
+        "PER/DCOMP Web previdenciário"
+      ],
+      "cruzamento": "Débito × deduções × pagamento × créditos vinculados, por competência.",
+      "contraprova": "O crédito usado em compensação foi reconhecido? Compensação não reconhecida é exposição, não crédito.",
+      "nao_conta": "Crédito não reconhecido; pagamento já alocado ou pedido.",
+      "vias": [
+        "compensacao",
+        "restituicao"
+      ],
+      "exige_composicao": true
+    },
+    {
+      "id": "BENEF_FISCAL",
+      "grupo": "Benefícios e regimes especiais",
+      "titulo": "Benefício fiscal ou regime especial aplicável e não usado, ou usado só em parte",
+      "pergunta": "Que benefícios setoriais, regionais e regimes especiais alcançam a atividade? A empresa usa? Se usa, que efeitos correlatos o benefício produz (retenção sem débito para absorver, crédito mantido, saldo acumulado)?",
+      "gatilho": "Toda empresa: conferir os cenários setoriais do contexto da atividade.",
+      "requer": {},
+      "fontes": [
+        "Contexto da atividade (cenários do setor)",
+        "Escriturações (CST, alíquotas, ajustes)",
+        "Atos de habilitação e processos"
+      ],
+      "cruzamento": "Requisitos do benefício × fatos da empresa × tratamento aplicado na escrituração.",
+      "contraprova": "O benefício já usado e em discussão é decisão da empresa: constatar em uma linha e seguir para os efeitos que geram crédito.",
+      "nao_conta": "Benefício sem requisito cumprido; período fora da vigência.",
+      "vias": [
+        "restituicao",
+        "compensacao",
+        "economia_futura",
+        "deducao_escrituracao"
+      ],
+      "exige_composicao": false
+    },
+    {
+      "id": "ACESSORIOS",
+      "grupo": "Acessórios",
+      "titulo": "Multa e juros pagos indevidamente e atualização de créditos não aplicada",
+      "pergunta": "Há multa de mora paga em pagamento espontâneo, juros calculados a maior, ou crédito próprio sem a atualização a que tem direito?",
+      "gatilho": "Empresa com pagamentos em atraso, parcelamentos, ou créditos pedidos há mais de um ano.",
+      "requer": {},
+      "fontes": [
+        "Comprovantes de arrecadação (principal, multa e juros)",
+        "DCTF e datas de vencimento",
+        "PER/DCOMP e datas de protocolo"
+      ],
+      "cruzamento": "Vencimento × pagamento × acréscimos cobrados × regra do acréscimo.",
+      "contraprova": "Houve declaração do débito antes do pagamento (afasta a denúncia espontânea)?",
+      "nao_conta": "Acréscimo devido; pagamento prescrito.",
+      "vias": [
+        "restituicao",
+        "compensacao"
+      ],
+      "exige_composicao": false
+    },
+    {
+      "id": "ECONOMIA_FUTURA",
+      "grupo": "Economia futura",
+      "titulo": "Redução da carga daqui para frente",
+      "pergunta": "O que a empresa pode mudar para pagar menos a partir de agora (regime, incentivos, classificação, aproveitamento mensal de créditos e retenções)?",
+      "gatilho": "Toda empresa. Não é recuperação: fica fora do total de créditos e é apresentada por ano.",
+      "requer": {},
+      "fontes": [
+        "Resultado das demais famílias (o que não se recupera do passado costuma valer para o futuro)",
+        "Projeção com base nos últimos 12 meses"
+      ],
+      "cruzamento": "Carga atual × carga com a mudança, por ano.",
+      "contraprova": "A mudança depende de opção com prazo, de habilitação ou de decisão da empresa?",
+      "nao_conta": "Valor passado (isso é recuperação e pertence a outra família).",
+      "vias": [
+        "economia_futura"
+      ],
+      "exige_composicao": false
+    }
+  ]
+}

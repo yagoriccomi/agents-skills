@@ -1,0 +1,43 @@
+{
+ "versao": "2026.11.29",
+ "fonte": "Pesquisa no texto oficial de cada UF (29/11/2026). 'nao_confirmado' = período sem norma lida: a rotina usa a base simples como valor e a dupla como teto, e o indício diz que o método não foi confirmado.",
+ "metodos": {
+  "base_simples": "valor × (interna − interestadual)",
+  "base_dupla": "[(valor − ICMS de origem) / (1 − interna)] × interna − ICMS de origem (LC 87/1996, art. 13, § 1º, com a LC 190/2022)",
+  "por_dentro_sem_excluir": "[valor / (1 − interna)] × interna − ICMS de origem (SC e GO: divide sem tirar antes o ICMS de origem)"
+ },
+ "ufs": {
+  "RO": [{"inicio": "2016-01", "fim": "2022-03", "metodo": "base_simples", "dispositivo": "RICMS-RO (Dec. 22.721/2018), redação anterior ao Dec. 27.901/2023"},
+         {"inicio": "2022-04", "fim": null, "metodo": "base_dupla", "dispositivo": "RICMS-RO art. 15, VIII, c, e § 2º; art. 16; Lei 688/1996, art. 18 (Dec. 27.901/2023, retroativo a 01/04/2022)",
+          "simples_nacional": "paga (Anexo VIII, art. 9º, VII e VIII)"}],
+  "MG": [{"inicio": "2018-01", "fim": null, "metodo": "base_dupla", "dispositivo": "Lei 6.763/1975, art. 13, § 1º-A (Lei 22.796/2017, efeitos de 29/12/2017); RICMS/2023 art. 12, VI, a",
+          "simples_nacional": "sem exclusão no art. 12, VI"},
+         {"inicio": "2016-01", "fim": "2017-12", "metodo": "nao_confirmado", "dispositivo": "anterior à Lei 22.796/2017 não lido"}],
+  "RJ": [{"inicio": "2016-01", "fim": null, "metodo": "base_dupla", "dispositivo": "Lei 2.657/1996, art. 4º, VI, c/c art. 5º, I (cálculo por dentro); início do método não confirmado",
+          "confirmacao": "parcial"}],
+  "RS": [{"inicio": "2016-08", "fim": null, "metodo": "base_dupla", "dispositivo": "IN DRP 45/1998, Tít. I, Cap. III, item 10.1 (IN RE 039/2016); RICMS Livro I art. 16, I, f, nota 01",
+          "excecao": "não é devido se a operação interna for isenta"},
+         {"inicio": "2016-01", "fim": "2016-07", "metodo": "nao_confirmado", "dispositivo": "anterior à IN RE 039/2016 não lido"}],
+  "SP": [{"inicio": "2016-01", "fim": "2022-03-13", "metodo": "base_simples", "dispositivo": "Lei 6.374/1989, art. 24, VI, redação anterior à Lei 17.470/2021"},
+         {"inicio": "2022-03-14", "fim": null, "metodo": "base_dupla", "dispositivo": "Lei 6.374/1989, art. 24, VI (Lei 17.470/2021); RICMS arts. 37, VI, 49 e 117",
+          "simples_nacional": "paga em base simples, sem incluir o ICMS de destino (RC 25982/2022)"}],
+  "PR": [{"inicio": "2017-01", "fim": null, "metodo": "base_simples", "dispositivo": "RICMS-PR (Dec. 7.871/2017) art. 8º, IX, e § 3º, II",
+          "simples_nacional": "paga (Anexo XI, art. 5º, V)"}],
+  "SC": [{"inicio": "2016-01", "fim": "2022-03-01", "metodo": "base_simples", "dispositivo": "RICMS-SC art. 9º, VII, redação anterior ao Dec. 1.857/2022"},
+         {"inicio": "2022-03-02", "fim": null, "metodo": "por_dentro_sem_excluir", "dispositivo": "RICMS-SC art. 9º, VII, §§ 3º e 7º (Dec. 1.857/2022)",
+          "excecao": "dispensa só para máquinas do Conv. 52/91"}],
+  "GO": [{"inicio": "2016-01", "fim": null, "metodo": "por_dentro_sem_excluir", "dispositivo": "RCTE art. 65, III; CTE art. 19, IV (redação do Dec. 10.611/2024 retroage a 05/04/2022)"}],
+  "MT": [{"inicio": "2016-01", "fim": "2023-12", "metodo": "base_simples", "dispositivo": "RICMS-MT art. 72, IX, redação anterior ao Dec. 649/2023"},
+         {"inicio": "2024-01", "fim": null, "metodo": "base_dupla", "dispositivo": "RICMS-MT art. 72, IX, e § 5º-A, II; art. 96, §§ 1º e 1º-A (Dec. 649/2023)",
+          "excecao": "produtor rural paga (Consultas 004/2025 e 070/2025)"}],
+  "BA": [{"inicio": "2016-01", "fim": "2017-12-21", "metodo": "nao_confirmado", "dispositivo": "2016-2017: base de origem com o DIFAL embutido (método próprio, não parametrizado)"},
+         {"inicio": "2017-12-22", "fim": null, "metodo": "base_dupla", "dispositivo": "Lei 7.014/1996, art. 17, XI, b, § 6º e § 13, II (Lei 13.816/2017)",
+          "excecao": "ME/EPP dispensadas só no ativo (RICMS-BA art. 272, I, a, 2)"}],
+  "ES": [{"inicio": "2016-01", "fim": "2022-12", "metodo": "base_simples", "dispositivo": "Lei 7.000/2001, art. 11, IX, redação anterior à Lei 11.623/2022"},
+         {"inicio": "2023-01", "fim": null, "metodo": "base_dupla", "dispositivo": "Lei 7.000/2001, art. 11, IX, a e b, e § 8º (Lei 11.623/2022; cobrança desde 01/01/2023)",
+          "excecao": "diferimento para máquinas do processo produtivo (art. 179, IV)"}],
+  "PA": [{"inicio": "2016-01", "fim": null, "metodo": "nao_confirmado", "dispositivo": "Lei 8.315/2015 (base dupla) diverge do RICMS-PA art. 35 (base simples): decisão jurídica pendente"}],
+  "TO": [{"inicio": "2016-01", "fim": "2022-02", "metodo": "nao_confirmado", "dispositivo": "2016 a fev/2022: base de origem com o DIFAL embutido (método próprio, não parametrizado)"},
+         {"inicio": "2022-03", "fim": null, "metodo": "base_dupla", "dispositivo": "Lei 1.287/2001, art. 22, XVI, a e b, §§ 7º e 8º (MP 29/2021; Lei 3.943/2022)"}]
+ }
+}
