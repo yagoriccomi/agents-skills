@@ -35,6 +35,14 @@ class TestConferidor(unittest.TestCase):
                 self.assertIn('a grade não aponta para a célula de cálculo desta aba',
                               _conferir(quadro, formula=formula))
 
+    def test_resultado_no_alvo_sem_cache(self):
+        quadro = {'B6': 'Período', 'C6': '2025', 'C7': '=1+1'}
+        for formula, valido in [('=CELL("address",C7)', False), ('="C7"', False),
+                                ('=1+1', True), ('=$C$7', True)]:
+            with self.subTest(formula=formula):
+                motivos = _conferir(dict(quadro, D12=formula), alvo='D12')
+                self.assertEqual(motivos, [] if valido else ['resultado não numérico ou não verificável em D12'])
+
     def test_periodo_na_linha_6_passa(self):
         quadro = {'D12': '=1+1', 'B6': 'Período', 'C6': '2025'}
         self.assertIn('sem tabela dinâmica e sem tabela mensal em colunas', _conferir(quadro, alvo='D12'))
