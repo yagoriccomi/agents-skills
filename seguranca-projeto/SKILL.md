@@ -44,7 +44,7 @@ O checklist completo por plataforma, as bibliotecas de blindagem e os comandos d
 
 ## Fluxo
 
-1. **Delimitar.** Diga em uma linha o escopo e a plataforma. Se o pedido não der o escopo e o repositório for grande, pergunte uma vez, junto com qualquer outra decisão que seja do usuário.
+1. **Delimitar.** Diga em uma linha o escopo e a plataforma. Se o pedido não der o escopo e o repositório for grande, pergunte uma vez, junto com qualquer outra decisão que seja do usuário, pela skill `perguntas-simples`.
 2. **Reconhecer.** Leia o código do escopo e o que ele usa: autenticação e autorização, entrada do usuário, acesso a dados, segredos e configuração. Busque os padrões perigosos por texto antes de ler arquivo inteiro.
 3. **Verificar.** As cinco causas que o escopo alcança, depois os itens da plataforma. Para cada brecha, registre a evidência e como um atacante a exploraria.
 4. **Dependências e segredos**, se o escopo incluir: um scan de CVE da stack (ex.: `npm audit --omit=dev`, `pip-audit`, `osv-scanner -r .`) e um de segredos (`gitleaks detect --source . --redact`). Uma vez cada.

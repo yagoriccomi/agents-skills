@@ -14,7 +14,7 @@ Audite o código que foi pedido e entregue um relatório por gravidade, com evid
 3. **Gravidade técnica e legal.** `console.log(user.cpf)` é trivial tecnicamente e crítico pela LGPD. Pese as duas dimensões antes de classificar.
 4. **Audite, não conserte.** O produto é o relatório com o "como corrigir". Aplique correção só se o usuário pedir.
 5. **Etapa cara roda uma vez.** Scan de dependências, busca no histórico do Git e suíte de testes: uma execução por auditoria, e só quando o escopo precisa. Em diff ou PR, não rode.
-6. **Sem pergunta que o código responde.** Stack, banco e estrutura você lê. Decisão que é do usuário vai em um lote único.
+6. **Sem pergunta que o código responde.** Stack, banco e estrutura você lê. Decisão que é do usuário vai em um lote único, pela skill `perguntas-simples`.
 
 ## O que auditar
 
