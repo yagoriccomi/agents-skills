@@ -9,7 +9,10 @@ com --marcar, ganha cor laranja e uma linha na aba `Fora do padrão` (pelo Excel
 
 Uso: python conferir_padrao_wgm.py "<planilha.xlsx>" [--marcar]
 """
+import operator
+import math
 import posixpath
+from xml.etree import ElementTree as ET
 import re
 import sys
 import zipfile
@@ -36,7 +39,8 @@ def _abas(z):
         nome = unescape(re.search(r'\bname="([^"]*)"', s).group(1))
         rid = re.search(r'\br:id="([^"]+)"', s).group(1)
         abas.append((nome, 'state="' not in s or 'state="visible"' in s, alvo[rid]))
-    nomes = {unescape(n): unescape(v) for n, v in re.findall(r'<definedName\b[^>]*\bname="([^"]+)"[^>]*>([^<]*)<', wb)}
+    nomes = {(n.get('localSheetId'), n.attrib['name'].casefold()): n.text or ''
+             for n in ET.fromstring(wb).findall('{*}definedNames/{*}definedName')}
     return abas, nomes
 
 
@@ -77,6 +81,89 @@ def _tem_formula(xml, celula):
     return bool(m and '<f' in m.group(1))
 
 
+_TOKEN = re.compile(r'\s*(\$?[A-Z]{1,3}\$?[1-9][0-9]*|[0-9]{1,15}|[-+*/()])', re.I | re.ASCII)
+_OP = {'+': operator.add, '-': operator.sub, '*': operator.mul, '/': operator.floordiv}
+_PRECEDENCIA = {'+': 1, '-': 1, '*': 2, '/': 2}
+
+
+def _resultado_numerico(cell, celulas):
+    passos = 0
+
+    def finito(n):
+        if not math.isfinite(n):
+            raise ValueError
+        return n
+
+    def valor(c, caminho):
+        if c is None or c.get('t', 'n') != 'n' or c.get('r') in caminho or len(caminho) >= 16:
+            raise ValueError
+        cache = c.findtext('{*}v')
+        if cache:
+            if re.fullmatch(r'[+-]?[0-9]{1,15}', cache):
+                return int(cache)
+            return finito(float(cache))
+        formula = (c.findtext('{*}f') or '').strip()
+        if len(formula) > 512:
+            raise ValueError
+        caminho = caminho | {c.get('r')}
+        pos = 0
+
+        def proximo():
+            nonlocal pos, passos
+            if pos == len(formula):
+                return ''
+            m = _TOKEN.match(formula, pos)
+            passos += 1
+            if not m or passos > 128:
+                raise ValueError
+            pos = m.end()
+            return m[1].upper()
+
+        token = proximo()
+
+        def expressao(minimo):
+            nonlocal token
+            atual, token = token, proximo()
+            if atual in ('+', '-'):
+                n = expressao(4)
+                if not isinstance(n, int):
+                    raise ValueError
+                if atual == '-':
+                    n = -n
+            elif atual == '(':
+                n = expressao(1)
+                if token != ')':
+                    raise ValueError
+                token = proximo()
+            elif atual.startswith('$') or atual[:1].isalpha():
+                n = valor(celulas.get(atual.replace('$', '')), caminho)
+            else:
+                n = int(atual)
+            while _PRECEDENCIA.get(token, 0) >= minimo:
+                op, token = token, proximo()
+                direita = expressao(_PRECEDENCIA[op] + 1)
+                # ponytail: fora dos inteiros exatos de até 15 dígitos, exigir cache do Excel.
+                if not isinstance(n, int) or not isinstance(direita, int):
+                    raise ValueError
+                if op == '/' and (not direita or n % direita):
+                    raise ValueError
+                n = _OP[op](n, direita)
+                if abs(n) >= 10**15:
+                    raise ValueError
+            return n
+
+        resultado = expressao(1)
+        if token:
+            raise ValueError
+        return resultado
+
+    try:
+        valor(cell, set())
+        return True
+    except (ArithmeticError, ValueError):
+        return False
+
+
 def conferir(arquivo):
     """Devolve [(aba, [motivos])] das abas de evidência visíveis; lista de motivos vazia = no padrão."""
     with zipfile.ZipFile(arquivo) as z:
@@ -85,6 +172,25 @@ def conferir(arquivo):
         grade = next((p for n, _, p in abas if n.casefold() == 'oportunidades e riscos'), None)
         grade = grade or next((p for n, _, p in abas if n.casefold() == 'resumo'), None)
         formulas = [unescape(f) for f in re.findall(r'<f\b[^>]*>([^<]*)</f>', z.read(grade).decode('utf-8'))] if grade else []
+        # O WGM usa +referência; o montador usa ROUND(referência,2).
+        # Valide o operando inteiro, nunca um endereço encontrado dentro de texto.
+        operandos = []
+        for formula in formulas:
+            f = formula.strip().removeprefix('+').strip()
+            arred = re.fullmatch(r'ROUND\(\s*(.*?)\s*,\s*2\s*\)', f, re.I | re.S)
+            operandos.append(arred[1] if arred else f)
+        escopo = next((str(i) for i, (_, _, p) in enumerate(abas) if p == grade), None)
+        locais = {}
+        for i, (aba, _, _) in enumerate(abas):
+            locais["'" + aba.casefold().replace("'", "''") + "'"] = str(i)
+            locais[aba.casefold()] = str(i)
+        vinculos = []
+        for op in operandos:
+            aba, qualificado, chave = op.casefold().rpartition('!')
+            if qualificado:
+                vinculos.append(nomes.get((locais[aba], chave), op) if aba in locais else op)
+            else:
+                vinculos.append(nomes.get((escopo, chave), nomes.get((None, chave), op)))
         res, seq = [], {'': 0, 'R': 0}
         ss = z.read('xl/sharedStrings.xml').decode('utf-8') if 'xl/sharedStrings.xml' in z.namelist() else ''
         textos = [unescape(re.sub(r'<[^>]+>', '', t)) for t in re.findall(r'<si>(.*?)</si>', ss, flags=re.S)]
@@ -108,14 +214,21 @@ def conferir(arquivo):
             if not dinamica and mensal is None:
                 motivos.append('sem tabela dinâmica e sem tabela mensal em colunas')
             ref = "'" + nome.replace("'", "''") + "'!"
-            usadas = [v for k, v in nomes.items() if any(re.search(r'(?<![\w.])' + re.escape(k) + r'(?![\w.])', f, re.I) for f in formulas)]
-            alvos = [a + b for f in formulas + usadas for a, b in re.findall(re.escape(ref) + r'\$?([A-Z]+)\$?(\d+)', f)]
-            calculo = [c for c in alvos if re.fullmatch(r'[A-Z]+\d+', c) and c != 'A1']
+            endereco = re.compile(re.escape(ref) + r'\$?([A-Z]+)\$?(\d+)', re.I)
+            calculo = [c for v in vinculos if (m := endereco.fullmatch(v))
+                       if (c := (m[1] + m[2]).upper()) != 'A1']
             if not calculo:
                 motivos.append('a grade não aponta para a célula de cálculo desta aba')
             # na tabela mensal o achado pode ser o saldo do último mês, lido da escrituração (WGM `09. Saldo Credor de ICMS`!BI20)
-            elif not any(_tem_formula(xml, c) or re.match(r'[A-Z]+', c).group() in (mensal or ()) for c in calculo):
-                motivos.append(f'valor do achado digitado em {calculo[0]} (sem fórmula)')
+            else:
+                celulas = {c.get('r'): c for c in ET.fromstring(xml).iterfind('.//{*}sheetData/{*}row/{*}c')}
+                candidatos = [cell for addr in calculo if (cell := celulas.get(addr)) is not None
+                              if cell.find('{*}f') is not None
+                              or re.match(r'[A-Z]+', addr).group() in (mensal or ())]
+                if not candidatos:
+                    motivos.append(f'valor do achado digitado em {calculo[0]} (sem fórmula)')
+                elif not any(_resultado_numerico(cell, celulas) for cell in candidatos):
+                    motivos.append(f'resultado não numérico ou não verificável em {calculo[0]}')
             res.append((nome, motivos))
         return res
 
