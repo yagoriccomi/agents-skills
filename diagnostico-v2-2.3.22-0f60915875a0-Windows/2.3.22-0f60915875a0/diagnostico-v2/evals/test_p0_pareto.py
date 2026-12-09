@@ -405,3 +405,16 @@ def test_rv_legado_sem_identidade_bloqueia(tracker):
              {'RV-P1': {'estado': 'resolvido', 'evidencia': 'tratava de outro item'}}})
     assert T._checar_verificacao_93(tracker)
     assert encerramento.bloqueios_aprovacao(tracker.cli)
+
+
+def test_ambiente_worker_sem_perfil_de_provedor_herdado():
+    env = {'PATH': 'x', 'CLAUDE_CODE_USE_OPENAI': '1', 'ANTHROPIC_DEFAULT_SONNET_MODEL': 'cc/x',
+           'CLAUDE_CODE_PROVIDER_PROFILE_ENV_APPLIED': '1', 'OPENCLAUDE_HEAP_RELAUNCHED': '1', 'CLAUDECODE': '1'}
+    assert E.ambiente_worker('claude', env) == {'PATH': 'x', 'CLAUDECODE': '1'}
+
+
+def test_worker_morto_antes_do_registro_nao_quebra(tracker):
+    p = subprocess.Popen([sys.executable, '-c', 'pass'])
+    p.wait()
+    C.registrar_worker('01', p)
+    C.ativos_da_rodada()

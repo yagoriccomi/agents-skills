@@ -114,6 +114,9 @@ def selecionar(modelo='', esforco='low', esperado=None, env=None):
 
 def ambiente_worker(fornecedor, env):
     outro = ('ANTHROPIC_', 'CLAUDE_') if fornecedor == 'codex' else ('CODEX_', 'OPENAI_')
+    # Sessão-mãe OpenClaude exporta perfil de provedor (CLAUDE_CODE_USE_OPENAI, modelos cc/...);
+    # herdado, o CLI nativo pede modelo inexistente (404) e morre antes do registro.
+    outro += ('OPENCLAUDE_', 'ANTHROPIC_DEFAULT_', 'CLAUDE_CODE_USE_', 'CLAUDE_CODE_PROVIDER_')
     return {k: v for k, v in env.items() if not k.startswith(outro) and k not in VARIAVEIS_API}
 
 

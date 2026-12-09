@@ -394,7 +394,9 @@ def conferir(tr, nn) -> list:
         ass = str(r.get('assinatura') or '')[:12]
         if not ass:
             falhas.append(f'DEVOLUCAO_SEM_VINCULO: {rot}: a resposta não diz a assinatura da instrução que responde')
-        elif ass != _assinatura(x):
+        elif ass != _assinatura(x) and not (x['tipo'] == 'adr' and ass in entregues
+                                            and x['origem'] in map(str, r.get('evidencia') or [])):
+            # ADR reescrito pelo próprio ticket (citado como evidência da resposta) muda o hash; não é instrução nova.
             falhas.append(f'DEVOLUCAO_RESPOSTA_DESATUALIZADA: {rot}: a resposta é da assinatura {ass}, e a instrução vigente '
                           f'é {_assinatura(x)} (mudou depois da resposta); responda à versão vigente')
         elif entregues and ass not in entregues:
