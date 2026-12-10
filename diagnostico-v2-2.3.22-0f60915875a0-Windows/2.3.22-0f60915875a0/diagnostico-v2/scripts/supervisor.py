@@ -765,7 +765,7 @@ def prompt_de(tr: T.Tracker, nns: list, papel: str, retomar_sessao=None, orienta
                    'Registre conciliacao em cada item da carteira das famílias indicadas.')
     if papel == 'executor':
         prompt += ('\nPara registrar respostas a pontos vigentes, prepare respostas.json. '
-                   'Após finalizar as saídas, execute `python tickets.py registrar-tratamento CLIENTE NN respostas.json` '
+                   'Após finalizar as saídas, execute ' + INS.REGISTRAR + ' '
                    'antes do aceite. Não edite tratamento.json diretamente.')
     if recibo is None:
         INS.registrar_entrega(tr, nns, f'{modalidade}:{papel}', manifesto, prompt)

@@ -112,7 +112,8 @@ class TestBonella112(unittest.TestCase):
             prompt = S.prompt_de(self.tr, ['14'], 'executor', **kw)
             for trecho in ('rodada 2', 'RC-R14_CAFE', 'ADR0016', 'tratamento.json'):
                 self.assertIn(trecho, prompt, f'{nome}: falta "{trecho}"')
-            self.assertIn('python tickets.py registrar-tratamento CLIENTE NN respostas.json', prompt)
+            self.assertIn(INS.REGISTRAR, prompt)
+            self.assertNotIn('python tickets.py', prompt)
             self.assertIn('Não edite tratamento.json diretamente', prompt)
             self.assertNotIn('registre as instruções vigentes em tratamento.json', prompt)
             if kw.get('orientacao'):

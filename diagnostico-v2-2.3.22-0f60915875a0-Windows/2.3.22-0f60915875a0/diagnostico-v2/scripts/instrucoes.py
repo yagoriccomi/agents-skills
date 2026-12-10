@@ -206,7 +206,10 @@ def pontos(tr, nn) -> list:
     return [p for x in vigentes(tr, nn) if not x['substituida_por'] for p in x['pontos']]
 
 
-FORMATO = ('Prepare respostas.json e registre com `python tickets.py registrar-tratamento CLIENTE NN respostas.json` '
+# caminho absoluto e `.`: o worker roda na raiz do cliente, onde não há tickets.py (449, 10/12/2026)
+REGISTRAR = f'`python "{Path(__file__).resolve().parent / "tickets.py"}" registrar-tratamento . NN respostas.json`'
+
+FORMATO = ('Prepare respostas.json e registre com ' + REGISTRAR + ' '
            'após finalizar as saídas. O comando grava `saidas\\NN\\tratamento.json`. Copie a assinatura de cada ponto: {"<ponto>": '
            '{"assinatura": "<assinatura do ponto>", "estado": "acatado|divergente|nao_aplicavel", "resposta": "<o que '
            'você fez ou por que diverge, com o dado concreto da fonte: valor, registro, dispositivo, arquivo>", '

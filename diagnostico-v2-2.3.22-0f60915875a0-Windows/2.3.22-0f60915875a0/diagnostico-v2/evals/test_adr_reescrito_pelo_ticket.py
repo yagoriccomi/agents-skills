@@ -35,7 +35,8 @@ def test_registro_parcial_preserva_prova_anterior(tmp_path):
 def test_prompt_exige_registro_apos_saidas(tmp_path):
     import supervisor
     prompt = supervisor.prompt_de(Tracker(tmp_path), ['05'], 'executor', retomar_sessao='sessao', orientacao='Corrija o ADR')
-    assert 'Após finalizar as saídas, execute `python tickets.py registrar-tratamento CLIENTE NN respostas.json`' in prompt
+    assert 'Após finalizar as saídas, execute ' + INS.REGISTRAR in prompt
+    assert 'python tickets.py' not in prompt
     assert 'Não edite tratamento.json diretamente' in prompt
 
 
