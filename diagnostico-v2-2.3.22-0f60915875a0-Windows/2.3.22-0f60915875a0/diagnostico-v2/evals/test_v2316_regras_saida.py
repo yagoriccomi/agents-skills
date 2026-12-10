@@ -158,6 +158,14 @@ class TestPresumidoExcluido(unittest.TestCase):
                                                       'produtor de carnes de aves destinadas à exportação')
         self.assertEqual(CD.controle_presumido_excluido([racao]), [])
 
+    def test_racao_registrada_como_impedida_passa(self):
+        """O controle manda registrar como impedida; registrada assim, não reprova mais (CLIENTE_906 449, O26A)."""
+        racao = {'id': 'O26A', 'tipo': 'Oportunidade', 'status': 'pendente',
+                 'apresentacao': {'titulo': 'Crédito presumido agroindustrial sobre o milho usado na ração',
+                                  'premissa': 'Lei 10.925/2004, art. 8º, 35% sobre o milho de PF consumido na ração 2309',
+                                  'impedimento': {'precedente_ou_norma': 'Lei 12.350/2010, art. 57'}}}
+        self.assertEqual(CD.controle_presumido_excluido([racao]), [])
+
 
 if __name__ == '__main__':
     unittest.main()

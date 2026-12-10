@@ -396,8 +396,8 @@ def controle_presumido_excluido(achados):
         txt = ' '.join(str(x or '') for x in (ap.get('titulo'), ap.get('premissa'), ap.get('fundamento'), calc.get('descricao')))
         if not (RX_PRESUMIDO.search(txt) and RX_ART8.search(txt)):
             continue
-        if len(str(ap.get('excecao_presumido') or '').strip()) >= 60:
-            continue
+        if len(str(ap.get('excecao_presumido') or '').strip()) >= 60 or ap.get('impedimento'):
+            continue                   # impedida já fica fora dos totais: é a saída que a própria mensagem pede
         achou = []
         base = a.get('base')
         if base and Path(base).is_file():
