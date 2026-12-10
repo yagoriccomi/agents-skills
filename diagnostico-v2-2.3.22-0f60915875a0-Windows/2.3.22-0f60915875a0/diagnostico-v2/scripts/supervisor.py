@@ -640,11 +640,16 @@ def _secoes_despacho() -> dict:
     return {k: '\n'.join(v).strip() for k, v in partes.items()}
 
 
+# O worker Claude só tem Bash(python *): `cd ... && python` é negado e ele terminava sem rodar o aceite (449, 10/12/2026)
+CMD_TERMINAL = ('Comandos de terminal começam por `python`, sem `cd`, `&&`, `;` ou `|`: a pasta atual já é a raiz do '
+                'cliente.')
+CMD_ACEITE = f'O aceite é `python "{AQUI / "tickets.py"}" aceite . NN`; rode-o antes de terminar.'
+
 MODO_PROCESSO = """Modo processo: você é um processo sem interação lançado pelo supervisor do diagnóstico. O supervisor já
 marcou o(s) ticket(s) como `claimed` e confere o aceite depois de você: não mude o Status. Não abra subagentes e não use
 execução em segundo plano: rode comandos longos em primeiro plano (timeout de até 600000 ms). Leia sob demanda só as
-referências que o ticket e este pedido indicam. Termine quando o aceite de cada ticket seu der ACEITO, ou quando não
-houver mais trabalho local possível (diga o que falta e por quê)."""
+referências que o ticket e este pedido indicam. """ + CMD_TERMINAL + """ Termine quando o aceite de cada ticket seu der
+ACEITO, ou quando não houver mais trabalho local possível (diga o que falta e por quê). """ + CMD_ACEITE
 
 MODO_PARETO = """O supervisor executa o gate formal. Rode apenas checagens necessárias à autoria; não repita o aceite
 integral nem o fechamento. Use arquivos de saída persistidos, consultas agregadas e recortes pequenos. Limite saídas de
@@ -746,7 +751,7 @@ def prompt_de(tr: T.Tracker, nns: list, papel: str, retomar_sessao=None, orienta
         prompt = ('"Orientação do coordenador, a confirmar" — o aceite reprovou ou o auditor devolveu:\n' + orientacao +
                   (('\n\n' + vigentes) if vigentes else '') +
                   '\n\nCorrija isso e responda a cada ponto das instruções vigentes, na sua saída, e rode o aceite de novo '
-                  'antes de terminar.')
+                  'antes de terminar.\n' + CMD_TERMINAL + ' ' + CMD_ACEITE)
         modalidade = modalidade or 'retomada_parcial'
     else:
         partes = [x for x in (orientacao, _orientacao(tr, nns), vigentes) if x]
