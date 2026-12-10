@@ -618,7 +618,10 @@ def _checar_recortes(nn: str, fonte: str, julg: dict, raiz: Path | None = None) 
                                           f'use "2. Diagnóstico/_Análise das consultas/_base/saidas/ajustes_bloco_m.txt" '
                                           'e ponha a explicação em bloco_m.nota')
             ap = kw.get('apresentacao')
-            if isinstance(ap, ast.Dict):
+            # impedido fica fora dos totais e a tese obrigatória exige registrá-lo "mesmo imaterial" (449, ticket 12, 10/12/2026)
+            impedido = isinstance(ap, ast.Dict) and any(isinstance(k, ast.Constant) and k.value == 'impedimento'
+                                                        for k in ap.keys)
+            if isinstance(ap, ast.Dict) and not impedido:
                 for k, v in zip(ap.keys, ap.values):
                     if isinstance(k, ast.Constant) and k.value == 'faixa':
                         try:
