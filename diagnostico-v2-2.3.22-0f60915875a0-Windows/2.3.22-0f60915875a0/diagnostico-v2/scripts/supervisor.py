@@ -805,7 +805,7 @@ class Processo:
             if self.executor is None or EX.origem(os.environ) != self.executor.fornecedor:
                 raise EX.SemExecutor('fornecedor incompatível antes do Popen')
             cmd = self.executor.comando(sessao=self.sessao, ferramentas=FERRAMENTAS[classe_],
-                                        orcamento=min(1, ORCAMENTO_USD[classe_]), turnos=opts.max_turnos,
+                                        orcamento=ORCAMENTO_USD[classe_], turnos=opts.max_turnos,
                                         esforco=opts.esforco_auditoria if alto else None)
         # DIAGNOSTICO_SCRIPTS: a skill de e-mail usa as funções desta versão (não as de outra skill instalada)
         env = dict(os.environ, CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS='0', DIAGNOSTICO_SCRIPTS=str(AQUI))
