@@ -345,7 +345,8 @@ class Contexto:
             identidade = [str(arquivo), cfg['aba_base'], st.st_size, st.st_mtime_ns]
             versao = hashlib.sha256(json.dumps(identidade).encode()).hexdigest()
             conteudo = hash_base(arquivo) if self.verificar_conteudo else None
-            cache = self.cache / f'{codigo}_{versao}_{conteudo}.pkl' if conteudo else self.cache / f'{codigo}_{versao}.pkl'
+            # 16 hex por hash: com os 64 inteiros o .tmp passava de 260 caracteres no Windows (449, 10/12/2026)
+            cache = self.cache / (f'{codigo}_{versao[:16]}_{conteudo[:16]}.pkl' if conteudo else f'{codigo}_{versao[:16]}.pkl')
             import metricas as MET
             if cache.exists():
                 # Cache local produzido por este motor; não importar caches de terceiros.

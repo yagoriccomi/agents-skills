@@ -2202,7 +2202,8 @@ class Supervisor:
         anterior = os.environ.get('DIAG_V2_METRICAS')
         cache_anterior = os.environ.get('DIAG_V2_ACEITES_P0')
         prazo_anterior = os.environ.get('DIAG_V2_PRAZO_MONOTONICO')
-        os.environ['DIAG_V2_METRICAS'] = str(self.tr.raiz / 'supervisor' / 'metricas.jsonl')
+        # absoluto: o worker roda em outra pasta e o caminho relativo criava um tracker aninhado (449, 10/12/2026)
+        os.environ['DIAG_V2_METRICAS'] = str((self.tr.raiz / 'supervisor' / 'metricas.jsonl').resolve())
         if self.limitado():
             os.environ['DIAG_V2_ACEITES_P0'] = '1'
             os.environ['DIAG_V2_PRAZO_MONOTONICO'] = str(time.monotonic() + self.opts.limites['segundos'])
