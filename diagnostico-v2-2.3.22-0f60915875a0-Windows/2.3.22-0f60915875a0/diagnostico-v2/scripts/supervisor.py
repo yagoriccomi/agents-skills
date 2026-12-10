@@ -735,7 +735,9 @@ def pedido(tr: T.Tracker, nns: list, papel: str = 'executor', orientacao: str = 
         blocos.append('"Orientação do coordenador, a confirmar" — o que reprovou ou foi devolvido; parta da saída atual:\n'
                       + orientacao)
     txt = '\n\n'.join(b for b in blocos if b)
-    return txt.replace('<raiz>', raiz).replace('<skill>', skill)
+    # o tracker pode estar em `_Análise das consultas`: o caminho fixo do despacho criava um segundo tracker (449, 91)
+    return (txt.replace('<raiz>\\2. Diagnóstico\\.scratch\\diagnostico', str(tr.raiz))
+            .replace('<raiz>', raiz).replace('<skill>', skill))
 
 
 def prompt_de(tr: T.Tracker, nns: list, papel: str, retomar_sessao=None, orientacao: str = '', modalidade: str = '',

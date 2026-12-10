@@ -29,6 +29,16 @@ def arquivar(origem, destino, esperado=None):
     return antes
 
 
+def destino_curto(pasta, nome, limite=259):
+    """Cópia no pacote abaixo do MAX_PATH: encurta o nome, nunca a pasta (449, 079 com 280 caracteres, 10/12/2026)."""
+    d = Path(pasta) / nome
+    excesso = len(str(d)) - limite
+    if excesso <= 0:
+        return d
+    stem, suf = Path(nome).stem, Path(nome).suffix
+    return d.with_name(stem[:max(8, len(stem) - excesso)].rstrip(' .-') + suf)
+
+
 def consultas_fora_da_leitura(spec, lidas):
     """{código: motivo} das consultas declaradas em `spec.consultas` que os recortes não leram. Cada uma exige o motivo
     em `spec.consultas_nao_analisadas`; sem ele, ValueError. Função pura (AO04): `lidas` são os códigos lidos (no motor,
@@ -81,7 +91,7 @@ def diagnosticar(especificacao):
             raise ValueError('Parâmetros fiscais mudaram durante a execução')
         for idx, (codigo, fonte) in enumerate(ctx.fontes.items()):
             origem = Path(fonte['arquivo'])
-            destino = pacote / 'fontes' / str(idx) / origem.name
+            destino = destino_curto(pacote / 'fontes' / str(idx), origem.name)
             tamanho, mtime = arquivar(origem, destino, fonte['sha256'])
             identidade = [str(origem), spec['consultas'][codigo]['aba_base'], tamanho, mtime]
             if hashlib.sha256(json.dumps(identidade).encode()).hexdigest() != fonte['versao']:
@@ -90,7 +100,7 @@ def diagnosticar(especificacao):
         documentos = {}
         for idx, (relativo, assinatura) in enumerate(ctx.documentos.items()):
             origem = caminho(raiz, relativo)
-            destino = pacote / 'documentos' / str(idx) / origem.name
+            destino = destino_curto(pacote / 'documentos' / str(idx), origem.name)
             if arquivar(origem, destino) != assinatura:
                 raise ValueError(f'Documento alterado durante a execução: {relativo}')
             documentos[relativo] = {'copia': str(destino.relative_to(pacote)), 'sha256': hash_base(destino)}
