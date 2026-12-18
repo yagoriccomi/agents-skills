@@ -42,6 +42,18 @@ Enquanto a tarefa ou o épico não terminar:
 2. **Dúvida nova vira pergunta na hora**, uma por vez, sem parar o que não depende dela. Guardar dúvida para o fim junta decisões na pior hora.
 3. **Realidade contrariou o plano:** ajuste o ticket ou o plano, registre e avise.
 
+## Lote e sessão
+Uma sessão não carrega um épico inteiro: cada compactação apaga detalhe, e o chat refaz ou erra o que já tinha resolvido.
+- **Orquestrador enxuto:** o chat só despacha e confere. Um subagente por ticket pequeno, cada um com contexto novo, o ticket e os arquivos dele. Ticket que não cabe em uma fatia (um módulo, uma prova) é dividido antes de despachar. O coordenador lê só o tracker e o relatório curto de cada agente (estado, commit, prova), nunca o trabalho inteiro, para o contexto dele não inchar.
+- **Lote:** no máximo 8 tickets por sessão. Épico maior vira vários lotes, um tracker por lote e **uma sessão nova por lote**, aberta com `handoff-projeto`.
+- **Hora de parar e passar o bastão:** 3ª compactação na sessão, 2 dias corridos ou 40 subagentes lançados. Grave o estado de cada ticket no tracker, rode o `handoff-projeto` e encerre; não siga na mesma sessão.
+- **Rodada agendada** (`/loop`, `CronCreate`): só com fim mensurável ("tickets X, Y e Z em Concluído"), teto de 6 rodadas ou 12 horas e nenhuma rodada nova se a anterior não avançou ticket. "Até restarem só bloqueios" não é fim.
+- **Bloqueio que só o usuário resolve** (celular, segundo PC, decisão): não pare. Grave a pergunta em `questions/` pela `perguntas-simples`, marque o ticket como `Bloqueado` no tracker com o caminho da pergunta e siga com os tickets desbloqueados. Quando o usuário voltar e a resposta estiver em `answers/`, redespache só o ticket que dependia dela. Só sobraram tickets bloqueados? Liste as perguntas pendentes e encerre sem agendar nova rodada.
+- **Depois de compactar ou retomar:** releia o tracker e o `git log`; o resumo da conversa não é fonte de verdade.
+- **Prova no app real:** ticket de tela, terminal, rede ou integração só fecha com conferência no app real, em instância isolada, **ao fechar o ticket**, não no fim do lote. Teste com mock ou só unitário não prova isso.
+- **Verificação:** um agente de verificação por ticket. Não relance sem mudança de código desde a última.
+- **Falha de API** (429, 503) repetida: não retente em laço; registre no tracker e pare a rodada.
+
 **Pausa pedida ou limite de uso:** interrompa os agentes que esta sessão lançou, grave o estado de cada ticket no tracker e use `handoff-projeto`; cada subagente devolve o estado dele antes de parar. Medidor de limite e regra de parada estão em `references/plataformas.md`.
 
 **Retomada** ("continue de onde parou"): confira que nenhum agente antigo ainda trabalha nas worktrees, leia o tracker e siga pelo que está desbloqueado. O que está concluído não se refaz.
