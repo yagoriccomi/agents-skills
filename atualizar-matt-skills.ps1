@@ -13,7 +13,9 @@
       2. COPIA   : Antigravity e OpenClaude nao tem plugin com auto-update. O script
                    mantem um clone do repositorio em %LOCALAPPDATA%\matt-skills\repo e
                    espelha (robocopy /MIR) cada skill listada no plugin.json para a
-                   pasta de skills dessas duas plataformas.
+                   pasta de skills dessas duas plataformas. Excecao: se o settings.json
+                   do OpenClaude ja ativa o plugin, as copias do OpenClaude sao apagadas
+                   (o plugin e a copia juntos duplicavam cada skill).
       3. TRADUCAO: troca a linha 'description:' do frontmatter pelo texto pt-BR de
                    matt-skills.descricoes.pt-BR.json. 'name' e instrucoes ficam em ingles.
 
@@ -63,6 +65,7 @@ $CodexHome   = Join-Path $env:USERPROFILE '.codex'
 $AgyPath     = Join-Path $env:USERPROFILE '.gemini\config\skills'
 $OclHome     = Join-Path $env:USERPROFILE '.openclaude'
 $OclPath     = Join-Path $OclHome 'skills'
+$OclSettings = Join-Path $OclHome 'settings.json'
 $utf8        = New-Object System.Text.UTF8Encoding($false)
 $failed      = $false
 
@@ -149,6 +152,25 @@ function Copy-ToPlatform([string]$label, [string]$destRoot, [string[]]$skillDirs
     Write-Ok ("{0}: {1} skills do Matt espelhadas em {2}" -f $label, $n, $destRoot)
 }
 
+function Test-OclPlugin {
+    if (-not (Test-Path -LiteralPath $OclSettings)) { return $false }
+    return ([IO.File]::ReadAllText($OclSettings, $utf8) -match ('"' + [regex]::Escape($PluginName) + '@[\w.-]+"\s*:\s*true'))
+}
+
+# Plugin ativo no OpenClaude: a copia solta repetiria cada skill na lista.
+function Remove-Copies([string]$label, [string]$destRoot, [string[]]$skillDirs) {
+    $n = 0
+    foreach ($src in $skillDirs) {
+        $name = Split-Path -Leaf $src
+        if (Test-Path -LiteralPath (Join-Path $Master "$name\SKILL.md")) { continue }
+        $dst = Join-Path $destRoot $name
+        if (-not (Test-Path -LiteralPath $dst)) { continue }
+        if (-not $WhatIf) { Remove-Item -LiteralPath $dst -Recurse -Force }
+        $n++
+    }
+    Write-Ok ("{0}: plugin ativo, sem copia; {1} copias antigas apagadas" -f $label, $n)
+}
+
 # ------------------------------ 3. traducao ----------------------------------
 function ConvertTo-YamlString([string]$s) {
     return '"' + ($s -replace '\\', '\\' -replace '"', '\"') + '"'
@@ -180,7 +202,7 @@ function Get-Targets([string[]]$skillNames) {
     $files = New-Object System.Collections.Generic.List[string]
     # Plugin do Claude Code e do Codex: qualquer SKILL.md sob uma pasta 'mattpocock*'.
     # Clones git dos marketplaces ficam de fora: suja-los trava a atualizacao automatica.
-    foreach ($root in @($ClaudeCache, (Join-Path $CodexHome 'plugins'))) {
+    foreach ($root in @($ClaudeCache, (Join-Path $CodexHome 'plugins'), (Join-Path $OclHome 'plugins\cache'))) {
         if (-not (Test-Path -LiteralPath $root)) { continue }
         Get-ChildItem -LiteralPath $root -Recurse -Force -File -Filter 'SKILL.md' -ErrorAction SilentlyContinue |
             Where-Object { $_.FullName -match 'mattpocock' -and $_.FullName -notmatch '\\(marketplaces|\.marketplace-plugin-source-staging|\.git)\\' } |
@@ -220,7 +242,8 @@ try {
         if ($skillDirs.Count -eq 0) { Write-Warn 'plugin.json do repositorio nao listou skills; nada copiado.' }
         else {
             Copy-ToPlatform 'Antigravity' $AgyPath $skillDirs
-            if (Test-Path -LiteralPath $OclHome) { Copy-ToPlatform 'OpenClaude' $OclPath $skillDirs }
+            if (Test-OclPlugin) { Remove-Copies 'OpenClaude' $OclPath $skillDirs }
+            elseif (Test-Path -LiteralPath $OclHome) { Copy-ToPlatform 'OpenClaude' $OclPath $skillDirs }
             else { Write-Dim 'OpenClaude nao instalado (sem .openclaude): pulado.' }
         }
     }
