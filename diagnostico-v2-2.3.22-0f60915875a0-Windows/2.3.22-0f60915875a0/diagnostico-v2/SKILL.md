@@ -23,12 +23,12 @@ o que esta página acrescenta.
 
 | Passo | Skill do Matt | Tickets |
 |---|---|---|
-| 1. Setup | [setup-matt-pocock-skills](references/mattpocock/engineering/setup-matt-pocock-skills/SKILL.md) | 01 |
-| 2. Preparação e decisões | [domain-modeling](references/mattpocock/engineering/domain-modeling/SKILL.md), [grilling](references/mattpocock/productivity/grilling/SKILL.md) | 02, 03, 04, 05 |
-| 3. Plano | [to-spec](references/mattpocock/engineering/to-spec/SKILL.md) | 06 |
-| 4. Tickets | [to-tickets](references/mattpocock/engineering/to-tickets/SKILL.md) | 07 (gera 10 a 79) |
-| 5. Investigação | [implement-spec](references/mattpocock/engineering/implement-spec/SKILL.md) | frentes, 80, 81 |
-| 6. Fechamento | [code-review](references/mattpocock/engineering/code-review/SKILL.md), [to-questionnaire](references/mattpocock/productivity/to-questionnaire/SKILL.md), [retro](references/mattpocock/engineering/retro/SKILL.md) | 90 a 97 (98 sob pedido) |
+| 1. Setup | [setup-matt-pocock-skills](references/mattpocock/engineering/setup-matt-pocock-skills/REFERENCIA.md) | 01 |
+| 2. Preparação e decisões | [domain-modeling](references/mattpocock/engineering/domain-modeling/REFERENCIA.md), [grilling](references/mattpocock/productivity/grilling/REFERENCIA.md) | 02, 03, 04, 05 |
+| 3. Plano | [to-spec](references/mattpocock/engineering/to-spec/REFERENCIA.md) | 06 |
+| 4. Tickets | [to-tickets](references/mattpocock/engineering/to-tickets/REFERENCIA.md) | 07 (gera 10 a 79) |
+| 5. Investigação | [implement-spec](references/mattpocock/engineering/implement-spec/REFERENCIA.md) | frentes, 80, 81 |
+| 6. Fechamento | [code-review](references/mattpocock/engineering/code-review/REFERENCIA.md), [to-questionnaire](references/mattpocock/productivity/to-questionnaire/REFERENCIA.md), [retro](references/mattpocock/engineering/retro/REFERENCIA.md) | 90 a 97 (98 sob pedido) |
 
 O que cada ticket faz, lê, grava e prova está no [catálogo de tickets](references/tickets.md). Como orquestrar (despacho,
 paralelismo, prova, lacuna, retomada) está na [orquestração](references/orquestracao.md). As regras tributárias de

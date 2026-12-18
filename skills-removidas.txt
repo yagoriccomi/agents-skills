@@ -57,3 +57,20 @@ revisar-codigo-mp
 sabatina-mp
 tdd-mp
 triagem-mp
+
+# 2026-12-17: removida da frota a pedido do usuario
+planejar-v9
+
+# 2026-12-17: nomes antigos que duplicavam as versoes -fiscal
+across_NF_Bebidas_Frias
+analista-pis-cofins
+analista-senior-icms
+rt_analise_capital_giro
+rt_analise_fornecedores
+rt_calculo_as_is
+rt_calculo_to_be
+rt_classificador_segmento
+rt_plano_acao
+rt_precificacao
+rt_qa_tributario
+rt_redacao_executiva

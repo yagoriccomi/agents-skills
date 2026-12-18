@@ -220,8 +220,19 @@ try {
         if ($skillDirs.Count -eq 0) { Write-Warn 'plugin.json do repositorio nao listou skills; nada copiado.' }
         else {
             Copy-ToPlatform 'Antigravity' $AgyPath $skillDirs
-            if (Test-Path -LiteralPath $OclHome) { Copy-ToPlatform 'OpenClaude' $OclPath $skillDirs }
-            else { Write-Dim 'OpenClaude nao instalado (sem .openclaude): pulado.' }
+            if (-not (Test-Path -LiteralPath $OclHome)) { Write-Dim 'OpenClaude nao instalado (sem .openclaude): pulado.' }
+            elseif ((Test-Cmd 'openclaude') -and ((Invoke-Native 'openclaude' @('plugin', 'list')).Text -match [regex]::Escape($PluginName))) {
+                # Com o plugin instalado, a copia duplicaria cada skill no menu: remove as copias antigas.
+                foreach ($src in $skillDirs) {
+                    $name = Split-Path -Leaf $src
+                    $dest = Join-Path $OclPath $name
+                    if ((Test-Path -LiteralPath $dest) -and -not (Test-Path -LiteralPath (Join-Path $Master "$name\SKILL.md")) -and -not $WhatIf) {
+                        Remove-Item -LiteralPath $dest -Recurse -Force
+                    }
+                }
+                Write-Ok 'OpenClaude: plugin instalado; copias do Matt removidas para nao duplicar.'
+            }
+            else { Copy-ToPlatform 'OpenClaude' $OclPath $skillDirs }
         }
     }
 

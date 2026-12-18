@@ -1,6 +1,6 @@
 # Modelo do plano do diagnóstico
 
-O ticket 06 escreve `.scratch/diagnostico/plano.md` pela [to-spec](mattpocock/engineering/to-spec/SKILL.md), sem
+O ticket 06 escreve `.scratch/diagnostico/plano.md` pela [to-spec](mattpocock/engineering/to-spec/REFERENCIA.md), sem
 entrevista: só síntese do que os tickets 02 a 05 já gravaram. Cada seção do Matt tem o seu equivalente:
 
 | Seção do Matt | Seção do plano | O que vai |

@@ -1,6 +1,6 @@
 # Orquestração
 
-O passo 5 da skill e tudo o que vem depois. Segue a [implement-spec](mattpocock/engineering/implement-spec/SKILL.md) do
+O passo 5 da skill e tudo o que vem depois. Segue a [implement-spec](mattpocock/engineering/implement-spec/REFERENCIA.md) do
 Matt com três adaptações: não há Git nem worktree (o isolamento é a pasta `saidas/NN/` de cada ticket), o "merger" é o
 ticket 90 (`tickets.py juntar`) e a revisão de código é a revisão independente do ticket 92.
 
@@ -158,7 +158,7 @@ Toda falha durante o diagnóstico é de um destes tipos; o tipo decide o que se 
 
 Antes de levar uma pergunta ao Diego, filtre: técnica você responde (decida, grave a ADR e reabra o ticket, se mudar a
 saída); fato você busca; documento do cliente vira pendência do ticket 95. Só a decisão comercial, a mudança de regra
-compartilhada e a ação externa sobem. Quando sobe: `status NN aguardando-diego`, leve a pergunta ao Diego naquele momento, uma por vez, no formato da [grilling](mattpocock/productivity/grilling/SKILL.md)
+compartilhada e a ação externa sobem. Quando sobe: `status NN aguardando-diego`, leve a pergunta ao Diego naquele momento, uma por vez, no formato da [grilling](mattpocock/productivity/grilling/REFERENCIA.md)
 (pergunta numerada e resposta recomendada), sem parar os outros tickets. A resposta vira ADR do cliente
 (`docs/adr/`), o ticket volta a `ready-for-agent` e é retomado com a ADR no despacho.
 
@@ -166,12 +166,12 @@ compartilhada e a ação externa sobem. Quando sobe: `status NN aguardando-diego
 
 Falha de rotina da skill é "erro técnico" na tabela acima: fica em `melhorias.md` com o comando que a reproduz e a frente
 segue com a limitação. O conserto é uma rodada de desenvolvimento separada, com a
-[diagnosing-bugs](mattpocock/engineering/diagnosing-bugs/SKILL.md) até um comando vermelho e o teste antes pela
-[tdd](mattpocock/engineering/tdd/SKILL.md), com o "sim" do Diego, e nunca enquanto um diagnóstico de produção roda.
+[diagnosing-bugs](mattpocock/engineering/diagnosing-bugs/REFERENCIA.md) até um comando vermelho e o teste antes pela
+[tdd](mattpocock/engineering/tdd/REFERENCIA.md), com o "sim" do Diego, e nunca enquanto um diagnóstico de produção roda.
 
 ## Pesquisa jurídica
 
-Dúvida jurídica ou de tese que muda valor, prova ou via: a [research](mattpocock/engineering/research/SKILL.md) num
+Dúvida jurídica ou de tese que muda valor, prova ou via: a [research](mattpocock/engineering/research/REFERENCIA.md) num
 subagente em segundo plano, contra fonte primária (lei, ato, decisão vinculante), gravando em
 `saidas/NN/papeis/pesquisa-<tema>.md` com a citação de cada afirmação. Use WebSearch ou Perplexity (o Exa está sem cota).
 Pesquisa processual (PJe, tribunais) não se faz por padrão.

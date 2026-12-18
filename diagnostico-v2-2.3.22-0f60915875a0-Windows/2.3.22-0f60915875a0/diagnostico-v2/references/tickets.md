@@ -103,7 +103,7 @@ conferido pela revisão do 92. Erro ali volta ao ticket dono. O pedido ao subage
   de minutos: rode em segundo plano. Consulta que continua bruta vira limitação com o código e o motivo. Depois,
   `python -I -X utf8 scripts/preparar.py "<cliente>"` (inventário, proposta de inventário, Central uma vez, base
   em parquet com cache, rotinas, ISS, bloco M, retenções, estoque, Tema 69, ECF×DCTF×DARF, prévias). Etapa com erro: a
-  causa vai por [diagnosing-bugs](mattpocock/engineering/diagnosing-bugs/SKILL.md); sem conserto possível, vira
+  causa vai por [diagnosing-bugs](mattpocock/engineering/diagnosing-bugs/REFERENCIA.md); sem conserto possível, vira
   limitação em `saidas/02/julgamento.json` (`limitacoes`) com o motivo.
 - **Aceite:** `f1.json` gravado, e cada consulta ainda bruta citada numa limitação; `PREPARACAO.md` sem `[ERRO]`, ou
   uma limitação registrada por erro.
@@ -125,7 +125,7 @@ conferido pela revisão do 92. Erro ali volta ao ticket dono. O pedido ao subage
   no julgamento final separado, com decisões sustentadas e limitações. Não remova o marcador para simular conclusão.
   Restrinja o julgamento autorizado às questões remanescentes. Não altere o tracker para incorporar rascunhos.
 - **Faz:** [atividade](atividade.md) passo 0 a partir do inventário e dos papéis; com a
-  [domain-modeling](mattpocock/engineering/domain-modeling/SKILL.md), o `GLOSSARY.md` do cliente em `2. Diagnóstico/`
+  [domain-modeling](mattpocock/engineering/domain-modeling/REFERENCIA.md), o `GLOSSARY.md` do cliente em `2. Diagnóstico/`
   (termos do negócio: produtos, tomadores, operações, sem detalhe de cálculo) e a narrativa em
   `_Análise das consultas/contexto.md` (que o montador anexa). `perfil` em `saidas/04/julgamento.json`.
 - **Aceite:** `GLOSSARY.md` não vazio; `contexto.md` com CNAE, tomadores, cenários setoriais aplicados e não
@@ -140,7 +140,7 @@ conferido pela revisão do 92. Erro ali volta ao ticket dono. O pedido ao subage
 - **Aceite:** ADRs de regime, forma de tributação, corte de 5 anos e Situação Fiscal; `escopo` gravado.
 
 ### 06 · Plano do diagnóstico (orquestração; Blocked by: 04, 05)
-- **Faz:** a [to-spec](mattpocock/engineering/to-spec/SKILL.md) no modelo do [plano](plano.md), sem entrevista. O
+- **Faz:** a [to-spec](mattpocock/engineering/to-spec/REFERENCIA.md) no modelo do [plano](plano.md), sem entrevista. O
   universo vem de `tickets.py universo`: consultas, indícios, famílias, teses obrigatórias e os pontos do checklist que
   nenhuma rotina fecha sozinha (calculados pelo próprio motor sobre uma especificação provisória). Cada item vira hipótese numerada ou entra em "Fora de escopo" com fato e
   fundamento; o destino de quem fica fora (estado `inaplicavel` com motivo, família `inaplicavel`, tese no checklist) vai
@@ -150,7 +150,7 @@ conferido pela revisão do 92. Erro ali volta ao ticket dono. O pedido ao subage
   contrato do que grava; na 444 o motivo em texto só apareceu no 90).
 
 ### 07 · Tickets das frentes (orquestração; Blocked by: 06)
-- **Faz:** a [to-tickets](mattpocock/engineering/to-tickets/SKILL.md) sobre o plano, numerando de 10 a 79, no modelo
+- **Faz:** a [to-tickets](mattpocock/engineering/to-tickets/REFERENCIA.md) sobre o plano, numerando de 10 a 79, no modelo
   acima. A "fatia vertical" de uma frente é o caminho completo de uma hipótese: leitura, triagem de monetização, prova,
   valor, via de recuperação, registro. Uma frente cabe num contexto novo; frente grande se divide por tributo ou por
   período. Bloqueio só onde há dependência real (abaixo). O quiz do Matt vale como respondido com delegação; sem ela,
@@ -193,7 +193,7 @@ conferido pela revisão do 92. Erro ali volta ao ticket dono. O pedido ao subage
 - **Aceite:** `fechamento.json` com código 0 e motor executado.
 
 ### 92 · Revisão independente (orquestração; Blocked by: 91)
-- **Faz:** a [code-review](mattpocock/engineering/code-review/SKILL.md) adaptada. Adaptação: não há Git; no lugar do
+- **Faz:** a [code-review](mattpocock/engineering/code-review/REFERENCIA.md) adaptada. Adaptação: não há Git; no lugar do
   diff contra um ponto fixo, o objeto revisado é a versão gerada pelo 91 (pacote, carteira, `julgamento.json`,
   `recortes.py`) e o `plano.md`; os eixos Standards e Spec do Matt viram **Regras** e **Plano**. O resto é o da skill:
   três processos novos, que não investigaram, em paralelo. Eixo **Regras**: segue [regras-completas](regras-completas.md),
@@ -222,7 +222,7 @@ conferido pela revisão do 92. Erro ali volta ao ticket dono. O pedido ao subage
 - **Aceite:** junção mais nova que todas as saídas; fechamento com código 0, mais novo que a junção e que a correção.
 
 ### 95 · Pedido de documentos (investigação; Blocked by: 94)
-- **Faz:** a [to-questionnaire](mattpocock/productivity/to-questionnaire/SKILL.md) sem entrevista: o destinatário é o
+- **Faz:** a [to-questionnaire](mattpocock/productivity/to-questionnaire/REFERENCIA.md) sem entrevista: o destinatário é o
   cliente (ou o parceiro) e o que se precisa de volta são as pendências externas das saídas (`indicios_pendentes`,
   famílias `pendente_prova`, `apresentacao.documentos`). Cada pergunta nomeia o documento, a parcela e o valor ou a
   fórmula que ele destrava. Grava `pedido-documentos.md`; sem pendência, escreve "sem pendência externa".
@@ -238,7 +238,7 @@ conferido pela revisão do 92. Erro ali volta ao ticket dono. O pedido ao subage
   lançador do PF gravado.
 
 ### 97 · Retro (orquestração; Blocked by: 95, 96)
-- **Faz:** a [retro](mattpocock/engineering/retro/SKILL.md) sobre esta rodada: aceite que reprovou, conflito na junção,
+- **Faz:** a [retro](mattpocock/engineering/retro/REFERENCIA.md) sobre esta rodada: aceite que reprovou, conflito na junção,
   script que falhou, achado da revisão. Erro mecânico vira check automático proposto (rotina ou critério de aceite);
   julgamento vira regra proposta ao Diego. Grava em `_Análise das consultas/melhorias.md`, seção `## Retro`, sem dado de
   cliente fora de `descoberta_cliente`. Não altera a skill: propõe.
