@@ -15,10 +15,12 @@ Detalhe da seção 4 do `SKILL.md` da skill `perguntas-simples`: a ferramenta na
   |---|---|---|
   | Claude Code e OpenClaude | `AskUserQuestion` | Até 4 perguntas por chamada. Sufixo "(Recomendado)" na primeira opção; `header` é o tema em até 12 caracteres; `description` de cada opção carrega o impacto. |
   | Antigravity | `ask_question` | Array `questions`, cada item com `question`, `options` e, se couber, `is_multi_select`. Prefixo `(Recommended)` na primeira opção; o impacto vai no texto da opção. |
-  | Codex | a ferramenta de perguntas ao usuário que a sessão expõe | Siga os campos e o limite por chamada que a definição da ferramenta mostrar; aplique as regras acima. |
+  | Codex | `request_user_input` | Siga os campos e o limite por chamada que a definição da ferramenta mostrar; aplique as regras acima. |
+
+  **Ferramenta adiada não é ferramenta ausente.** Se o nome dela aparece só na lista de ferramentas adiadas (deferred tools), carregue o schema antes: `ToolSearch` com `select:AskUserQuestion` (ou o nome da plataforma) e chame em seguida. Nunca conclua que a ferramenta falta sem ter tentado carregá-la.
 
   Se a chamada da ferramenta falhar ou for recusada, não insista: use o formato Markdown.
-- **Sem a ferramenta** (modo loop, agente em segundo plano, cliente que não a expõe), use o formato Markdown abaixo na própria mensagem e pare esperando a resposta.
+- **Sem a ferramenta** (modo loop, agente em segundo plano, ou o nome dela não aparece em lugar nenhum nem o `ToolSearch` a encontra), use o formato Markdown abaixo na própria mensagem e pare esperando a resposta. Pergunta escrita no chat com a ferramenta disponível é erro.
 
 ## Formato Markdown (quando não há ferramenta)
 
