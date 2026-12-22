@@ -49,7 +49,7 @@ Leia `references/antes-de-perguntar.md` antes de montar a rodada: define a **fro
 
 Abra com uma **recapitulação** de duas a cinco linhas do que você já entendeu e vai tomar como certo. É aí que o usuário corrige um mal-entendido antes de responder vinte perguntas em cima dele.
 
-Depois, faça a fronteira inteira em uma rodada:
+Depois, faça a fronteira inteira em uma rodada, **pela ferramenta nativa de perguntas** (`AskUserQuestion` no Claude Code e OpenClaude, `request_user_input` no Codex, `ask_question` no Antigravity). Se ela estiver só na lista de ferramentas adiadas, carregue-a com `ToolSearch` antes. Escrever as perguntas no chat é só para quando a ferramenta de fato não existe na sessão.
 
 Leia `references/apresentar-perguntas.md` antes de chamar a ferramenta nativa de perguntas (regras e campos por plataforma), quando ela faltar ou falhar (formato Markdown) ou quando quiser um exemplo de pergunta boa.
 
