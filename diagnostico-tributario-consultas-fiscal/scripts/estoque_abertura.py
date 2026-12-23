@@ -1,37 +1,104 @@
 """Crédito presumido do estoque de abertura (F150) na virada cumulativo → não cumulativo.
-
 Uso:  python estoque_abertura.py "<pasta do cliente>"
 
-Acha o primeiro mês não cumulativo (consulta 003), confere se há F150 nas EFD-Contribuições a partir dele, lê a H005 de
-31/12 anterior (EFD ICMS-IPI) e o estoque contábil (ECF K155, consulta 079). A prévia é estoque contábil × 3,65%
-(0,65% PIS + 3,00% COFINS, em 12 parcelas); o valor final depende do inventário por item, da parte comprada de pessoa
-jurídica e dos bens sem direito. Estoque só de mercadorias acabadas (produção própria) é prévia mais frágil.
+Lê o regime mês a mês na consulta 003 (registro 0110 da EFD-Contribuições), procura a virada, confere se há F150 nas
+EFD-Contribuições a partir dela, lê a H005 e o estoque contábil (ECF K155, consulta 079) NA DATA DA VIRADA e calcula a
+prévia: estoque × 3,65% (0,65% PIS + 3,00% COFINS), em 12 parcelas. O valor final depende do inventário por item, da
+parte comprada de pessoa jurídica e dos bens sem direito.
+
+Fundamento (texto conferido no Planalto em 16/11/2026): Lei 10.637/2002, art. 11, caput, §1º (0,65%), §2º (12 parcelas)
+e §3º (lucro presumido que passa ao lucro real); Lei 10.833/2003, art. 12, caput, §1º (3%), §2º, §3º (produtos acabados e
+em elaboração), §5º (presumido ou Simples que passa ao lucro real: crédito sobre o estoque de abertura "devidamente
+comprovado, na data da mudança do regime de tributação adotado para fins do imposto de renda") e §6º (devoluções).
+
+ESTADOS (a última linha impressa é "ESTADO: <estado>"). Só OPORTUNIDADE_PREVIA gera oportunidade; os demais NÃO geram:
+  NAO_SE_APLICA                  nenhum mês em regime 1 ou 3 na 003
+  SEM_PROVA_DE_VIRADA            a série já começa em regime 1 ou 3, sem mês cumulativo antes: não prova mudança de regime
+  SEM_VIRADA_EFETIVA             virada na 003, mas sem base não cumulativa em M210/M610 desde o mês
+  PENDENTE_VALIDACAO_TRIBUTARIA  virada para o regime 3 ("ambos"): regra tributária ainda não validada
+  ESTOQUE_NA_DATA_NAO_LOCALIZADO sem H005/ECF na data do dia anterior à virada (o 31/12 do mesmo ano NÃO é usado no lugar)
+  SEM_ESTOQUE_CONTABIL           079 ausente
+  CONFERIR_F150                  há F150: conferir o valor escriturado
+  OPORTUNIDADE_PREVIA            virada 2→1 observada, estoque na data, sem F150
+A mudança de regime que dá o direito é a do IMPOSTO DE RENDA (presumido ou Simples → real): confirmar na ECF (071).
 """
 import glob, os, re, sys, warnings
+from datetime import date, datetime, timedelta
 warnings.filterwarnings("ignore")
 sys.stdout.reconfigure(encoding="utf-8")
 import openpyxl, pandas as pd
 
+ESTADOS = ("NAO_SE_APLICA", "SEM_PROVA_DE_VIRADA", "SEM_VIRADA_EFETIVA", "PENDENTE_VALIDACAO_TRIBUTARIA",
+           "ESTOQUE_NA_DATA_NAO_LOCALIZADO", "SEM_ESTOQUE_CONTABIL", "CONFERIR_F150", "OPORTUNIDADE_PREVIA")
 
-def primeiro_nao_cumulativo(d):
-    """Primeiro mês com regime 1 (não cumulativo) ou 3 (ambos) na aba Base da 003 (CNPJ | Período | Regime ...)."""
+
+def _competencia(p):
+    """AAAAMM de um período em data, 'MM/AAAA' ou 'AAAA-MM'; None se não for período."""
+    if hasattr(p, "strftime"):
+        return p.strftime("%Y%m")
+    t = str(p).strip()
+    m = re.match(r"^(\d{2})/(\d{4})$", t)
+    if m:
+        return m.group(2) + m.group(1)
+    m = re.match(r"^(\d{4})-(\d{2})", t)
+    return m.group(1) + m.group(2) if m else None
+
+
+def ler_regimes_003(d):
+    """{AAAAMM: {códigos}} da consulta 003 no layout real do MA (CNPJ | Período | Regime Incidência Tributária ...), pela
+    aba 'Base' ou, se não houver, a primeira. Acha as colunas pelo cabeçalho; sem cabeçalho usa a 2ª e a 3ª coluna.
+    O código é o 1º caractere do regime ('1 - Não-cumulativo', '2 - Cumulativo', '3 - Não-cumulativo e Cumulativo').
+    Mais de um CNPJ no mês: o conjunto de códigos do mês."""
     wb = openpyxl.load_workbook(glob.glob(os.path.join(d, "003*.xlsx"))[0], read_only=True, data_only=True)
-    ws = wb["Base"] if "Base" in wb.sheetnames else wb.worksheets[0]
-    achou = []
-    for r in ws.iter_rows(values_only=True):
-        if len(r) < 3 or r[1] is None or r[2] is None:
+    try:
+        ws = wb["Base"] if "Base" in wb.sheetnames else wb.worksheets[0]
+        linhas = list(ws.iter_rows(values_only=True))
+    finally:
+        wb.close()
+    i_per, i_reg, ini = 1, 2, 0
+    for n, r in enumerate(linhas[:40]):
+        nomes = [str(c).strip() if c is not None else "" for c in r]
+        if "Período" in nomes and any("Regime" in c for c in nomes):
+            i_per, i_reg, ini = nomes.index("Período"), next(i for i, c in enumerate(nomes) if "Regime" in c), n + 1
+            break
+    meses = {}
+    for r in linhas[ini:]:
+        if len(r) <= max(i_per, i_reg) or r[i_per] is None or r[i_reg] is None:
             continue
-        p, reg = r[1], str(r[2]).strip()
-        if hasattr(p, "strftime"):
-            p = p.strftime("%m/%Y")
-        if not re.match(r"^\d{2}/\d{4}$", str(p)):
-            continue
-        if reg[:1] in ("1", "3"):
-            achou.append((str(p)[3:] + str(p)[:2], str(p), reg[:1]))
-    if not achou:
-        return None
-    achou.sort()
-    return achou[0][1]
+        comp, cod = _competencia(r[i_per]), str(r[i_reg]).strip()[:1]
+        if comp and cod in ("1", "2", "3"):
+            meses.setdefault(comp, set()).add(cod)
+    return meses
+
+
+def classificar_virada(meses):
+    """Procura a virada na série da 003. Não conclui "virada" só porque um mês é 1 ou 3: exige mês cumulativo ANTES."""
+    if not meses:
+        return {"estado": "NAO_SE_APLICA", "motivo": "003 sem meses com regime informado"}
+    ordem = sorted(meses)
+    nao_cum = [c for c in ordem if meses[c] & {"1", "3"}]
+    if not nao_cum:
+        return {"estado": "NAO_SE_APLICA", "motivo": "nenhum mês em regime 1 ou 3 na 003"}
+    primeiro = nao_cum[0]
+    anteriores = [c for c in ordem if c < primeiro]
+    if not anteriores:
+        return {"estado": "SEM_PROVA_DE_VIRADA", "mes": primeiro, "codigos": sorted(meses[primeiro]),
+                "motivo": f"a série da 003 já começa em regime {'/'.join(sorted(meses[primeiro]))}: sem mês cumulativo antes, "
+                          "não há prova da mudança de regime (a série é cortada em 5 anos e a empresa pode já estar no regime há mais tempo)"}
+    anterior = anteriores[-1]      # por construção só tem código 2: o primeiro mês 1/3 vem depois de meses cumulativos
+    # "3", ou CNPJs em regimes diferentes no mesmo mês, é "ambos": fica pendente de validação tributária (não é virada limpa)
+    return {"estado": "VIRADA_OBSERVADA", "mes": primeiro, "codigos": sorted(meses[primeiro]),
+            "regime_3": "3" in meses[primeiro] or len(meses[primeiro]) > 1, "mes_cumulativo_anterior": anterior,
+            "lacuna_na_serie": _meses_entre(anterior, primeiro) > 1}
+
+
+def _meses_entre(a, b):
+    return (int(b[:4]) - int(a[:4])) * 12 + int(b[4:]) - int(a[4:])
+
+
+def data_do_estoque(comp):
+    """Data do estoque de abertura: o DIA ANTERIOR ao primeiro dia do mês da virada (31/12 só quando a virada é em janeiro)."""
+    return date(int(comp[:4]), int(comp[4:]), 1) - timedelta(days=1)
 
 
 def receita_nao_cumulativa(rb, aa_mm):
@@ -53,43 +120,83 @@ def receita_nao_cumulativa(rb, aa_mm):
     return tot
 
 
-def main(pasta):
+def analisar(pasta):
+    """Dicionário com o estado e os dados que sustentam a conclusão. Não grava nada."""
     d = os.path.join(pasta, "2. Diagnóstico"); rb = os.path.join(pasta, "1. Documentos", "ReceitaBX")
-    ini = primeiro_nao_cumulativo(d)
-    if not ini:
-        print("Sem período não cumulativo na 003: F150 não se aplica."); return
-    mm, aa = ini.split("/"); print(f"Primeiro mês não cumulativo (ou 'ambos') na 003: {ini}")
-    bc = receita_nao_cumulativa(rb, aa + mm)
+    r = {"estado": None, "mensagens": [], "f150": None, "base_nao_cumulativa": None, "h005": [], "data_estoque": None,
+         "estoque_contabil": None, "previa": None}
+    m = r["mensagens"]
+    v = classificar_virada(ler_regimes_003(d))
+    r["virada"] = v
+    if v["estado"] in ("NAO_SE_APLICA", "SEM_PROVA_DE_VIRADA"):
+        r["estado"] = v["estado"]
+        m.append(("Sem período não cumulativo na 003: F150 não se aplica." if v["estado"] == "NAO_SE_APLICA"
+                  else "SEM PROVA DE VIRADA: " + v["motivo"] + ". Não é oportunidade; para provar a mudança, usar a ECF (071) e a EFD anterior ao período da 003."))
+        return r
+    ini = v["mes"]; aa, mm = ini[:4], ini[4:]
+    m.append(f"Virada observada na 003: {mm}/{aa} (regime {'/'.join(v['codigos'])}); mês cumulativo anterior {v['mes_cumulativo_anterior'][4:]}/{v['mes_cumulativo_anterior'][:4]}"
+             + (" (há lacuna na série)" if v["lacuna_na_serie"] else ""))
+    bc = receita_nao_cumulativa(rb, ini)
+    r["base_nao_cumulativa"] = bc
     if bc <= 0:
-        print("0110 muda para não cumulativo/ambos, mas M210/M610 não têm base não cumulativa desde essa competência: "
-              "sem virada efetiva, o F150 não se aplica (art. 11 Lei 10.637 / art. 12 Lei 10.833). Conferir 071/DCTF e a receita real."); return
-    print(f"Base não cumulativa (M210+M610) desde {ini}: R$ {bc:,.2f}")
-    arq = [os.path.join(r, f) for r, _, fs in os.walk(rb) for f in fs]
-    efdc = sorted(f for f in arq if os.path.basename(f).startswith("PISCOFINS_") and f.endswith(".txt") and os.path.basename(f).split("_")[1][:6] >= aa + mm)
+        r["estado"] = "SEM_VIRADA_EFETIVA"
+        m.append("0110 muda para não cumulativo/ambos, mas M210/M610 não têm base não cumulativa desde essa competência: "
+                 "sem virada efetiva, o F150 não se aplica (art. 11 Lei 10.637 / art. 12 Lei 10.833). Conferir 071/DCTF e a receita real.")
+        return r
+    m.append(f"Base não cumulativa (M210+M610) desde {mm}/{aa}: R$ {bc:,.2f}")
+    arq = [os.path.join(rt, f) for rt, _, fs in os.walk(rb) for f in fs]
+    efdc = sorted(f for f in arq if os.path.basename(f).startswith("PISCOFINS_") and f.endswith(".txt") and os.path.basename(f).split("_")[1][:6] >= ini)
     n150 = sum(1 for f in efdc for ln in open(f, encoding="latin-1") if ln.startswith("|F150|"))
-    print(f"Registros F150 nas EFD-Contribuições desde {ini}: {n150}")
-    ano_ant = int(aa) - 1 if mm == "01" else int(aa)
-    h005 = []
+    r["f150"] = n150
+    m.append(f"Registros F150 nas EFD-Contribuições desde {mm}/{aa}: {n150}")
+    dt = data_do_estoque(ini)
+    r["data_estoque"] = dt.isoformat()
+    ddmmaaaa = dt.strftime("%d%m%Y")
     for f in arq:
         if re.search(r"SPED-EFD(\(\d+\))?\.txt$", f):
             for ln in open(f, encoding="latin-1"):
-                if ln.startswith("|H005|") and ln.split("|")[2].endswith(str(ano_ant)):
-                    h005.append((ln.split("|")[2], ln.split("|")[3]))
-    print(f"H005 de 31/12/{ano_ant} (data, valor): {h005 or 'não encontrada'}")
+                if ln.startswith("|H005|") and ln.split("|")[2] == ddmmaaaa:
+                    r["h005"].append((ln.split("|")[2], ln.split("|")[3]))
+    m.append(f"H005 de {dt:%d/%m/%Y} (data, valor): {r['h005'] or 'não encontrada'}")
     f79 = glob.glob(os.path.join(d, "079*.xlsx"))
+    tot, achou_ecf = 0.0, False
     if f79:
         df = pd.read_excel(f79[0], sheet_name="Base"); df["Data Final"] = pd.to_datetime(df["Data Final"])
-        e = df[(df["Data Final"] == f"{ano_ant}-12-31") & df["Descrição Conta Societária"].astype(str).str.contains("stoque", case=False)]
-        tot = 0.0
+        e = df[(df["Data Final"] == dt.isoformat()) & df["Descrição Conta Societária"].astype(str).str.contains("stoque", case=False)]
         for _, x in e.iterrows():
-            print(f"  ECF K155 — {x['Descrição Conta Societária']}: {x['Vlr Saldo Final']:,.2f}"); tot += x["Vlr Saldo Final"]
-        print(f"Estoque contábil em 31/12/{ano_ant}: {tot:,.2f} → prévia (3,65%): {tot * 0.0365:,.2f}")
-        if n150 == 0:
-            print("Sem F150 desde a virada → oportunidade (prévia, grau Médio, PC-130). Explicar na evidência a origem do estoque (revenda, matéria-prima ou produção própria).")
-        else:
-            print("Há F150: conferir o valor escriturado com a H005/estoque; diferença acima de 5% → a conferir.")
+            m.append(f"  ECF K155 — {x['Descrição Conta Societária']}: {x['Vlr Saldo Final']:,.2f}"); tot += x["Vlr Saldo Final"]; achou_ecf = True
+        r["estoque_contabil"] = tot if achou_ecf else None
+    if not (r["h005"] or achou_ecf):
+        r["estado"] = "ESTOQUE_NA_DATA_NAO_LOCALIZADO"
+        m.append(f"Estoque de abertura na data da virada ({dt:%d/%m/%Y}) não localizado na H005 nem na ECF. O estoque de 31/12 do mesmo ano "
+                 "NÃO é usado no lugar: a base legal é o estoque na data da mudança de regime (Lei 10.833, art. 12, §5º). Pedir o inventário dessa data.")
+        return r
+    if not f79:
+        r["estado"] = "SEM_ESTOQUE_CONTABIL"
+        m.append("079 ausente: sem estoque contábil.")
+        return r
+    r["previa"] = tot * 0.0365
+    m.append(f"Estoque contábil em {dt:%d/%m/%Y}: {tot:,.2f} → valor de referência (3,65%): {tot * 0.0365:,.2f}")
+    if v["regime_3"]:
+        r["estado"] = "PENDENTE_VALIDACAO_TRIBUTARIA"
+        m.append("PENDENTE DE VALIDAÇÃO TRIBUTÁRIA: virada para o regime 3 (não cumulativo e cumulativo ao mesmo tempo). NÃO GERA OPORTUNIDADE até a validação: "
+                 "o valor acima é só referência. Pontos a validar: se o regime 3 configura a mudança do art. 12 §5º da Lei 10.833 e qual parte do estoque tem direito.")
+    elif n150 == 0:
+        r["estado"] = "OPORTUNIDADE_PREVIA"
+        m.append("Sem F150 desde a virada → oportunidade (prévia, grau Médio, PC-130). Condição: comprovar na ECF (071) a mudança de presumido/Simples para lucro real. "
+                 "Explicar na evidência a origem do estoque (revenda, matéria-prima ou produção própria).")
     else:
-        print("079 ausente: sem estoque contábil.")
+        r["estado"] = "CONFERIR_F150"
+        m.append("Há F150: conferir o valor escriturado com a H005/estoque; diferença acima de 5% → a conferir.")
+    return r
+
+
+def main(pasta):
+    r = analisar(pasta)
+    for linha in r["mensagens"]:
+        print(linha)
+    print(f"ESTADO: {r['estado']}")
+    return r
 
 
 if __name__ == "__main__":

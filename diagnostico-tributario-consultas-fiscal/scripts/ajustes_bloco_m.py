@@ -8,7 +8,8 @@ original) e agrupa por registro, tipo, código e descrição. Achado que a empre
 import collections, glob, os, re, sys
 
 sys.stdout.reconfigure(encoding="utf-8")
-REGS = {"M110": "crédito PIS", "M510": "crédito COFINS", "M220": "contribuição PIS", "M620": "contribuição COFINS"}
+REGS = {"M110": "crédito PIS", "M510": "crédito COFINS", "M220": "contribuição PIS", "M620": "contribuição COFINS",
+        "M215": "base PIS", "M615": "base COFINS"}     # 18/11/2026: exclusão feita por ajuste da BASE também conta (mesmas posições)
 
 
 def numero(s):

@@ -5,7 +5,8 @@ Uso:  python inventario.py "<pasta do cliente>" [--cnpj 00000000000000] [--saida
 Só lê. Imprime (e grava em `2. Diagnóstico\\_Análise das consultas\\inventario.md`, se existir) o que há de SPED,
 E-CAC e consultas do MA, o regime da 003, a forma de tributação da 071 e o resumo da Situação Fiscal.
 """
-import argparse, glob, os, re, sys, warnings
+import argparse, glob, os, re, sys, warnings, zipfile
+from openpyxl.utils.exceptions import InvalidFileException
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 warnings.filterwarnings("ignore")
 sys.stdout.reconfigure(encoding="utf-8")
@@ -91,21 +92,30 @@ def consultas(pasta, L):
                 continue
             achadas.setdefault(os.path.basename(f)[:3], []).append(f)
     vaz = {os.path.basename(f)[:3] for f in glob.glob(os.path.join(d, "consultas vazias", "*.xlsx"))}
-    faltam, brutas = [], []
+    faltam, brutas, ilegiveis = [], [], []
     for c in CONSULTAS:
         if c in achadas:
+            # D4 (F0, 16/11/2026): consulta que não abre era contada como "presente" em silêncio e só quebrava
+            # mais tarde, na análise. Agora é FALHA IMPEDITIVA DA CONSULTA (não do inventário): fica listada com o
+            # motivo para ser corrigida antes de analisar. A pasta read_only é sempre fechada (sem close() o
+            # openpyxl prende o arquivo e o Excel de automação trava ao salvar).
+            wb = None
             try:
                 wb = openpyxl.load_workbook(achadas[c][0], read_only=True)
                 if wb.sheetnames == ["Planilha"] and c in {"024", "073", "081", "017", "011", "010"}:
                     brutas.append(c)
-            except Exception:
-                pass
+            except (OSError, zipfile.BadZipFile, KeyError, ValueError, InvalidFileException) as erro:
+                ilegiveis.append(f"{c} ({type(erro).__name__}: {erro})")
+            finally:
+                if wb is not None:
+                    wb.close()
         elif c not in vaz and c not in DISPENSADAS:
             faltam.append(c)
     L.append(f"- Presentes: {', '.join(sorted(achadas))}")
     L.append(f"- Vazias (dado inexistente, não faltam): {', '.join(sorted(vaz)) or 'nenhuma'}")
     L.append(f"- **Ausentes (pedir ao Diego para gerar no MA): {', '.join(faltam) or 'nenhuma'}**")
     L.append(f"- **Brutas (aba única 'Planilha'; pedir o processamento): {', '.join(brutas) or 'nenhuma'}**")
+    L.append(f"- **Ilegíveis (não abrem; corrigir ou gerar de novo antes de analisar): {'; '.join(ilegiveis) or 'nenhuma'}**")
     papeis = [p for p in ("098", "100", "101") if p not in achadas]
     L.append(f"- Papéis da Central ausentes: {', '.join(papeis) or 'nenhum'}")
     plan = glob.glob(os.path.join(d, "Projeto *.xlsx"))
@@ -150,9 +160,13 @@ def atividade(pasta, L):
     e principais tomadores da 011 (saídas). Só lê."""
     dg = os.path.join(pasta, "2. Diagnóstico")
     cn = None
+    puladas = []
+    import openpyxl
     for f in sorted(glob.glob(os.path.join(dg, "0[0-9][0-9] - *.xlsx")) + glob.glob(os.path.join(dg, "*", "0[0-9][0-9] - *.xlsx"))):
+        # D4 (F0, 16/11/2026): busca de melhor esforço. Arquivo que não abre é AVISO (a busca segue no próximo e há
+        # fonte alternativa, a Situação Fiscal); mas o nome e o motivo aparecem, em vez de sumir.
+        wb = None
         try:
-            import openpyxl
             wb = openpyxl.load_workbook(f, read_only=True, data_only=True)
             for ws in wb:
                 for r in ws.iter_rows(min_row=1, max_row=2, values_only=True):
@@ -161,10 +175,16 @@ def atividade(pasta, L):
                             cn = c.strip(); break
                     if cn: break
                 if cn: break
-        except Exception:
+        except (OSError, zipfile.BadZipFile, KeyError, ValueError, InvalidFileException) as erro:
+            puladas.append(f"{os.path.basename(f)[:3]} ({type(erro).__name__})")
             continue
+        finally:
+            if wb is not None:
+                wb.close()
         if cn: break
     L.append(f"- Cabeçalho das consultas: {cn}" if cn else "- CNAE: não achado no cabeçalho das consultas (ler o cadastro da Situação Fiscal)")
+    if puladas:
+        L.append(f"- Aviso: consultas ilegíveis na busca do CNAE: {', '.join(puladas)}")
     g = glob.glob(os.path.join(dg, "011 - *.xlsx"))
     if g:
         try:

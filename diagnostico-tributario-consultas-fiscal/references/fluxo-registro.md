@@ -117,7 +117,7 @@ recorte do cliente, não ao motor.
 `registrar(..., decisao="pendente", apresentacao={...})` leva o achado ao quadro
 "Oportunidades estimadas e identificadas — pendentes de validação" do Sumário
 (abaixo das tabelas, fora do total confirmado e do Termo) e ao e-mail
-(`email-diagnostico-tributario-fiscal/scripts/estimadas_email.py`). Campos:
+(`email-diagnostico-tributario/scripts/estimadas_email.py`). Campos:
 
 | Campo | Uso |
 |---|---|
@@ -177,3 +177,50 @@ não certifica classificação fiscal nem resolve dúvida jurídica.
 Regressões sem Excel: `python -m unittest discover -s tests -p "skill_diagnostico_fluxo_test.py"`.
 Integração opt-in, somente dados artificiais em pasta temporária:
 `pwsh -NoProfile -File <skill>/evals/fluxo_excel_sintetico.ps1`.
+
+## Camada 2 e carteira na especificação (18/11/2026)
+
+Chaves novas, de análise (entram em `parametros_analise`). Dados fictícios:
+
+```json
+"perfil": {"irpj": "lucro_real", "pis_cofins": "cumulativo", "receita_servicos": true, "folha": true},
+"familias": {
+  "RET_CONTRIB": {"estado": "investigada", "achados": ["RET1"]},
+  "PAG_A_MAIOR": {"estado": "sem_achado", "verificacao": {"criterio": "DARF pago x débito declarado, por código e período",
+                  "resultado": "sem excesso em 60 meses", "referencia": "papel 101, aba do tributo"}},
+  "CRED_ICMS":   {"estado": "inaplicavel", "motivo": {"codigo": "ATIVIDADE_INCOMPATIVEL", "atividade": "serviço sem circulação de mercadoria",
+                  "norma": "LC 87/1996, art. 2º"}, "elegibilidade_juridica": {"status": "inelegivel"}}
+},
+"carteira": {
+  "RET1": {"natureza": "pacificado", "fundamento": "norma da retenção e da dedução, em uma linha",
+           "monetizacao": {"via": ["deducao_escrituracao"], "como": "abater o saldo das contribuições dos meses seguintes, retificando a escrituração",
+                           "absorve_em": "PIS e COFINS"},
+           "prescricao": {"primeira_competencia": "2022-11", "data_limite": "2027-12-20"},
+           "composicao": [{"parcela": "retenção das notas confirmada pela Receita", "valor": 100.0, "situacao": "retido_nao_deduzido", "prova": "externa"},
+                          {"parcela": "retenção já usada em compensação antiga", "valor": 40.0, "situacao": "ja_pedido"}]}
+}
+```
+
+`familias` cobre todas as famílias do catálogo (`familias.py propor` gera o esqueleto; `listar` mostra os ids).
+`carteira.<id>` pode ser informada também dentro de `apresentacao` no `registrar`, com as mesmas chaves; a
+especificação prevalece. O valor registrado do achado tem de ser a soma das parcelas que contam (aqui, 100,00).
+A coluna de classificação do Sumário e do quadro de pendentes passa a receber "Pacificado" ou "Não pacificado" a
+partir da carteira; item não pacificado não pode ir "Sim" no Termo.
+
+## Verificação judicial e estimada na tabela (18/11/2026)
+
+```json
+"processos_judiciais": {
+  "0000000-00.2024.4.05.0000": {"tribunal": "TRF5, 1º grau", "partes": "empresa x União", "objeto": "exclusão do ISS da base do PIS/COFINS",
+    "periodo": "desde 2019", "liminar": "indeferida", "sentenca": "procedente", "recurso": "apelação da União", "transito_em_julgado": false,
+    "situacao": "aguarda julgamento da apelação", "inteiro_teor_lido": true, "consultado_em": "2026-11-18"}
+},
+"carteira": {"TESE1": {"verificacao_judicial": {"estado": "acao_pendente_de_julgamento", "consultado_em": "2026-11-18",
+    "fontes": [{"tribunal": "TRF5, 1º grau", "chave": "CNPJ da matriz", "resultado": "consultado"}],
+    "processos": ["0000000-00.2024.4.05.0000"], "efeito": "aguardar_transito_em_julgado",
+    "proxima_acao": "acompanhar a apelação; não propor nova ação", "limites": "filiais e 2º grau não consultados"}}}
+```
+
+Estados e efeitos aceitos estão em `scripts/judicial.py`. A frase da verificação entra sozinha na situação da linha do Sumário e no
+quadro de teses do `carteira.md`. Para levar uma estimada à tabela principal, inclua em `linhas` uma linha cujo componente é o achado
+estimado, com a sua `evidencias.<ID>`; `autorizacao_termo: "Sim"` nessa linha é recusado.

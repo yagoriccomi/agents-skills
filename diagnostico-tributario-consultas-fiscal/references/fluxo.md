@@ -34,7 +34,7 @@ Consultas padrão do pool: 003, 004/005, 010, 011, 012, 013, 014, 015, 017, 021 
 
 ## 5. Fase não cumulativa
 
-Energia (012/015: notas só na EFD ICMS-IPI, base sem o ICMS, 9,25%), insumos (017), fretes (015), imobilizado (014), estoque de abertura (`scripts/estoque_abertura.py`: estoque contábil × 3,65% como prévia Médio; H005 zerada e F150 ausente confirmam). Base de crédito de 2026: conferir que o ICMS das entradas já foi excluído (item − ICMS ≈ base).
+Energia (012/015: notas só na EFD ICMS-IPI, base sem o ICMS, 9,25%), insumos (017), fretes (015), imobilizado (014), estoque de abertura (`scripts/estoque_abertura.py`: estoque contábil × 3,65% como prévia Médio; H005 zerada e F150 ausente confirmam). **Só o estado `OPORTUNIDADE_PREVIA` impresso na última linha gera oportunidade.** Série da 003 que já começa em regime 1 ou 3 (`SEM_PROVA_DE_VIRADA`), virada para o regime 3 (`PENDENTE_VALIDACAO_TRIBUTARIA`) e virada fora de janeiro sem estoque na data (`ESTOQUE_NA_DATA_NAO_LOCALIZADO`) ficam como pendência visível, sem valor no total; o estoque é o do dia anterior à virada, nunca o de 31/12 do mesmo ano por padrão. Base de crédito de 2026: conferir que o ICMS das entradas já foi excluído (item − ICMS ≈ base).
 
 ## 5b. Checagem obrigatória antes de qualquer "pago a maior", "indébito" ou saldo (Diego, 15/11/2026)
 
@@ -52,6 +52,29 @@ Sem 1 a 4 concluídos, a linha vai para "a conferir" (Pendências), nunca para o
 - **101:** "débito exigível no SIEF" só vale contra a Situação Fiscal; parcelamento sem composição coletada explica quase tudo; "DARF pago a maior" de 12 é provavelmente o 13º (DCTFWeb Anual não coletada).
 - **ICMS:** `scripts/icms_entradas_previa.py` calcula a prévia da 036 pela taxa histórica da própria empresa (teto 3,95% para Simples) e traz o regime do fornecedor das consultas 073/081 (a 001 só tem a própria empresa). CIAP: 040/055/056; sem G125/G130 e sem XML, só estimativa.
 
-## 7–9. Proposta, gravação e fechamento
+## 6a. Triagem de monetização (19/11/2026)
 
-Veja `planilha.md`. A proposta tem: tabela das linhas (número, tema, valor, grau), as dúvidas por linha, a lista "a conferir" e o que depende do Diego. O resumo final lista o gravado, o que fica em aberto e o que falta coletar; não liste a revisão independente dos SPEDs como pendente (só se o Diego pedir para o cliente).
+Antes de aprofundar qualquer frente: `carteira.<id>.perspectiva` (com os últimos 6 meses completos por tributo e via) + `python -I scripts/monetizacao.py triagem "<especificacao.json>"` (método em `investigacao.md`). Só o que sair "aprofundar" recebe investigação longa, subagente ou pedido ao cliente; "checagem pontual" começa pela verificação mais barata (apuração mensal × guias pagas antes de pedir XML); "registrar e seguir" fica na carteira e a frente para.
+
+## 6b. Camada 2: investigação por famílias (18/11/2026)
+
+As etapas 4 a 6 leem o que as consultas mostram. Antes de propor, percorra a matriz de famílias
+(`scripts/familias.py propor`), que cobre o que nenhuma consulta mostra. Ordem que rende mais:
+
+1. **Retenções sofridas** (`scripts/retencoes_efd.py "<pasta>"` para PIS/COFINS; 098 e informes para IRRF; Reinf e
+   DCTFWeb para os 11%). Retido maior que deduzido, ou retenção em mês sem débito, é indício forte.
+2. **Pago × declarado × compensado** (papéis 100 e 101 da Central): duplicidade, pagamento a maior, saldo de crédito
+   reconhecido sem uso, pedido parado. Sempre com a checagem 5b.
+3. **Saldos contábeis** de tributos a recuperar na ECD, por ano: de onde vêm e por que não foram usados.
+4. **Efeitos em IRPJ/CSLL**: Selic de créditos tributada, exclusões não feitas, deduções e incentivos. Confira antes se o
+   saldo negativo do ano ainda está em análise.
+5. **Folha**, quando houver: rubricas, RAT/FAP por estabelecimento, regime, recolhimentos.
+6. **Teses e benefícios do setor**: pesquisa com fonte e data; própria base e ISS só nos meses com tributo devido.
+7. **Economia futura**: o que não se recupera do passado e vale daqui para frente, por ano, fora do total.
+
+Cada hipótese segue o ciclo de `investigacao.md` até a via de recuperação. O resultado vai para `familias` e `carteira`
+na especificação.
+
+## 7–10. Proposta, gravação e fechamento
+
+Veja `planilha.md` e `entrega-executiva.md`. A proposta tem: tabela das linhas (número, tema, valor, Pacificado ou Não pacificado, como se recupera e até quando), as dúvidas por linha, a lista "a conferir" e o que depende do Diego. O resumo final lista o gravado, o que fica em aberto e o que falta coletar. A revisão de fechamento (uma rodada, `revisao-independente.md`) é padrão; a auditoria completa dos SPEDs só quando o Diego pedir, e não se lista como pendente.

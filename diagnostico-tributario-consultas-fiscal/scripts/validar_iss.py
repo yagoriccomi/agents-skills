@@ -77,8 +77,10 @@ def main(pasta):
 if __name__ == '__main__':
     try:
         sys.stdout.reconfigure(encoding='utf-8')
-    except Exception:
-        pass
+    except AttributeError as erro:
+        # D4 (F0): erro recuperável. Saída sem reconfigure: o texto pode perder acentos, mas o resultado do
+        # portão é o código de saída (0/1), que não depende da codificação. Avisa em vez de calar.
+        print(f'[AVISO] saída sem UTF-8 ({erro})', file=sys.stderr)
     if len(sys.argv) < 2:
         print(__doc__)
         sys.exit(2)

@@ -72,3 +72,35 @@ Cada item tem a causa e o teste que o evita. Leia antes de calcular qualquer val
 - **Forma de tributação irretratável no ano.** ECF 0010 = "3 – Lucro Presumido/Real" (PPRR) não é mudança normal: a opção vale o ano inteiro (1ª quota paga). Sem obrigatoriedade documentada (limite, benefício fiscal, lucros no exterior), trate como inconsistência de enquadramento e calcule IRPJ/CSLL das duas formas antes de declarar risco.
 - **DCTFWeb está na pasta** (`1. Documentos\E-CAC\DCTF Web`, PDFs "DeclaracaoCompleta"). Os `.dec` da DCTF terminam em 12/2024: de 2025 em diante leia os PDFs (código de receita, período, débito) antes de dizer que um tributo "não foi declarado".
 - **096 não é oportunidade em mês cumulativo.** A síntese da 096 (DRE × créditos) soma "gap" de combustível, manutenção etc. como crédito mesmo no regime cumulativo; só vale nos meses não cumulativos da 003.
+
+## Camada 2, valor que conta e entrega (lições de 18/11/2026)
+
+- **Contar como pago o que não foi quitado.** Débito "quitado" por compensação não homologada continua devido; não entra em pagamento indevido, duplicidade nem base indevida. Confira a situação de cada compensação antes de somar.
+- **Contar crédito que não volta.** Compensação já homologada consumiu o crédito: o que se recupera é o DARF pago em duplicidade, não o crédito usado. Só a compensação em análise pode ser retificada ou cancelada.
+- **Acessório sem principal.** Selic e atualização só valem sobre crédito de origem reconhecido ou ainda em análise. Liste os pedidos de origem um a um e tire os não reconhecidos.
+- **Efeito em IRPJ/CSLL sem via.** Exclusão ou dedução que aumenta saldo negativo só se aproveita se o pedido daquele ano ainda está em análise ou não foi feito. Ano com decisão não aceita complemento: não é oportunidade, ainda que a conta esteja certa.
+- **Tese de base em mês sem tributo.** Exclusão de base (ISS, própria base, ICMS) calcula-se só nos meses e receitas em que houve contribuição devida. Mês de alíquota zero, suspensão ou benefício não tem o que excluir.
+- **Já pedido que parece saldo.** Retenção, pagamento ou crédito que consta de pedido antigo, mesmo negado e em discussão, sai do saldo novo: é exposição, não oportunidade. Controle de saldo em branco na escrituração não prova que nada foi pedido.
+- **Fonte externa incompleta usada como prova.** Informe, DIRF ou planilha de terceiro só confirma o que cobre. Antes de comparar totais, saiba se a fonte está completa; se não está, compare só as fontes pagadoras que ela traz.
+- **Leitura parcial apresentada como total.** Ao extrair valores de dezenas de documentos, conte linhas lidas × linhas existentes. Extração que pegou parte não fecha valor comprovado.
+- **Duas escriturações da mesma coisa que não batem.** Retenção na nota (A100) muito maior que a informada (F600) não é "sem retenção": é a pista. Cruze por fonte pagadora, pelo razão e pela data de recebimento.
+- **Precedente que não alcança o caso.** Solução de consulta ou tese sobre um tipo de retenção ou de receita não vale automaticamente para outro. Leia a ementa e diga o que ela cobre.
+- **"Falta comprovante" sem dono.** Se a nota, o razão e o recebimento líquido provam o fato, a empresa cumpriu o ônus dela; declarar e recolher é dever de quem reteve. Diga qual documento falta, de quem e para quê, ou não diga que falta.
+- **Promover estimada para caber na tabela.** Não marque como confirmada a oportunidade cuja realização depende de terceiro: registre a composição com a parcela condicional e a condição.
+- **Editar o Sumário à mão.** Tira o arquivo do padrão e do registro. Toda mudança passa pela especificação e pelo motor.
+- **Aba de evidência emprestada.** Linha que aponta para a aba de outra, ou aba que só mostra o resíduo, não tem evidência própria.
+- **Total com rótulo errado.** "Total confirmado" que soma item estimado ou não pacificado engana. Termo que diz "via administrativa" e lista item que depende de ação judicial também.
+- **Capacidade de monetização pelo débito bruto.** O que absorve crédito é o débito depois das deduções do próprio mês (retenções, compensações recorrentes), por grupo de tributo.
+- **Abrir intimação para "só ler".** No e-CAC a abertura conta como ciência e inicia o prazo. É decisão do cliente.
+- **Saldo contábil tratado como crédito.** Conta de tributo a recuperar com saldo é ponto de partida: sem origem fiscal identificada, não é crédito disponível.
+- **Base calculada que não fecha com a apuração.** Valor tirado de consulta ou de itens de nota reconcilia-se com o que a apuração mostra (contribuição do mês, ajustes de base e de contribuição). A empresa pode ter feito a exclusão por ajuste (M215/M615 na base, M220/M620 na contribuição) e não no item; coluna "atualizada" de consulta não é valor nominal.
+- **Controle em branco lido como "sem saldo".** Controle de retenções (1300/1700) zerado ou não preenchido não prova que não há retenção livre: compare o retido nas notas com o deduzido, mês a mês.
+- **Casar terceiro por raiz de CNPJ.** DIRF, informe e despacho casam por CNPJ de 14 dígitos; pela raiz, a retenção de uma filial vira prova de outra.
+- **Situação inferida pela ausência.** Compensação "cancelada" porque não apareceu numa consulta, ou crédito "livre" porque não se achou pedido: a situação vem do documento (despacho, consulta de processamento), com o valor amortizado quando houve homologação parcial.
+- **Cobertura anual aplicada ao mês errado.** Documento que confirma um ano-calendário não cobre o mês cuja retenção ou pagamento caiu no ano seguinte: teste caixa × competência.
+- **Nomear errado quem declara.** Diga de quem é cada declaração (a retenção na Reinf é informada pelo prestador ou pelo tomador, conforme o evento) antes de chamá-la de prova de terceiro.
+- **Valor sem origem.** Todo valor que vai ao cliente cita o arquivo e o cálculo de onde saiu, e a lista detalhada fecha com o total (soma de controle). Número que não se reproduz não entra.
+- **Alerta automático lido como achado.** Divergência apontada por papel automático (retificadora que substitui a original, 13º, período não equivalente) confere-se no documento antes de virar oportunidade ou risco.
+- **Prescrição mal contada.** O prazo conta do pagamento ou do fato que gerou o crédito, não do fim do ano nem da competência; informe o dia. Número de tema, tribunal e relator confere-se na fonte antes de citar.
+- **Incentivo com conta linear.** Dedução ou benefício com limite, trava ou condição (quem recebe, quanto do lucro, opção no ano) recompõe-se por componente; alíquota cheia sobre a base inteira superestima.
+- **Economia que custa mais do que rende.** Mudança de regime ou de procedimento só se recomenda depois de simular o efeito completo, com o que piora.

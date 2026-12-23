@@ -90,6 +90,30 @@ def ler_efd(caminho):
     return notas
 
 
+def menciona_iss(texto):
+    return bool(re.search(r'\bISS(QN)?\b', str(texto or '').upper()))
+
+
+AJUSTES_DE_REDUCAO = {'M215': ('pis', 'base'), 'M615': ('cofins', 'base'), 'M220': ('pis', 'contribuicao'), 'M620': ('cofins', 'contribuicao')}
+
+
+def reducoes_base(caminho):
+    """Ajustes de REDUÇÃO feitos na apuração: da base (M215 = PIS, M615 = COFINS) e da contribuição (M220, M620).
+    Devolve [{tributo, natureza: base|contribuicao, registro, codigo, valor, descricao}].
+
+    A empresa pode excluir o ISS aqui, e não no item da nota (18/11/2026): ora reduz a base, ora reduz a contribuição.
+    Sem ler estes registros, o ISS que ela já excluiu aparece como crédito a recuperar."""
+    saida = []
+    with open(caminho, encoding='latin-1') as f:
+        for linha in f:
+            p = linha.rstrip('\n').split('|')
+            if len(p) > 6 and p[1] in AJUSTES_DE_REDUCAO and p[2] == '0':     # |REG|IND_AJ|VL_AJ|COD_AJ|NUM_DOC|DESCR_AJ|DT_REF|
+                tributo, natureza = AJUSTES_DE_REDUCAO[p[1]]
+                saida.append({'tributo': tributo, 'natureza': natureza, 'registro': p[1], 'codigo': p[4], 'valor': num(p[3]),
+                              'descricao': p[6].strip()})
+    return saida
+
+
 def ler_dre(raiz):
     """ISS despesa por trimestre na DRE (consulta 082, aba Base, conta com 'ISS' e 'FATURAMENTO')."""
     import openpyxl
@@ -127,9 +151,13 @@ def total_consulta_011(raiz):
         return None
     wb = openpyxl.load_workbook(achados[0], read_only=True, data_only=True)
     try:
+        if 'Base' not in wb.sheetnames:      # consulta bruta, sem a aba Base: fica sem a conciliação com a 011, mas a avaliação segue
+            return None
         it = wb['Base'].iter_rows(values_only=True)
-        cab = [str(c) for c in next(it)]
+        cab = [str(c) for c in next(it, ())]
         ix = {c: i for i, c in enumerate(cab)}
+        if not {'CST Cofins', 'Registros', 'Vlr Item'} <= set(ix):
+            return None
         por = collections.defaultdict(float)
         for r in it:
             if str(r[ix['CST Cofins']]) == '01':
@@ -154,6 +182,10 @@ def avaliar(raiz):
             if n['iss'] > 0 and tot > 0:
                 taxa_tomador[n['nome']].append(round(100 * n['iss'] / tot, 2))
     taxa_media = {k: sorted(v)[len(v) // 2] for k, v in taxa_tomador.items()}
+    # Ajustes de redução da base (M215/M615) e da contribuição (M220/M620). É exclusão do ISS o ajuste cuja descrição o diz,
+    # ou o de mesmo registro e código que a própria empresa descreve como ISS em outro mês (a descrição costuma vir vazia em parte dos meses).
+    reducoes = {comp: reducoes_base(arq) for comp, arq in arquivos.items()}
+    codigos_iss = {(r['registro'], r['codigo']) for lista in reducoes.values() for r in lista if menciona_iss(r['descricao'])}
     soma_base_a100_cst01 = 0.0
     for comp, notas in todas.items():
         a = dict(notas=len(notas), base_servicos=0.0, base_tributada=0.0, iss_informado=0.0, iss_dre_trimestre=None,
@@ -207,6 +239,34 @@ def avaliar(raiz):
                         iss_item = i['valor'] * taxa / 100
                         a['previa_vazio_pis'] += iss_item * i['aliq_pis'] / 100
                         a['previa_vazio_cofins'] += iss_item * i['aliq_cof'] / 100
+        zero = lambda: {'pis': 0.0, 'cofins': 0.0}
+        red = {'base': zero(), 'contribuicao': zero()}
+        red_outras = zero()
+        for r in reducoes[comp]:
+            if menciona_iss(r['descricao']) or (r['registro'], r['codigo']) in codigos_iss:
+                red[r['natureza']][r['tributo']] += r['valor']
+            elif r['natureza'] == 'base':
+                red_outras[r['tributo']] += r['valor']
+        a['reducao_iss_pis'], a['reducao_iss_cofins'] = red['base']['pis'], red['base']['cofins']
+        a['reducao_contrib_iss_pis'], a['reducao_contrib_iss_cofins'] = red['contribuicao']['pis'], red['contribuicao']['cofins']
+        a['outras_reducoes'] = max(red_outras['pis'], red_outras['cofins'])
+        a['excluido_por_ajuste'], a['ajuste_a_confirmar'] = 0.0, False
+        dentro = a['iss_trib'] - a['ja_excluido']          # ISS que, pelos itens das notas, ainda está na base
+        if dentro > 0.005:
+            cobertura = {}
+            for t, chaves in (('pis', ('efeito_pis', 'estimado_pis', 'adic_pis')), ('cofins', ('efeito_cofins', 'estimado_cofins', 'adic_cof'))):
+                f = min(1.0, red['base'][t] / dentro)                         # 1º: redução da base, em valor de base
+                resto = (a[chaves[0]] + a[chaves[1]]) * (1 - f)               # 2º: redução da contribuição, em valor de contribuição
+                g = min(1.0, red['contribuicao'][t] / resto) if resto > 0.005 else 0.0
+                total = 1 - (1 - f) * (1 - g)
+                total = 1.0 if total >= 0.99 else total                       # tolerância de arredondamento
+                for k in chaves:
+                    a[k] *= 1 - total
+                cobertura[t] = total
+            a['efeito_adicional_o1'] = a['adic_pis'] + a['adic_cof']
+            a['excluido_por_ajuste'] = dentro * min(cobertura.values())
+            # Redução da base sem descrição nem padrão, de valor compatível com o ISS: pode ser a exclusão. Confirmar antes de valorar.
+            a['ajuste_a_confirmar'] = min(cobertura.values()) < 1.0 and 0.5 * dentro <= a['outras_reducoes'] <= 1.5 * dentro
         a['iss_dre_trimestre'] = (dre or {}).get(trimestre(comp))
         periodos[comp] = a
     resultados = []
@@ -221,7 +281,11 @@ def avaliar(raiz):
                  efeito_adicional_o1_cofins=round(a['adic_cof'], 2),
                  estimado_rateio_pis=round(a['estimado_pis'], 2), estimado_rateio_cofins=round(a['estimado_cofins'], 2),
                  previa_iss_vazio_pis=round(a['previa_vazio_pis'], 2), previa_iss_vazio_cofins=round(a['previa_vazio_cofins'], 2),
-                 teto_pis=round(a['teto_pis'], 2), teto_cofins=round(a['teto_cofins'], 2))
+                 teto_pis=round(a['teto_pis'], 2), teto_cofins=round(a['teto_cofins'], 2),
+                 reducao_base_iss_pis=round(a['reducao_iss_pis'], 2), reducao_base_iss_cofins=round(a['reducao_iss_cofins'], 2),
+                 reducao_contribuicao_iss_pis=round(a['reducao_contrib_iss_pis'], 2),
+                 reducao_contribuicao_iss_cofins=round(a['reducao_contrib_iss_cofins'], 2),
+                 outras_reducoes_base=round(a['outras_reducoes'], 2), excluido_por_ajuste_de_base=round(a['excluido_por_ajuste'], 2))
         if a['notas'] == 0 or a['base_servicos'] == 0:
             r.update(resultado='INAPLICAVEL_FUNDAMENTADO', justificativa='Sem nota de serviço de saída (A100) na competência.')
         elif a['base_tributada'] == 0:
@@ -232,6 +296,13 @@ def avaliar(raiz):
         elif a['base_iss_vazio'] > LIMITE_VAZIO * a['base_tributada']:
             r.update(resultado='PENDENTE', dado_faltante=f"VL_ISS vazio em {a['notas_iss_vazio']} nota(s), {a['base_iss_vazio']:.2f} de base tributada: "
                                                          'conferir NFS-e/guia do ISS; valor informado fica como piso.')
+        elif a['excluido_por_ajuste'] > 0 and a['efeito_pis'] + a['efeito_cofins'] + a['estimado_pis'] + a['estimado_cofins'] < 0.005:
+            r.update(resultado='SEM_EFEITO_JUSTIFICADO',
+                     justificativa='O ISS foi excluído na própria apuração, por ajuste de redução da base (M215/M615) ou da contribuição '
+                                   '(M220/M620): não há crédito novo.')
+        elif a['ajuste_a_confirmar']:
+            r.update(resultado='PENDENTE', dado_faltante=f"Há ajuste de redução da base (M215/M615) de {a['outras_reducoes']:.2f}, valor compatível com o ISS "
+                                                         'e sem descrição que o identifique: confirmar se é a exclusão do ISS antes de valorar.')
         elif a['notas_mistas']:
             r.update(resultado='PENDENTE', dado_faltante='Nota com CST misto: ISS rateado pelo valor dos itens (estimado); confirmar o ISS por parcela na NFS-e.')
         elif a['efeito_pis'] + a['efeito_cofins'] == 0:
@@ -312,8 +383,10 @@ def linha_resumo(dados):
 if __name__ == '__main__':
     try:
         sys.stdout.reconfigure(encoding='utf-8')
-    except Exception:
-        pass
+    except AttributeError as erro:
+        # D4 (F0): erro recuperável. Saída sem reconfigure (pythonw, objeto substituto): segue na codificação
+        # que houver, com aviso; a avaliação gravada em JSON não depende do console.
+        print(f'[AVISO] saída sem UTF-8 ({erro})', file=sys.stderr)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('pasta')
     ap.add_argument('--saida', default='')

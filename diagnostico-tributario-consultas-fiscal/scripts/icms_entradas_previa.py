@@ -28,7 +28,7 @@ def regimes(d):
 
 
 def main(pasta, corte, teto, saida):
-    d = os.path.join(pasta, "ICMS e IPI")
+    d = pasta if glob.glob(os.path.join(pasta, "036*.xlsx")) else os.path.join(pasta, "ICMS e IPI")
     s = pd.read_excel(glob.glob(os.path.join(d, "036*.xlsx"))[0], sheet_name="Base"); s["Período"] = pd.to_datetime(s["Período"])
     x = s[(s["Bloqueia Crédito - GIA"] == "N") & (s["CST ICMS"] == 0) & (s["Tipo Item"].str[:2].isin(["01", "00"])) & (s["CFOP"].isin([1101, 2101])) & (s["Período"] >= pd.Timestamp(corte + "01"))].copy()
     x["cnpj"] = x["CNPJ Participante"].astype("int64")

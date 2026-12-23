@@ -24,6 +24,13 @@ com origem 2/3/8 a 4% (Res. Senado 13/2012); carroceria NCM 8707, 18% (art. 52, 
 
 ## 3. Parcelas e fator
 
+Segregar previamente por CNPJ completo, inscrição estadual e UF do estabelecimento.
+Nunca aplicar UF, alíquota ou média de fatores de outra filial. Troca de inscrição
+exige prova de continuidade e subtotal condicionado próprio. Consulta 040 produzida
+com UF global ou fator médio global deve ser recalculada antes de alimentar o painel.
+Meses com fator ausente ficam no subtotal condicionado; não se tornam comprovados.
+
+
 `scripts/ciap_projecao.py`: ICMS ÷ 48 por mês desde a entrada × fator CIAP da competência
 (consulta 058). Confira que a coluna lida é o índice da competência certa (o índice cai
 abaixo de 1 nos meses com saída não tributada). Corte = mês solicitado ou o corrente.
