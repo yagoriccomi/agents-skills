@@ -22,6 +22,17 @@ foreach($en in $z.Entries){
     foreach($mt in [regex]::Matches($t,'<Relationship\b[^>]*TargetMode="External"[^>]*>')){ "ALVO EXTERNO em "+$en.FullName+": "+([regex]::Match($mt.Value,'Target="([^"]+)"').Groups[1].Value); $falhas++ }
   }
 }
+# 1b. identificação de cobertura (Diego, 16/11/2026): arquivo com cobertura incompleta/não verificada precisa trazer a faixa PRELIMINAR / NÃO VALIDADO
+$estadoCob=$null;$temFaixa=$false
+foreach($en in $z.Entries){
+  if($en.FullName -eq 'xl/workbook.xml'){ $sr=New-Object IO.StreamReader($en.Open()); $t=$sr.ReadToEnd(); $sr.Close()
+    $mt=[regex]::Match($t,'Cobertura_Estado"[^>]*>([^<]*)<'); if($mt.Success){ $estadoCob=[regex]::Match($mt.Groups[1].Value,'cobertura_[a-z_]+').Value } }
+  if($en.FullName -eq 'xl/sharedStrings.xml'){ $sr=New-Object IO.StreamReader($en.Open()); $t=$sr.ReadToEnd(); $sr.Close(); if($t -match 'PRELIMINAR — NÃO VALIDADO'){ $temFaixa=$true } }
+}
+if(-not $estadoCob){ "COBERTURA: arquivo sem identificação de cobertura (montagem anterior ao controle); não é falha, mas não vale como cobertura completa" }
+elseif($estadoCob -ne 'cobertura_completa'){
+  if($temFaixa){ "COBERTURA: $estadoCob; faixa PRELIMINAR — NÃO VALIDADO presente" } else { "COBERTURA: $estadoCob SEM a faixa PRELIMINAR — NÃO VALIDADO no arquivo"; $falhas++ }
+} else { "COBERTURA: cobertura_completa (não equivale a validação técnica nem a decisão comercial)" }
 $z.Dispose()
 
 # 2. dinâmicas
@@ -42,13 +53,15 @@ function EncerrarExcel($alvo){
   $proc=Get-Process -Id $alvo.Id -ErrorAction SilentlyContinue
   if($proc -and $proc.ProcessName -eq 'EXCEL' -and $proc.StartTime -eq $alvo.Inicio){Stop-Process -Id $alvo.Id -Force -ErrorAction SilentlyContinue}
 }
-$xl=New-Object -ComObject Excel.Application
+. (Join-Path $PSScriptRoot 'excel_propriedade.ps1')   # registro de propriedade opt-in (só com EXCELCTL_RAIZ e EXCELCTL_TAREFA_ID)
+$ctx=Novo-ExcelPropriedade 'conferir_evidencia.ps1';$xl=$ctx.Excel;$propExcel=$ctx.Prop;$fimExcel=$null   # reserva → cria → registra (opt-in)
 $meuExcel=ExcelDaInstancia $xl;if(-not $meuExcel){"[AVISO] Excel desta conferência não identificado pela janela: se ele não fechar sozinho, não será encerrado à força."}
 foreach($__p in @('Visible','DisplayAlerts','EnableEvents','AskToUpdateLinks')){ Tenta{$xl.$__p=$false}|Out-Null }; Tenta{$xl.AutomationSecurity=3}|Out-Null
 $wb=$null; $nome=Split-Path $cp -Leaf
 try{
   Tenta{ $null=$xl.Workbooks.Open($cp,0) }|Out-Null
   for($k=0;$k -lt 600;$k++){ try{ $wb=$xl.Workbooks.Item($nome); if($wb.Worksheets.Count -gt 0){break} }catch{}; Start-Sleep -Milliseconds 500 }
+  Mudar-EstadoExcel $propExcel 'EM_USO'
   foreach($sh in @(Tenta{$wb.Worksheets})){
     if($sh.Visible -ne -1){continue}
     $c=[int](Tenta{$sh.PivotTables().Count})
@@ -67,10 +80,16 @@ try{
   }
 }catch{ "ERRO: "+$_.Exception.Message; $falhas++ }
 finally{
-  try{ if($wb){ Tenta{$wb.Close($false)}|Out-Null } }catch{}; try{ Tenta{$xl.Quit()}|Out-Null }catch{}
-  Start-Sleep 2; EncerrarExcel $meuExcel
+  if($propExcel){
+    try{ if($wb){ Tenta{$wb.Close($false)}|Out-Null } }catch{}
+    $fimExcel=Encerrar-InstanciaExcel $xl $propExcel 'conferir_evidencia.ps1'
+  }else{
+    try{ if($wb){ Tenta{$wb.Close($false)}|Out-Null } }catch{}; try{ Tenta{$xl.Quit()}|Out-Null }catch{}
+    Start-Sleep 2; EncerrarExcel $meuExcel
+  }
   Remove-Item -LiteralPath $dest -Recurse -Force -ErrorAction SilentlyContinue
 }
+if(-not (Encerramento-Aceito $fimExcel)){ "FALHA ENCERRAMENTO: o Excel desta conferência (PID $($propExcel.Id)) não encerrou ($fimExcel); registro mantido para o controlador."; $falhas++ }
 # 3. ISS (Tema 118): sem registro rastreável da avaliação, não há "0 falha(s)".
 if(-not $Raiz){ $d=[IO.Path]::GetDirectoryName($Arquivo); while($d -and -not (Test-Path -LiteralPath (Join-Path $d 'especificacao.json'))){ $pai=[IO.Path]::GetDirectoryName($d); if(-not $pai -or $pai -eq $d){$d=$null;break}; $d=$pai }; $Raiz=$d }
 if($Raiz){

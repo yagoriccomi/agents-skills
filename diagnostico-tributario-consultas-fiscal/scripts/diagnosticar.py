@@ -11,9 +11,13 @@ import uuid
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from levantamento import Contexto, executar_recortes
-from contrato import carregar_spec, caminho, dinheiro, hash_base, parametros_analise, salvar_json, versao_arquivo
+from contrato import (arquivos_da_skill, carregar_spec, caminho, dinheiro, hash_base, parametros_analise,
+                      salvar_json, versao_arquivo, versao_skill)
 from iss_base import caminho_avaliacao, linha_resumo
 from validar_iss import validar as validar_iss
+from frentes import avaliar_cobertura, estado_cobertura
+from familias import avaliar_investigacao, carregar_familias, incorporar
+from carteira import avaliar_carteira, tabela_markdown
 
 
 def arquivar(origem, destino, esperado=None):
@@ -33,8 +37,11 @@ def diagnosticar(especificacao):
     pacote.mkdir(parents=True, exist_ok=False)
     estado = pacote / 'diagnostico.json'
     apresentacao = saida / 'apresentacoes' / versao
+    raiz_skill = Path(__file__).resolve().parent.parent
+    skill = versao_skill(raiz_skill)       # qual implementação produziu esta versão: hash, grupos, commit e release
     meta = {'versao_analise': versao, 'cliente': spec.get('cliente') or raiz.name,
-            'raiz_cliente': str(raiz), 'escopo': spec.get('escopo') or list(spec.get('consultas', {}))}
+            'raiz_cliente': str(raiz), 'escopo': spec.get('escopo') or list(spec.get('consultas', {})),
+            'versao_skill': skill}
     salvar_json(estado, dict(meta, estado='em andamento'))
     try:
         # Conferência obrigatória do ISS (Tema 118): sem registro rastreável por competência, a versão não é concluída.
@@ -48,6 +55,8 @@ def diagnosticar(especificacao):
         arquivar(regras, pacote / 'recortes.py')
         parametros = parametros_analise(spec)
         salvar_json(pacote / 'parametros.json', parametros)
+        salvar_json(pacote / 'skill_versao.json', {'versao_skill': skill, 'arquivos': arquivos_da_skill(raiz_skill),
+                                                   'consultas_declaradas': sorted(spec.get('consultas', {}))})
         for relativo in spec.get('arquivos_analise', []):
             ctx.documentos[relativo] = versao_arquivo(caminho(raiz, relativo))
         ctx.documentos[str(avaliacao_iss.relative_to(raiz))] = versao_arquivo(avaliacao_iss)
@@ -83,6 +92,14 @@ def diagnosticar(especificacao):
                 raise ValueError(f'{codigo}: consulta declarada sem leitura ou limitação documentada')
             cobertura['fora_da_leitura'][codigo] = motivo
         cobertura['sem_achados'] = sorted(ctx.fontes.keys() - {a['consulta'] for a in ctx.achados})
+        # Gate de completude: cada consulta e frente identificada tem destino explícito; sem isso a versão sai PRELIMINAR.
+        validacao_cobertura = avaliar_cobertura(spec, raiz, ctx.achados, estrito=False)
+        # Camada 2 (18/11/2026): toda família de oportunidade tem estado, e toda oportunidade tem natureza, monetização, prazo e
+        # composição do valor. Pendência aqui deixa a versão PRELIMINAR pelo mesmo caminho do gate de cobertura.
+        catalogo_familias = carregar_familias()
+        investigacao = avaliar_investigacao(spec, ctx.achados, catalogo_familias)
+        carteira = avaliar_carteira(spec, ctx.achados, investigacao, catalogo_familias)
+        validacao_cobertura = incorporar(validacao_cobertura, investigacao, carteira)
         totais = {}
         resumo = [f"Diagnóstico {meta['cliente']} · {versao}", f"Escopo: {meta['escopo']}",
                   f"Consultas lidas: {', '.join(ctx.fontes) or 'nenhuma'}. Achados: {len(ctx.achados)}."]
@@ -116,6 +133,8 @@ def diagnosticar(especificacao):
                               + (f" | sobrepostas, sem subtotal conjunto: {', '.join(ap['sobrepostas_fora_do_subtotal'])}" if sobrepostas else ''))
         iss = json.loads(avaliacao_iss.read_text(encoding='utf-8-sig'))
         resumo.append(linha_resumo(iss))
+        resumo.append(validacao_cobertura['resumo'])
+        resumo.append(carteira['resumo'])
         resumo.extend(f'{k}: {v}' for k,v in cobertura['fora_da_leitura'].items())
         resumo.extend(cobertura['limitacoes'])
         if cobertura['sem_achados']:
@@ -138,21 +157,73 @@ def diagnosticar(especificacao):
                 comuns = ids.intersection(b['linhas_origem'])
                 if comuns:
                     sobreposicoes.append({'achados': [b['id'], a['id']], 'linhas_origem': sorted(comuns)})
-        reg.update(meta, sobreposicoes=sobreposicoes, cobertura=cobertura, totais_por_status=totais, documentos_arquivados=documentos,
+        reg.update(meta, sobreposicoes=sobreposicoes, cobertura=cobertura, validacao_cobertura=validacao_cobertura,
+                   carteira=carteira, totais_por_status=totais, documentos_arquivados=documentos,
                    iss={'totais': iss['totais'], 'cenarios': iss['cenarios'], 'avaliacao': str(avaliacao_iss.relative_to(raiz)),
                         'entradas_hash': iss['entradas_hash']})
         salvar_json(pacote / 'achados.json', reg)
         (pacote / 'resumo.txt').write_text('\n'.join(resumo) + '\n', encoding='utf-8')
+        salvar_json(pacote / 'carteira.json', carteira)
+        (pacote / 'carteira.md').write_text(tabela_markdown(carteira), encoding='utf-8')
         salvar_json(apresentacao / 'estado.json', dict(versao_analise=versao, estado='aguardando montagem'))
         # Última gravação libera a leitura do pacote. Uma interrupção deixa a versão inelegível.
-        salvar_json(estado, dict(meta, estado='concluído', registro_sha256=hash_base(pacote / 'achados.json')))
+        salvar_json(estado, dict(meta, estado='concluído', registro_sha256=hash_base(pacote / 'achados.json'),
+                                 cobertura=estado_cobertura(reg), cobertura_pendencias=len(validacao_cobertura['pendencias'])))
     except Exception as erro:
         salvar_json(estado, dict(meta, estado='falhou', erro=str(erro)))
         raise
+    # Painel final [PF]: a carteira da versão fica pronta para a revisão do Diego (references/carteira-painel.md). A
+    # geração da entrega revisada roda este motor de novo com spec['revisao'] e não regrava a carteira que ele revisa.
+    # Falha no painel preserva a análise, mas impede declarar a execução concluída.
+    if not spec.get('revisao'):
+        try:
+            from carteira_automatica import gravar as gravar_carteira
+            arq, aviso = gravar_carteira(pacote)
+            print(f'[PF] Carteira pronta para revisão no painel final: {arq}', file=sys.stderr)
+            if aviso:
+                print('[AVISO] ' + aviso, file=sys.stderr)
+        except Exception as erro:
+            salvar_json(estado, dict(meta, estado='falhou_painel', erro=str(erro), analise_preservada=True))
+            raise RuntimeError(f'Painel não gerado; análise preservada em {pacote}: {erro}') from erro
+        if aviso:
+            salvar_json(estado, dict(meta, estado='reconciliar_carteira', erro=aviso, analise_preservada=True))
+            raise RuntimeError(aviso)
+        if estado_cobertura(reg) != 'cobertura_completa':
+            salvar_json(estado, dict(meta, estado='trabalho_local_pendente', cobertura=estado_cobertura(reg), analise_preservada=True))
+            raise RuntimeError('Concluir itens de cobertura local antes de devolver para revisão; carteira preservada para continuação.')
     return pacote
 
 
+def configurar_saida():
+    """D1 (F0, 16/11/2026): stdout e stderr em UTF-8 em qualquer ambiente, inclusive com `python -I`, que ignora
+    PYTHONIOENCODING. Sem isso, em pipe no Windows o caminho do pacote ("2. Diagnóstico") saía em cp1252 e quem lê
+    em UTF-8 recebia o caminho corrompido. Mesmo padrão de levantamento.py."""
+    for nome in ('stdout', 'stderr'):
+        fluxo = getattr(sys, nome)
+        try:
+            fluxo.reconfigure(encoding='utf-8', errors='backslashreplace')
+        except AttributeError as erro:
+            # Erro recuperável: saída sem reconfigure (pythonw, objeto substituto). Use --json, que só emite ASCII.
+            if sys.stderr is not None and nome == 'stdout':
+                print(f'[AVISO] saída sem UTF-8 ({erro}); use --json', file=sys.stderr)
+
+
 if __name__ == '__main__':
+    configurar_saida()
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('especificacao')
-    print(diagnosticar(p.parse_args().especificacao))
+    p.add_argument('--json', action='store_true',
+                   help='uma linha JSON só com ASCII (acentos escapados), para leitura por outro programa: '
+                        '{"estado": "concluído", "pacote": ...} ou, na falha, {"estado": "falhou", "erro": ...}')
+    args = p.parse_args()
+    try:
+        pacote = diagnosticar(args.especificacao)
+    except Exception as erro:
+        # A falha continua impeditiva: o traceback vai para o stderr e o código de saída é 1.
+        if args.json:
+            print(json.dumps({'estado': 'falhou', 'erro': f'{type(erro).__name__}: {erro}'}, ensure_ascii=True))
+        raise
+    if args.json:
+        print(json.dumps({'estado': 'concluído', 'pacote': str(pacote)}, ensure_ascii=True))
+    else:
+        print(pacote)

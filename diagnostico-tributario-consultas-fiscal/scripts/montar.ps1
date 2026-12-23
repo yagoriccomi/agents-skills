@@ -24,6 +24,8 @@ function EncerrarExcel($alvo){
   $proc=Get-Process -Id $alvo.Id -ErrorAction SilentlyContinue
   if($proc -and $proc.ProcessName -eq 'EXCEL' -and $proc.StartTime -eq $alvo.Inicio){Stop-Process -Id $alvo.Id -Force -ErrorAction SilentlyContinue}
 }
+# Registro de propriedade da instância (opt-in: só age com EXCELCTL_RAIZ e EXCELCTL_TAREFA_ID; sem elas tudo abaixo se comporta como sempre).
+. (Join-Path $PSScriptRoot 'excel_propriedade.ps1')
 function Tenta([scriptblock]$bloco){
   for($tentativa=0;$tentativa -lt 240;$tentativa++){
     try{return & $bloco}catch{if("$_" -match '0x8001010A|0x80010001|rejeitada|ocupad'){Start-Sleep -Milliseconds 500}else{throw}}
@@ -46,17 +48,21 @@ function Centavos($v){
   if($v -is [double] -or $v -is [single]){$v=[decimal]::Parse(([double]$v).ToString('G15',[Globalization.CultureInfo]::InvariantCulture),[Globalization.NumberStyles]::Float,[Globalization.CultureInfo]::InvariantCulture)}
   return [math]::Round([decimal]$v,2,[MidpointRounding]::AwayFromZero)
 }
+function Igual($real,$previsto,[string]$rotulo){
+  if($null -eq $real -or -not ($real -is [double] -or $real -is [decimal] -or $real -is [int])){throw "$rotulo sem valor numérico"}
+  if((Centavos $real) -ne (Centavos $previsto)){throw "$rotulo : $real != $previsto"}
+}
 # Termo: a autorização é a DECISÃO COMERCIAL registrada no layout (decisao_comercial.autorizado ou autorizacao_termo).
 # Sem decisão expressa = 'Não' (não autorizado até decisão; não é rejeição definitiva). Nunca herdada do modelo nem derivada do grau.
+# Correção da skill ativa (16/11/2026) incorporada sem mudar o comportamento: decisão inválida e 'Sim' em grau Alto/tese judicial REPROVAM a montagem
+# (antes o Alto virava 'Não' em silêncio), e a conferência compara o arquivo com a decisão registrada, não com ele mesmo.
+# Gate de cobertura (mantido): 'Sim' só com decisao_autorizacao {por, data, referencia}; montagem_spec.py já valida, aqui é a defesa em profundidade.
 function DecisaoTermo($l){
   $d=$(if($l.decisao_comercial -and $l.decisao_comercial.autorizado){[string]$l.decisao_comercial.autorizado}elseif($l.autorizacao_termo){[string]$l.autorizacao_termo}else{'Não'})
   if($d -cnotin 'Sim','Não'){throw "Termo: decisão inválida '$d' para o item '$($l.item)'"}
   if($d -eq 'Sim' -and $l.tipo -eq 'Oportunidade' -and ($l.grau -eq 'Alto' -or [string]$l.situacao -match '^\s*Tese judicial')){throw "Termo: item '$($l.item)' (grau Alto/tese judicial) não pode constar como autorizado no Termo administrativo"}
+  if($d -eq 'Sim'){foreach($c in 'por','data','referencia'){if(-not $l.decisao_autorizacao -or -not [string]$l.decisao_autorizacao.$c){throw "Termo: item '$($l.item)' consta 'Sim' sem decisao_autorizacao.$c (decisão expressa registrada)"}}}
   return $d
-}
-function Igual($real,$previsto,[string]$rotulo){
-  if($null -eq $real -or -not ($real -is [double] -or $real -is [decimal] -or $real -is [int])){throw "$rotulo sem valor numérico"}
-  if((Centavos $real) -ne (Centavos $previsto)){throw "$rotulo : $real != $previsto"}
 }
 function Link($aba,[string]$celula,[string]$alvo,[string]$texto){
   $cel=$aba.Range($celula);if($cel.Hyperlinks.Count){$null=$cel.Hyperlinks.Delete()}
@@ -92,14 +98,14 @@ if(Test-Path -LiteralPath $m.candidato){
   $null=New-Item -ItemType Directory -Path (Split-Path $backup) -Force;Copy-Item -LiteralPath $m.candidato -Destination $backup
 }
 Copy-Item -LiteralPath $m.modelo -Destination $m.candidato -Force
-$xl=$null;$wb=$null;$abertos=@{};$conferencia=@();$termoConferencia=@();$ok=$false
+$xl=$null;$wb=$null;$propExcel=$null;$fimExcel=$null;$abertos=@{};$conferencia=@();$termoConferencia=@();$ok=$false
 $tempFontes=Join-Path ([IO.Path]::GetTempPath()) ('montar_'+[guid]::NewGuid().ToString('N').Substring(0,8));$nFonte=0
 try{
-  $xl=New-Object -ComObject Excel.Application
+  $ctx=Novo-ExcelPropriedade 'montar.ps1';$xl=$ctx.Excel;$propExcel=$ctx.Prop   # reserva → cria → registra (opt-in); falha de registro fecha a instância e aborta
   $meuExcel=ExcelDaInstancia $xl;if(-not $meuExcel){Write-Warning '[AVISO] Excel desta montagem não identificado pela janela: se ele não fechar sozinho, não será encerrado à força.'}
   foreach($prop in 'Visible','DisplayAlerts','EnableEvents','AskToUpdateLinks'){Tenta{$xl.$prop=$false}|Out-Null}
   Tenta{$xl.AutomationSecurity=3}|Out-Null
-  Tenta{$null=$xl.Workbooks.Open($m.candidato,0)}|Out-Null;$wb=Espera $xl (Split-Path $m.candidato -Leaf)
+  Tenta{$null=$xl.Workbooks.Open($m.candidato,0)}|Out-Null;$wb=Espera $xl (Split-Path $m.candidato -Leaf);Mudar-EstadoExcel $propExcel 'EM_USO'
   # Cálculo manual (só com pasta aberta) durante a montagem: criar tabela/dinâmica de dezenas de milhares de linhas recalcula e o Excel rejeita as chamadas seguintes.
   # Volta ao automático antes do CalculateFull e do Save, para o arquivo entregue não abrir em manual.
   Tenta{$xl.Calculation=-4135}|Out-Null;Tenta{$xl.ScreenUpdating=$false}|Out-Null
@@ -229,20 +235,31 @@ try{
   # O modelo conserva fórmulas de escopo, base legal e percentuais.
   foreach($cfg in $m.sumario.tabelas){
     $lo=$sum.ListObjects.Item([string]$cfg.nome);$linhas=@($m.linhas | Where-Object tipo -eq $cfg.tipo)
-    if($linhas.Count -lt 1){throw 'Bloco vazio: usar modelo sem essa tabela; não criar linha fictícia'}
+    if($linhas.Count -lt 1){
+      while($lo.ListRows.Count -gt 0){$null=$lo.ListRows.Item($lo.ListRows.Count).Delete()}
+      $lo.TotalsRowRange.Cells.Item(1,[int]$cfg.colunas.valor).Value2=0.0
+      continue
+    }
     while($lo.ListRows.Count -lt $linhas.Count){$null=$lo.ListRows.Add()}
     while($lo.ListRows.Count -gt $linhas.Count){$null=$lo.ListRows.Item($lo.ListRows.Count).Delete()}
     for($i=0;$i -lt $linhas.Count;$i++){
       $l=$linhas[$i];$linha=$lo.DataBodyRange.Rows.Item($i+1)
       $linha.Cells.Item(1,[int]$cfg.colunas.item).Value2=[string]$l.item
       $linha.Cells.Item(1,[int]$cfg.colunas.valor).Value2=[double]$l.valor
-      $linha.Cells.Item(1,[int]$cfg.colunas.grau).Value2=[string]$l.grau
+      # 18/11/2026: ao cliente vai a classificação da carteira (Pacificado / Não pacificado) quando ela existe; senão, o grau do layout, como antes.
+      $linha.Cells.Item(1,[int]$cfg.colunas.grau).Value2=[string]$(if($l.classificacao){$l.classificacao}else{$l.grau})
       $cel=$linha.Cells.Item(1,[int]$cfg.colunas.situacao);$fonte=$cel.Font.Name;$tamanho=$cel.Font.Size
       Link $sum ($cel.Address($false,$false)) ((EnderecoAba $l.aba)+'!A1') ([string]$l.situacao)
       $cel.Font.Name=$fonte;$cel.Font.Size=$tamanho;$cel.Font.Color=0;$cel.Font.Underline=-4142
       # Base legal de linhas agrupadas deve incluir todos os tratamentos; expressão vem do cliente.
       if($l.formula_base_legal){$linha.Cells.Item(1,[int]$cfg.colunas.base_legal).Formula=[string]$l.formula_base_legal}
       $linha.EntireRow.AutoFit();Igual $linha.Cells.Item(1,[int]$cfg.colunas.valor).Value2 $l.valor 'Registro x Sumário'
+    }
+    # 18/11/2026: a linha estimada aparece na tabela, marcada na coluna de classificação, e fica FORA do total confirmado.
+    if(@($linhas | Where-Object {$_.estimada}).Count){
+      $faixaClasse=$lo.ListColumns.Item([int]$cfg.colunas.grau).DataBodyRange.Address($true,$true)
+      $faixaValor=$lo.ListColumns.Item([int]$cfg.colunas.valor).DataBodyRange.Address($true,$true)
+      $lo.TotalsRowRange.Cells.Item(1,[int]$cfg.colunas.valor).Formula='=SUMIF('+$faixaClasse+',"<>*estimada*",'+$faixaValor+')'
     }
     $xl.Calculate()
     Igual $lo.TotalsRowRange.Cells.Item(1,[int]$cfg.colunas.valor).Value2 $m.totais.($cfg.tipo) 'Total Sumário'
@@ -270,13 +287,35 @@ try{
       $vals=@(("P"+$n),[string]$p.titulo,[string]$p.rotulo_classe,[string]$p.periodo,[string]$p.valor_texto,[string]$p.grau,[string]$p.premissa,[string]$p.pendencia,[string]$p.documentos,(([string]$p.sobreposicao+' '+[string]$p.efeito).Trim()),[string]$p.referencia)
       for($c=0;$c -lt $vals.Count;$c++){$cel=$alvo.Cells.Item($r,$c+2);$cel.NumberFormat='@';$cel.Value2=$vals[$c]}
       if([string]$alvo.Cells.Item($r,6).Value2 -ne [string]$p.valor_texto){throw "Quadro de pendentes: valor divergente em $($p.id)"}
+      # Evidência própria vem da base já filtrada pelo canal; nunca copia parcelas descartadas.
+      if($p.base_recortada){
+        $nomeEv=('Ev_'+[string]$p.id);if($nomeEv.Length -gt 31){$nomeEv=$nomeEv.Substring(0,31)}
+        $evp=$wb.Worksheets.Add();$evp.Name=$nomeEv
+        $evp.Range('A1').Value2=[string]$p.titulo;$evp.Range('A1').Font.Bold=$true;$evp.Range('A1').Font.Size=16
+        $evp.Range('A2').Value2=([string]$p.rotulo_classe+' · '+[string]$p.periodo)
+        $evp.Range('A3').Value2=[string]$p.premissa
+        $evp.Range('A4').Value2=[string]$p.pendencia
+        $baseEv=AbrirOrigem ([string]$p.base_recortada)
+        try{
+          $origEv=$baseEv.Worksheets.Item('Base').UsedRange
+          $null=$origEv.Copy($evp.Range('A8'))
+          $hdrEv=$evp.Range('A8').Resize(1,$origEv.Columns.Count);$hdrEv.Font.Bold=$true;$hdrEv.Interior.Color=7884319;$hdrEv.Font.Color=16777215
+          $evp.UsedRange.Columns.ColumnWidth=23;$evp.UsedRange.WrapText=$true
+          $evp.Rows.Item('1:4').RowHeight=38
+          $evp.Range('A6').Value2='Valor estimado selecionado (fora do total confirmado)'
+          if($null -ne $p.valor){$evp.Range('C6').Value2=[double]$p.valor;Igual $evp.Range('C6').Value2 $p.valor "Evidência pendente $($p.id)"}
+          else{$evp.Range('C6').Value2='A apurar'}
+          $null=$evp.Hyperlinks.Add($evp.Range('A5'),'',(EnderecoAba $alvo.Name)+'!B'+$r,'','Voltar ao Sumário')
+          $null=$alvo.Hyperlinks.Add($alvo.Cells.Item($r,3),'',(EnderecoAba $nomeEv)+'!A1','',[string]$p.titulo)
+        }finally{ }
+      }
       $pendConf+=[pscustomobject]@{id=$p.id;classe=$p.classe;valor=$p.valor;linha=$r}
     }
     $tab=$alvo.Range($alvo.Cells.Item($r0,2),$alvo.Cells.Item($r0+$n,$cab.Count+1))
     $tab.Borders.LineStyle=1;$tab.Borders.Color=12566463;$tab.VerticalAlignment=-4160
     $alvo.Range($alvo.Cells.Item($r0+1,2),$alvo.Cells.Item($r0+$n,$cab.Count+1)).WrapText=$true
     $rt=$r0+$n+1
-    $alvo.Cells.Item($rt,2).Value2='Total confirmado (não inclui o quadro acima)'
+    $alvo.Cells.Item($rt,2).Value2='Total das oportunidades confirmadas (tabela principal; não inclui as estimadas)'
     $alvo.Cells.Item($rt,2).Font.Bold=$true
     $alvo.Cells.Item($rt,6).Value2=[double]$m.totais.Oportunidade;$alvo.Cells.Item($rt,6).NumberFormatLocal='#'+[string]$xl.International(4)+'##0'+[string]$xl.International(3)+'00'
     Igual $alvo.Cells.Item($rt,6).Value2 $m.totais.Oportunidade 'Total confirmado no quadro de pendentes'
@@ -293,11 +332,14 @@ try{
       $cfg=$b.cfg;$cab=$b.cab;$fim=0
       foreach($r in ($cab+1)..300){if([string]$termo.Range(($cfg.coluna_total+$r)).Value2 -like ($cfg.texto_total+'*')){$fim=$r;break}}
       if(-not $fim){throw 'Total do Termo não encontrado'}
-      $linhas=@($m.linhas | Where-Object tipo -eq $cfg.tipo);$atual=$fim-$cab-1
+      $linhas=@($m.linhas | Where-Object tipo -eq $cfg.tipo | Where-Object {-not $_.estimada});$atual=$fim-$cab-1
       while($atual -gt $linhas.Count){$null=$termo.Rows.Item($cab+$atual).Delete();$atual--}
       while($atual -lt $linhas.Count){$null=$termo.Rows.Item($cab+$atual).Copy();$null=$termo.Rows.Item($cab+$atual+1).Insert(-4121);$atual++}
+      # Sem itens autorizáveis, a soma do modelo não pode referenciar a linha removida.
+      if($linhas.Count -eq 0){$termo.Range(($cfg.coluna_valor+($cab+1))).Formula='=0'}
       for($i=0;$i -lt $linhas.Count;$i++){
         $l=$linhas[$i];$r=$cab+$i+1
+        # Nenhuma linha nasce autorizada: 'Não' é o padrão provisório (sem decisão expressa registrada; não é rejeição).
         $termo.Range(($cfg.coluna_autorizacao+$r)).Value2=(DecisaoTermo $l)
         $termo.Rows.Item($r).AutoFit()
       }
@@ -309,15 +351,15 @@ try{
       $cab=0;$fim=0
       foreach($r in 1..300){if([string]$termo.Range(($cfg.coluna_cabecalho+$r)).Value2 -eq [string]$cfg.texto_cabecalho){$cab=$r;break}}
       foreach($r in ($cab+1)..300){if([string]$termo.Range(($cfg.coluna_total+$r)).Value2 -like ($cfg.texto_total+'*')){$fim=$r;break}}
-      $linhas=@($m.linhas | Where-Object tipo -eq $cfg.tipo)
+      $linhas=@($m.linhas | Where-Object tipo -eq $cfg.tipo | Where-Object {-not $_.estimada})
       if($fim-$cab-1 -ne $linhas.Count){throw 'Termo com quantidade de linhas diferente do registro'}
       $totalTermo=0.0
       for($i=0;$i -lt $linhas.Count;$i++){
         $r=$cab+$i+1;$l=$linhas[$i];$autorizado=[string]$termo.Range(($cfg.coluna_autorizacao+$r)).Value2
+        $valorTermo=$termo.Range(($cfg.coluna_valor+$r)).Value2
         # A conferência compara o arquivo com a decisão REGISTRADA (não com ele mesmo).
         $registrada=DecisaoTermo $l
         if($autorizado -ne $registrada){throw "Termo: autorização do item '$($l.item)' é '$autorizado' no arquivo e '$registrada' na decisão registrada"}
-        $valorTermo=$termo.Range(($cfg.coluna_valor+$r)).Value2
         if($autorizado -eq 'Sim'){Igual $valorTermo $l.valor 'Registro x Termo';$totalTermo += [double]$l.valor}
         elseif($valorTermo -and [double]$valorTermo -ne 0){throw 'Termo soma item não autorizado'}
       }
@@ -335,6 +377,29 @@ try{
   foreach($link in (Vinculos $wb)){$null=$wb.BreakLink($link,1)}
   foreach($nome in @($wb.Names)){if([string]$nome.RefersTo -match '\['){$null=$nome.Delete()}}
   if(@(Vinculos $wb).Count){throw 'Vínculo externo remanescente'}
+  # Faixa de cobertura (Diego, 16/11/2026): sem cobertura completa, o Sumário e o Termo saem identificados como PRELIMINAR / NÃO VALIDADO
+  # dentro do próprio arquivo. Qualquer falha aqui reprova a montagem: nada é salvo sem a identificação. A linha reservada (Sumário B8:I8,
+  # Termo B2:I2) precisa estar vazia; se o modelo mudar, a montagem para em vez de sobrescrever conteúdo.
+  $estadoCob=if($m.cobertura -and $m.cobertura.estado){[string]$m.cobertura.estado}else{'cobertura_nao_verificada'}
+  $null=$wb.Names.Add('Cobertura_Estado','="'+$estadoCob+'"')
+  if($estadoCob -ne 'cobertura_completa'){
+    $faixa=if($m.cobertura){[string]$m.cobertura.faixa}else{''}
+    if(-not $faixa.Trim()){throw 'Cobertura incompleta sem texto de faixa'}
+    $alvosFaixa=@(,@($sum,8))
+    if($m.termo -and $m.termo.aba){$alvosFaixa+=,@($wb.Worksheets.Item([string]$m.termo.aba),2)}
+    foreach($af in $alvosFaixa){
+      $wsF=$af[0];$linhaF=[int]$af[1];$rg=$wsF.Range("B${linhaF}:I${linhaF}")
+      if($wsF.Application.WorksheetFunction.CountA($rg) -ne 0 -or [bool]$rg.MergeCells -or $rg.MergeCells -eq $null){throw "Linha $linhaF de $($wsF.Name) reservada à faixa de cobertura não está livre"}
+      $rg.Merge();$rg.Value2=$faixa
+      $rg.Interior.Color=192;$rg.Font.Color=16777215;$rg.Font.Bold=$true;$rg.Font.Size=11
+      $rg.WrapText=$true;$rg.HorizontalAlignment=-4108;$rg.VerticalAlignment=-4108
+      $wsF.Rows.Item($linhaF).RowHeight=36
+      $wsF.Tab.Color=192
+      if([string]$wsF.Range("B${linhaF}").Value2 -ne $faixa){throw "Faixa de cobertura não gravada em $($wsF.Name)"}
+      # cabeçalho esquerdo: o central do Termo já tem texto próprio e não pode ser sobrescrito
+      Tenta{$wsF.PageSetup.LeftHeader='&B&KC00000PRELIMINAR — NÃO VALIDADO'}|Out-Null
+    }
+  }
   foreach($aba in $m.abas_muito_ocultas){$wb.Worksheets.Item([string]$aba).Visible=2}
   foreach($ws in @($wb.Worksheets)){if($ws.Visible -eq -1){$null=$ws.Activate();$xl.ActiveWindow.ScrollRow=1;$xl.ActiveWindow.ScrollColumn=1}}
   Tenta{$xl.Calculation=-4105}|Out-Null;Tenta{$xl.ScreenUpdating=$true}|Out-Null
@@ -345,18 +410,24 @@ try{
 }finally{
   foreach($origem in $abertos.Values){try{$null=$origem.Close($false)}catch{}}
   if($wb){try{$null=$wb.Close($false)}catch{}}
-  if($xl){try{$null=$xl.Quit()}catch{}}
-  # Quit rejeitado deixa o Excel órfão segurando o candidato (~$candidato) e quebra a tentativa seguinte: encerra o processo desta montagem.
-  if($meuExcel){Start-Sleep -Seconds 2;EncerrarExcel $meuExcel}
+  if($propExcel){
+    # Instância registrada: fecha pastas, Quit, libera COM, verifica que o PID sumiu e só força com a prova de propriedade, como último recurso.
+    $fimExcel=Encerrar-InstanciaExcel $xl $propExcel 'montar.ps1'
+  }else{
+    if($xl){try{$null=$xl.Quit()}catch{}}
+    # Quit rejeitado deixa o Excel órfão segurando o candidato (~$candidato) e quebra a tentativa seguinte: encerra o processo desta montagem.
+    if($meuExcel){Start-Sleep -Seconds 2;EncerrarExcel $meuExcel}
+  }
   if(Test-Path -LiteralPath $tempFontes){try{Remove-Item -LiteralPath $tempFontes -Recurse -Force}catch{}}
 }
+if(-not (Encerramento-Aceito $fimExcel)){throw "FALHA_ENCERRAMENTO: o Excel desta montagem (PID $($propExcel.Id)) não encerrou ($fimExcel); registro mantido para o controlador."}
 if(-not $ok){throw 'Montagem não concluída'}
 # A conferência abre outro Excel logo após a montagem: até 3 tentativas com espera, e o log sempre é gravado (antes só se passasse).
 $prova=@()
 for($tent=1;$tent -le 3;$tent++){
   Start-Sleep -Seconds ($tent*4)
   # Processo separado e limpo: rodar dentro do processo da montagem reprovava com 1 falha o mesmo arquivo que passa isolado.
-  try{ $prova=@(& pwsh -NoProfile -File (Join-Path $PSScriptRoot 'conferir_evidencia.ps1') -Arquivo $m.candidato -Raiz ([IO.Path]::GetDirectoryName([string]$m.especificacao)) 2>&1 | ForEach-Object {"$_"}) }catch{ $prova=@($prova)+@("TENTATIVA $tent REPROVADA: $_") }
+  try{ $prova=@(& pwsh -NoProfile -File (Join-Path $PSScriptRoot 'conferir_evidencia.ps1') -Arquivo $m.candidato -Raiz $(if($m.raiz_cliente){[string]$m.raiz_cliente}else{[IO.Path]::GetDirectoryName([string]$m.especificacao)}) 2>&1 | ForEach-Object {"$_"}) }catch{ $prova=@($prova)+@("TENTATIVA $tent REPROVADA: $_") }
   $prova | Set-Content -LiteralPath (Join-Path $out 'conferir_evidencia.log') -Encoding utf8
   if(($prova -join "`n") -match 'RESULTADO: 0 falha\(s\)'){break}
 }

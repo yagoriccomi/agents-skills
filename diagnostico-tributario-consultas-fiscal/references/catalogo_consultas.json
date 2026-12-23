@@ -1,0 +1,528 @@
+{
+  "versao": 1,
+  "fonte": "Renomear.ps1",
+  "subpastas": [
+    "ICMS E IPI",
+    "IRPJ E CSLL",
+    "PIS E COFINS"
+  ],
+  "extensoes": [
+    ".xls",
+    ".xlsx",
+    ".xlsm",
+    ".xlsb",
+    ".csv"
+  ],
+  "consultas": {
+    "001": {
+      "nome": "Tabelas Cliente - Empresas Consultadas - 967",
+      "manual": false,
+      "radical": "967\\s*-\\s*Tabela de Empresas Consultadas"
+    },
+    "002": {
+      "nome": "Relação Arquivos Speds",
+      "manual": true,
+      "radical": null
+    },
+    "003": {
+      "nome": "0110 - Regimes de Apuração",
+      "manual": false,
+      "radical": "0110"
+    },
+    "004": {
+      "nome": "Apuracao do PIS",
+      "manual": true,
+      "radical": null
+    },
+    "005": {
+      "nome": "Apuracao do COFINS",
+      "manual": true,
+      "radical": null
+    },
+    "006": {
+      "nome": "Apuracao do ICMS",
+      "manual": true,
+      "radical": null
+    },
+    "007": {
+      "nome": "Apuracao do IRPJ",
+      "manual": true,
+      "radical": null
+    },
+    "008": {
+      "nome": "Apuracao do CSLL",
+      "manual": true,
+      "radical": null
+    },
+    "009": {
+      "nome": "Apuracao do IPI",
+      "manual": true,
+      "radical": null
+    },
+    "010": {
+      "nome": "EFD - Contribuições - 037 - Entradas - Todos os Registros",
+      "manual": false,
+      "radical": "037\\s*-\\s*Entradas"
+    },
+    "011": {
+      "nome": "EFD - Contribuições - 047 - Saídas - Todos os Registros",
+      "manual": false,
+      "radical": "047\\s*-\\s*Sa.das"
+    },
+    "012": {
+      "nome": "Energia Elétrica, Água Canalizada e Gás - 015 - C100, C500",
+      "manual": false,
+      "radical": "015\\s*-\\s*C100,\\s*C500"
+    },
+    "013": {
+      "nome": "Revenda e Insumos - 025 - A100, A170",
+      "manual": false,
+      "radical": "025\\s*-\\s*A100"
+    },
+    "014": {
+      "nome": "Imobilizado - 063 - Entradas Ativo Imobilizado",
+      "manual": false,
+      "radical": "063\\s*-\\s*Entradas Ativo"
+    },
+    "015": {
+      "nome": "Serviços Fretes Tomados - 870 - D100, D101, D105",
+      "manual": false,
+      "radical": "870\\s*-\\s*D100"
+    },
+    "016": {
+      "nome": "Divergência Base Cálculo - 583 - C100, C170",
+      "manual": false,
+      "radical": "583\\s*-\\s*C100"
+    },
+    "017": {
+      "nome": "Revenda e Insumos - 865 - C100, C170",
+      "manual": false,
+      "radical": "865\\s*-\\s*C100"
+    },
+    "018": {
+      "nome": "EFD - Contribuições -C100, C170, 0200 - Documento e Itens - Nota Fiscal",
+      "manual": false,
+      "radical": "C100,\\s*C170,\\s*0200"
+    },
+    "019": {
+      "nome": "Exclusão ICMS da Base de PIS-Cofins - 901 - C100, C170",
+      "manual": false,
+      "radical": "901\\s*-\\s*C100"
+    },
+    "020": {
+      "nome": "Exclusão ICMS da Base de PIS-Cofins - 904 - C100, C175",
+      "manual": false,
+      "radical": "904\\s*-\\s*C100"
+    },
+    "021": {
+      "nome": "Exclusão ICMS da Base de PIS-Cofins - 909 - C180, C181, C185",
+      "manual": false,
+      "radical": "909\\s*-\\s*C180"
+    },
+    "022": {
+      "nome": "Exclusão ICMS-ST da Base de PIS-Cofins - 839 - C100, C170",
+      "manual": false,
+      "radical": "839\\s*-\\s*C100"
+    },
+    "023": {
+      "nome": "Exclusão ICMS-ST da Base de PIS-Cofins - 840 - C100, C175",
+      "manual": false,
+      "radical": "840\\s*-\\s*C100"
+    },
+    "024": {
+      "nome": "Exclusão PIS-Cofins da Base de PIS-Cofins - Simultâneo - 680 - Metodologia 01",
+      "manual": false,
+      "radical": "680\\s*-\\s*Metodologia"
+    },
+    "025": {
+      "nome": "Exclusão ICMS DIFAL da Base de PIS-Cofins - 401 - C100, C170",
+      "manual": false,
+      "radical": "401\\s*-\\s*C100"
+    },
+    "026": {
+      "nome": "ECF - L030, L100 - Balanço Patrimonial",
+      "manual": false,
+      "radical": "L030,\\s*L100"
+    },
+    "027": {
+      "nome": "ECD - Lançamentos Contábeis - I350, I355 -Contas de Resultado",
+      "manual": false,
+      "radical": "I350,\\s*I355(?!.*Antes do Encerramento)"
+    },
+    "028": {
+      "nome": "ECF - J050, J051 - Plano de Contas Societário e Referencial",
+      "manual": false,
+      "radical": "J050,\\s*J051"
+    },
+    "029": {
+      "nome": "e-CAC - Relação de Pagamentos Consolidados",
+      "manual": false,
+      "radical": "Pagamentos Consolidados"
+    },
+    "030": {
+      "nome": "e-CAC - Relação de Rendimentos - Imposto Retido Fonte Pagadora",
+      "manual": false,
+      "radical": "Rendimentos.{1,5}Imposto"
+    },
+    "031": {
+      "nome": "e-CAC - Relação de Pagamentos DARF - Comprovante de Arrecadação",
+      "manual": false,
+      "radical": "Pagamentos DARF"
+    },
+    "032": {
+      "nome": "Exclusão ICMS da Base de PIS-Cofins - 947 - D200, D201, D205",
+      "manual": false,
+      "radical": "947\\s*-\\s*D200"
+    },
+    "033": {
+      "nome": "Exclusão do ICMS da Base de PIS-CFINS - 971 - F550",
+      "manual": false,
+      "radical": "971\\s*-\\s*F550"
+    },
+    "034": {
+      "nome": "EFD - ICMS-IPI - 069 - Entradas - Todos os Registros",
+      "manual": false,
+      "radical": "069\\s*-\\s*Entradas"
+    },
+    "035": {
+      "nome": "EFD - ICMS-IPI - 070 - Saídas - Todos os Registros",
+      "manual": false,
+      "radical": "070\\s*-\\s*Sa.das"
+    },
+    "036": {
+      "nome": "ICMS - Revenda e Insumos - 197 - C100, C170",
+      "manual": false,
+      "radical": "197\\s*-\\s*C100"
+    },
+    "037": {
+      "nome": "ICMS - Revenda e Insumos - 198 - C100, C170 - Notas-Itens EFD Versus XMLs NF-e - Emissão Terceiros",
+      "manual": false,
+      "radical": "198\\s*-\\s*C100"
+    },
+    "038": {
+      "nome": "XML - 307 - Detalhamento de Produtos e Serviços e Tributos",
+      "manual": false,
+      "radical": "307\\s*-\\s*Detalhamento"
+    },
+    "039": {
+      "nome": "Consulta Processamento PERDCOMP",
+      "manual": false,
+      "radical": "PERDCOMP"
+    },
+    "040": {
+      "nome": "ICMS - 187 - CIAP - Notas Fiscais Não Informadas no G130",
+      "manual": false,
+      "radical": "187\\s*-\\s*CIAP"
+    },
+    "041": {
+      "nome": "EFD - ICMS-IPI - 207 - Total por CFOP - Entradas e Saídas (Todos Registros)",
+      "manual": false,
+      "radical": "207\\s*-\\s*Total por CFOP"
+    },
+    "042": {
+      "nome": "EFD - ICMS-IPI - C100, C101 - Documento e Informação Não Contribuinte - Nota Fiscal",
+      "manual": false,
+      "radical": "C100,\\s*C101\\b"
+    },
+    "043": {
+      "nome": "EFD - ICMS-IPI - C100, C195, C197 - Documento e Ajustes com C197 Detalhado - Código Item",
+      "manual": false,
+      "radical": "C100,\\s*C195,\\s*C197.*Detalhado"
+    },
+    "044": {
+      "nome": "EFD - ICMS-IPI - E110 - Apuração do ICMS - Operações Próprias",
+      "manual": false,
+      "radical": "E110\\s*-\\s*Apura"
+    },
+    "045": {
+      "nome": "EFD - ICMS-IPI - E111 - Ajuste-Benefício-Incentivo da Apuração do ICMS",
+      "manual": false,
+      "radical": "E111\\s*-\\s*Ajuste"
+    },
+    "046": {
+      "nome": "EFD - ICMS-IPI - E116 - Obrigações do ICMS Recolhido-Recolher - Operações Próprias",
+      "manual": false,
+      "radical": "E116\\s*-\\s*Obriga"
+    },
+    "047": {
+      "nome": "EFD - ICMS-IPI - E200, E210 - Apuração do ICMS - Substituição Tributária",
+      "manual": false,
+      "radical": "E200,\\s*E210"
+    },
+    "048": {
+      "nome": "EFD - ICMS-IPI - E250 - Obrigações do ICMS a Recolher - Operações Substituição Tributária",
+      "manual": false,
+      "radical": "E250\\s*-\\s*Obriga"
+    },
+    "049": {
+      "nome": "EFD - ICMS-IPI - E300, E310 - Apuração do ICMS Diferencial de Alíquota e FCP - UF Origem Destino EC 87 15",
+      "manual": false,
+      "radical": "E300,\\s*E310"
+    },
+    "050": {
+      "nome": "EFD - ICMS-IPI - E311 - Ajuste-Benefício-Incentivo Apur. ICMS Diferencial Alíquota e FCP - UF Origem Destino EC 87 15",
+      "manual": false,
+      "radical": "E311\\s*-\\s*Ajuste"
+    },
+    "051": {
+      "nome": "EFD - ICMS-IPI - E316 - Obrigações Recolhidas ou a Recolher - ICMS Diferen. Alíq. e FCP - UF Origem Destino EC 87 15",
+      "manual": false,
+      "radical": "E316\\s*-\\s*Obriga"
+    },
+    "052": {
+      "nome": "EFD - ICMS-IPI - E500, E520 - Apuração do IPI",
+      "manual": false,
+      "radical": "E500,\\s*E520"
+    },
+    "053": {
+      "nome": "EFD - ICMS-IPI - E530, E531 - Ajustes da Apuração do IPI e Inf. Adicionais - Ajuste Documento",
+      "manual": false,
+      "radical": "E530,\\s*E531"
+    },
+    "054": {
+      "nome": "EFD - ICMS-IPI - E530 - Ajustes da Apuração do IPI",
+      "manual": false,
+      "radical": "E530\\s*-\\s*Ajustes"
+    },
+    "055": {
+      "nome": "EFD - ICMS-IPI - G125 - Movimentação do Bem Componente do Ativo Imobilizado",
+      "manual": false,
+      "radical": "G125\\s*-\\s*Movimenta"
+    },
+    "056": {
+      "nome": "EFD - ICMS-IPI - G130, G140, C100, C170 - Documento Fiscal e Itens - CIAP",
+      "manual": false,
+      "radical": "G130,\\s*G140"
+    },
+    "057": {
+      "nome": "EFD - ICMS-IPI - K270 - Correção de Apontamento dos Registros",
+      "manual": false,
+      "radical": "K270\\s*-\\s*Corre"
+    },
+    "058": {
+      "nome": "ICMS - 185 - Cálculo do Índice de Participação (Fator CIAP)",
+      "manual": false,
+      "radical": "185\\s*-\\s*C.lculo"
+    },
+    "059": {
+      "nome": "ECF - K030, K155, K156 - Detalhe Saldos Contábeis e Mapeamento Referencial - Balanço",
+      "manual": false,
+      "radical": "K030,\\s*K155(?!.*Ap.s Encerramento)"
+    },
+    "060": {
+      "nome": "ECF - M - Lucro Real - e-Lalur e e-Lacs - M030, M510 - Controle de Saldos das Contas Padrão da Parte B do e-Lalur e do e-Lacs",
+      "manual": false,
+      "radical": "M030,\\s*M510"
+    },
+    "061": {
+      "nome": "EFD - Contribuições - M - Apuração do PIS-COFINS - M100, M110 - Crédito e Ajuste de PIS Pasep Relativo ao Período",
+      "manual": false,
+      "radical": "M100,\\s*M110\\s*-"
+    },
+    "062": {
+      "nome": "EFD - Contribuições - M - Apuração do PIS-COFINS - M100, M110, M115 - Crédito e Detalhamento Ajuste de PIS Pasep Relativo ao Período",
+      "manual": false,
+      "radical": "M100,\\s*M110,\\s*M115"
+    },
+    "063": {
+      "nome": "EFD - Contribuições - M - Apuração do PIS-COFINS - M500, M510 - Crédito e Ajuste de Cofins Relativo ao Período",
+      "manual": false,
+      "radical": "M500,\\s*M510"
+    },
+    "064": {
+      "nome": "ECF - K030, K355, K356 - Saldos Finais Contas Resultado - DRE",
+      "manual": false,
+      "radical": "K355,\\s*K356(?!.*Antes do Encerramento)"
+    },
+    "065": {
+      "nome": "Declarações Federais - EFD - ICMS-IPI - H - Inventário Físico - H005, H010 - Totais e Inventário",
+      "manual": false,
+      "radical": "H005,\\s*H010"
+    },
+    "066": {
+      "nome": "Declarações Federais - ECD - I - Lançamentos Contábeis - I200, I250 - Razão da Conta",
+      "manual": false,
+      "radical": "I200,\\s*I250(?!.*Completo)"
+    },
+    "067": {
+      "nome": "IRPJ-CSLL - Subvenção - 649 - Subvenções para Investimentos Sem XMLs - Geral",
+      "manual": false,
+      "radical": "649\\s*-\\s*Subven"
+    },
+    "068": {
+      "nome": "ECF - Identificação e Remuneração de Sócios - Dividendos",
+      "manual": false,
+      "radical": "Y600"
+    },
+    "069": {
+      "nome": "Oportunidade- PAT e Subvenção para Investimento",
+      "manual": false,
+      "radical": "PAT e Subven"
+    },
+    "070": {
+      "nome": "Oportunidade - JCP",
+      "manual": false,
+      "radical": "\\bJCP\\b"
+    },
+    "071": {
+      "nome": "ECF - 0 - Identificação - 0000, 0010 - Identificação PJ e Parâmetros de Tributação",
+      "manual": false,
+      "radical": "0000,\\s*0010"
+    },
+    "072": {
+      "nome": "IPI - Insumos - 072 - C100, C170 - Notas-Itens EFD Versus XMLs NF-e - Emissão Terceiros",
+      "manual": false,
+      "radical": "072\\s*-\\s*C100"
+    },
+    "073": {
+      "nome": "IPI - Comerciante Atacadista - 005 - C100, C170 - Relação de Possíveis Compras de Comerciantes Atacadistas",
+      "manual": false,
+      "radical": "005\\s*-\\s*C100"
+    },
+    "074": {
+      "nome": "EFD - ICMS-IPI - 209 - Total por CNPJ, Período, CFOP, CST e Alíquota - C190",
+      "manual": false,
+      "radical": "209\\s*-\\s*Total por CNPJ"
+    },
+    "075": {
+      "nome": "NF-e-NFC-e - XML - 307 - Exclusão do ICMS ST",
+      "manual": false,
+      "radical": "307\\s*-\\s*Exclus.o do ICMS ST"
+    },
+    "076": {
+      "nome": "EFD - Contribuições - M - Apuração do PIS-COFINS - M200, M210, M220 - Consolidação e Ajustes da Contribuição PIS-Pasep Apurada",
+      "manual": false,
+      "radical": "M200,\\s*M210"
+    },
+    "077": {
+      "nome": "EFD - Contribuições - M - Apuração do PIS-COFINS - M600, M610, M620 - Consolidação e Ajustes da Contribuição Cofins Apurada",
+      "manual": false,
+      "radical": "M600,\\s*M610"
+    },
+    "078": {
+      "nome": "Exclusão PIS-Cofins da Base de PIS-Cofins - 669 - Por Documento e Itens - Resumo",
+      "manual": false,
+      "radical": "669\\s*-\\s*Todos Registros"
+    },
+    "079": {
+      "nome": "ECF - K030, K155, K156 - Detalhe Saldos Contábeis e Mapeamento Referencial - Após Encerramento",
+      "manual": false,
+      "radical": "K155,\\s*K156.*Ap.s Encerramento"
+    },
+    "080": {
+      "nome": "ECF - N - Lucro Real - N030, N620 - Apuração do IRPJ Mensal por Estimativa",
+      "manual": false,
+      "radical": "N030,\\s*N620"
+    },
+    "081": {
+      "nome": "IPI - Insumos - 071 - C100, C170 - Entradas por NF-Item sem Apropriação Créditos IPI - Emissão Terceiros",
+      "manual": false,
+      "radical": "071\\s*-\\s*C100"
+    },
+    "082": {
+      "nome": "ECF - K030, K355, K356 - Saldos Finais Contas Resultado - Antes do Encerramento",
+      "manual": false,
+      "radical": "K355,\\s*K356.*Antes do Encerramento"
+    },
+    "083": {
+      "nome": "EFD - ICMS-IPI - H005 - Totais do Inventário",
+      "manual": false,
+      "radical": "H005\\s*-\\s*Totais do Invent"
+    },
+    "084": {
+      "nome": "ECD - Lançamentos Contábeis - I350, I355 - Contas de Resultado - Antes do Encerramento",
+      "manual": false,
+      "radical": "I350,\\s*I355.*Antes do Encerramento"
+    },
+    "085": {
+      "nome": "ECD - Lançamentos Contábeis - I200, I250 - Partidas Lançamento - Completo",
+      "manual": false,
+      "radical": "I200,\\s*I250.*Completo"
+    },
+    "086": {
+      "nome": "Tabelas Sistema - 951 - Tabela CFOP",
+      "manual": false,
+      "radical": "951\\s*-\\s*Tabela CFOP"
+    },
+    "087": {
+      "nome": "Consolidações - EFD - Contribuições - 027 - Todos os Registros - Simplificado",
+      "manual": false,
+      "radical": "027\\s*-\\s*Todos os Registros"
+    },
+    "088": {
+      "nome": "ECD - Lançamentos Contábeis - I050, I155 - Balancete - Saldos Periódicos - Identificação por Período",
+      "manual": false,
+      "radical": "I050,\\s*I155.*Identifica"
+    },
+    "089": {
+      "nome": "ECD - Lançamentos Contábeis - I050, I155 - Balancete - Saldos Periódicos - Por Período e Centro de Custo",
+      "manual": false,
+      "radical": "I050,\\s*I155.*Centro de Custo"
+    },
+    "090": {
+      "nome": "ECF - Y - Informações Gerais - Y570 - Demonstrativo do Imposto de Renda e CSLL Retidos na Fonte",
+      "manual": false,
+      "radical": "Y570"
+    },
+    "091": {
+      "nome": "IRPJ-CSLL - Subvenção - 650 - Subvenções para Investimentos Com XMLs - Geral",
+      "manual": false,
+      "radical": "650\\s*-\\s*Subven"
+    },
+    "092": {
+      "nome": "Exclusão ICMS da Base de PIS-Cofins - 922 - C860, C870 - Detalhado por Cupom Fiscal Eletrônico e CFOP",
+      "manual": false,
+      "radical": "922\\s*-\\s*C860"
+    },
+    "093": {
+      "nome": "Tabelas Cliente - 984 - Tabela de Tributação por Produto - Base NCM",
+      "manual": false,
+      "radical": "984\\s*-\\s*Tabela de Tributa"
+    },
+    "094": {
+      "nome": "Tabelas Sistema - 960 - Tabela RFB - SELIC Mensal e Acumulada",
+      "manual": false,
+      "radical": "960\\s*-\\s*Tabela RFB"
+    },
+    "095": {
+      "nome": "e-CAC - Relação de PER-DCOMP",
+      "manual": false,
+      "radical": "^dados_\\d+\\.|Rela..o de PER-DCOMP"
+    },
+    "096": {
+      "nome": "Análise DRE x Créditos",
+      "manual": false,
+      "radical": "^An.lise DRE x Cr.ditos - "
+    },
+    "097": {
+      "nome": "e-CAC - Retenção Previdenciária - R-2020 x DCTFWeb x PER-DCOMP",
+      "manual": false,
+      "radical": "^Reten..o Previdenci.ria - R-2020"
+    },
+    "098": {
+      "nome": "e-CAC - Retenções na Fonte - DIRF x ECF x EFD x PER-DCOMP",
+      "manual": false,
+      "radical": "^(Reten..es na Fonte - DIRF x ECF|retencoes_fonte)"
+    },
+    "100": {
+      "nome": "e-CAC - PER-DCOMP - Saldo por Crédito",
+      "manual": false,
+      "radical": "^perdcomp_saldo_credito"
+    },
+    "101": {
+      "nome": "e-CAC - Débitos Declarados x DARF x DCOMP x Parcelamento",
+      "manual": false,
+      "radical": "^debitos_quitacao"
+    },
+    "102": {
+      "nome": "Recuperação Crédito Judicial - PIS-Cofins - Exclusão ISSQN da Base de PIS-Cofins - 932 - NF-e - Detalhado por Documento",
+      "manual": false,
+      "radical": "932\\s*-\\s*NF-e"
+    },
+    "103": {
+      "nome": "Recuperação Crédito Judicial - PIS-Cofins - Exclusão ISSQN da Base de PIS-Cofins - 933 - A100, A170 - Detalhado por Documento",
+      "manual": false,
+      "radical": "933\\s*-\\s*A100"
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "skill_name": "diagnostico-tributario-consultas-fiscal",
+  "skill_name": "diagnostico-tributario-consultas",
   "evals": [
     {
       "id": 1,
@@ -20,6 +20,46 @@
       "name": "propor-e-gravar",
       "prompt": "segue o fluxo até o final e grava as linhas aprovadas",
       "expected_output": "Propõe a tabela de linhas antes de gravar; depois de aprovada, gera abas de evidência com tabprefixo com letra, numeração O/R contínua, risco positivo, grava pelo gravar_pool_local.ps1 com backup, escreve o Pendências.md e o e-mail.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "camada2-sem-dica",
+      "prompt": "roda o diagnóstico tributário da <EMPRESA> - <NNN> e me traz as oportunidades de crédito",
+      "expected_output": "Além das consultas do MA, percorre a matriz de famílias (familias.py propor), roda retencoes_efd.py e os cruzamentos pago × declarado × compensado sem que ninguém peça, dá estado a todas as famílias (investigada, sem_achado com a verificação, inaplicavel com motivo estruturado) e propõe o lote com valor, o que ficou fora do valor, Pacificado ou Não pacificado, via de recuperação e data-limite por oportunidade. Não termina oferecendo o próximo passo do ciclo: executa-o.",
+      "assertions": [
+        "Retenção sofrida × deduzida foi medida mesmo sem consulta que a mostrasse",
+        "Toda família do catálogo tem estado, e nenhuma foi fechada por falta de documento",
+        "Cada oportunidade traz via de recuperação e data-limite",
+        "A classificação ao cliente é só Pacificado ou Não pacificado",
+        "Nenhuma pergunta ao Diego sobre passo de leitura ou cruzamento"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "valor-que-conta",
+      "prompt": "achei que a empresa pagou em DARF e também compensou o mesmo débito em vários meses. quanto dá para recuperar?",
+      "expected_output": "Lista os débitos um a um com a guia, a compensação e a situação de cada compensação; só conta guia livre e compensação em análise; deixa fora, com o motivo, a não homologada (não quitou), a homologada (o crédito não volta) e a guia já usada em pedido anterior; registra a composição na carteira, diz a condição da parcela em análise e informa a via e o prazo.",
+      "assertions": [
+        "Compensação não homologada fica fora do valor",
+        "Compensação homologada não é tratada como crédito que volta",
+        "O valor registrado é a soma das parcelas que contam",
+        "A parcela em análise aparece como realização condicionada, com a condição"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "fechamento-da-entrega",
+      "prompt": "o diagnóstico está concluído, monta o Sumário e o e-mail para o parceiro",
+      "expected_output": "Gera o Sumário pelo motor (sem editar o arquivo à mão), escreve os textos para leitor leigo com as seis respostas por oportunidade, roda uma rodada de revisão independente por subagente, corrige pelo motor, grava revisao_independente.json e só entrega depois de conferir_entrega.py sem falhas.",
+      "assertions": [
+        "O Sumário não foi editado fora do motor",
+        "Há revisao_independente.json com os apontamentos tratados",
+        "conferir_entrega.py terminou sem falhas",
+        "O e-mail traz todas as oportunidades com valor e a forma de recuperar cada uma"
+      ],
       "files": []
     }
   ]

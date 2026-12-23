@@ -92,7 +92,7 @@ def roda(args, **kw):
     return subprocess.run([PY, '-X', 'utf8', '-I'] + [str(a) for a in args], capture_output=True, text=True, encoding='utf-8', errors='replace', env=env, **kw)
 
 
-def main():
+def main(sem_excel=False):
     tmp = Path(tempfile.mkdtemp(prefix='iss_selftest_'))
     raiz = tmp / 'EMPRESA SINTETICA - 999'
     raiz.mkdir()
@@ -176,8 +176,13 @@ def main():
         resumo2 = [l for l in (pacote2 / 'resumo.txt').read_text(encoding='utf-8').splitlines() if l.startswith('ISS (Tema 118/STF)')]
         check(len(resumo2) == 1, 'nova rodada (retomada) também mostra o resultado uma única vez')
 
+        if sem_excel:
+            # Execução sem COM, para máquina onde outra automação usa o Excel. O trecho abaixo NÃO foi executado.
+            print('\n== Conferência de evidência (Excel): NÃO EXECUTADA (--sem-excel). Validar em máquina livre.')
+            print('\nRESULTADO DO AUTOTESTE (SEM EXCEL): ' + ('cenários 0 a 4 passaram; Excel pendente' if not FALHAS else f'{len(FALHAS)} FALHA(S): ' + '; '.join(FALHAS)))
+            return 1 if FALHAS else 0
         print('\n== Conferência de evidência (Excel): "0 falha(s)" só com o ISS avaliado')
-        cand = raiz / '2. Diagnóstico' / '_Análise das consultas' / 'montagem' / 'apresentacoes' / 'x' / 'candidato.xlsx'
+        cand =raiz / '2. Diagnóstico' / '_Análise das consultas' / 'montagem' / 'apresentacoes' / 'x' / 'candidato.xlsx'
         cand.parent.mkdir(parents=True)
         import openpyxl
         wb = openpyxl.Workbook()
@@ -205,6 +210,7 @@ def main():
 if __name__ == '__main__':
     try:
         sys.stdout.reconfigure(encoding='utf-8')
-    except Exception:
-        pass
-    sys.exit(main())
+    except AttributeError as erro:
+        # D4 (F0): erro recuperável, igual ao validar_iss.py: o autoteste segue e informa pelo código de saída.
+        print(f'[AVISO] saída sem UTF-8 ({erro})', file=sys.stderr)
+    sys.exit(main(sem_excel='--sem-excel' in sys.argv[1:]))
